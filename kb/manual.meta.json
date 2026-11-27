@@ -1,12 +1,12 @@
 {
-  "sha256": "bcf1a1391973566d9770bacfed1ed64c40eeefeef746075a03bc98d2abf79ecf",
-  "bytes": 161095,
-  "sections": 191,
+  "sha256": "0a3a5d1ebf99af23cb22f588586e65a07778bda52be19ad91474909e47fbebec",
+  "bytes": 203184,
+  "sections": 244,
   "pages": [
     {
       "title": "Overview",
       "url": "https://optimalslope.github.io/manual/",
-      "sections": 3,
+      "sections": 4,
       "source": "index.html"
     },
     {
@@ -18,67 +18,79 @@
     {
       "title": "Simulation Workflow",
       "url": "https://optimalslope.github.io/manual/pages/Tutorials/Workflow/",
-      "sections": 9,
+      "sections": 11,
       "source": "pages/Tutorials/Workflow/index.html"
     },
     {
       "title": "Tutorials",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/",
-      "sections": 19,
+      "sections": 26,
       "source": "pages/tutorials/index.html"
     },
     {
       "title": "Case 1a: Homogeneous Slope with Mohr-Coulomb",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/case-1a/",
-      "sections": 9,
+      "sections": 10,
       "source": "pages/tutorials/case-1a/index.html"
     },
     {
       "title": "Case 1b: Homogeneous Slope with Hoek-Brown",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/case-1b/",
-      "sections": 7,
+      "sections": 8,
       "source": "pages/tutorials/case-1b/index.html"
     },
     {
       "title": "Case 2: Layered Slope",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/case-2/",
-      "sections": 7,
+      "sections": 8,
       "source": "pages/tutorials/case-2/index.html"
     },
     {
       "title": "Case 3a: Groundwater with a Crest Anchor",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/case-3a/",
-      "sections": 8,
+      "sections": 9,
       "source": "pages/tutorials/case-3a/index.html"
     },
     {
       "title": "Case 3b: Groundwater with a Toe Anchor",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/case-3b/",
-      "sections": 8,
+      "sections": 9,
       "source": "pages/tutorials/case-3b/index.html"
     },
     {
       "title": "Case 4: Groundwater and Faults",
       "url": "https://optimalslope.github.io/manual/pages/tutorials/case-4/",
-      "sections": 10,
+      "sections": 11,
       "source": "pages/tutorials/case-4/index.html"
+    },
+    {
+      "title": "Case 5: Anisotropic Slope Optimisation with CNI",
+      "url": "https://optimalslope.github.io/manual/pages/tutorials/case-5/",
+      "sections": 10,
+      "source": "pages/tutorials/case-5/index.html"
+    },
+    {
+      "title": "Case 6: Anisotropic Slope Optimisation with ALM2",
+      "url": "https://optimalslope.github.io/manual/pages/tutorials/case-6/",
+      "sections": 10,
+      "source": "pages/tutorials/case-6/index.html"
     },
     {
       "title": "Properties",
       "url": "https://optimalslope.github.io/manual/pages/properties/6-properties/",
-      "sections": 10,
+      "sections": 15,
       "source": "pages/properties/6-properties/index.html"
     },
     {
       "title": "Project Management",
       "url": "https://optimalslope.github.io/manual/pages/project/3-project-management/",
-      "sections": 7,
+      "sections": 8,
       "source": "pages/project/3-project-management/index.html"
     },
     {
       "title": "Controls",
       "url": "https://optimalslope.github.io/manual/pages/controls/1-interface/",
-      "sections": 5,
+      "sections": 6,
       "source": "pages/controls/1-interface/index.html"
     },
     {
@@ -90,13 +102,13 @@
     {
       "title": "Data Preparation",
       "url": "https://optimalslope.github.io/manual/pages/Data Suitability/7-data/",
-      "sections": 7,
+      "sections": 8,
       "source": "pages/Data Suitability/7-data/index.html"
     },
     {
       "title": "Glossary",
       "url": "https://optimalslope.github.io/manual/pages/glossary/",
-      "sections": 69,
+      "sections": 78,
       "source": "pages/glossary/index.html"
     }
   ]

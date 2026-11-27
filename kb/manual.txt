@@ -1,9 +1,10 @@
-### Overview > Overview
+### Overview
 URL: https://optimalslope.github.io/manual/
 
 Slope Optimiser user manual
 
-Slope Optimiser Manual
+### Overview > Slope Optimiser Manual
+URL: https://optimalslope.github.io/manual/#manual-title
 
 Learn how to prepare data, manage projects, define slope simulation properties, run simulations, and export results from the OptimalSlope CAD interface.
 
@@ -46,7 +47,7 @@ Use these shortcuts when you are checking input data, preparing a simulation, or
 
 A Gaps and overlaps Understand geometry warnings and decide whether input data needs repair. B OSA search region Check the crest point and Min/Max OSA range before running the optimiser. C Export block model Create 2D or 3D block model CSV outputs using optimised slope-angle results. D Import into Datamine Map block model fields and combine slope-angle data using Datamine workflows.
 
-### Quick Start > Quick Start
+### Quick Start
 URL: https://optimalslope.github.io/manual/pages/quick-start/
 
 Quick Start
@@ -109,7 +110,7 @@ At minimum, check and define:
 
 Bench properties such as bench height, bench face angle, berm width, and number of benches.
 
-Rock properties using the appropriate strength model.
+Rock properties using Hoek-Brown, Mohr-Coulomb, CNI or ALM2, with the required material inputs.
 
 Slope anchor: use a crest with a target slope height, or define the toe position and elevation and let the software calculate slope height.
 
@@ -173,14 +174,17 @@ export the optimised slope profile to DXF if it is needed for external workflows
 
 create a new project cross-section from the optimised output when required;
 
-export a 2D (X, Z) block model CSV from the section, or a 3D (X, Y, Z) block model when associated 3D stratigraphy is available;
+export a 2D section grid from Simulation > Optimisation results, or open Export > Block model on the main toolbar for a 3D block model using rock layers, a separate ground envelope, or a plan boundary and elevation range;
 
 use downstream import steps for RS2 or Datamine where relevant.
 
-### Simulation Workflow > Simulation Workflow
+### Simulation Workflow
 URL: https://optimalslope.github.io/manual/pages/Tutorials/Workflow/
 
 Simulation Workflow Tutorial
+
+### Simulation Workflow > Simulation Workflow
+URL: https://optimalslope.github.io/manual/pages/Tutorials/Workflow/
 
 Follow the complete Slope Optimiser workflow, from importing a section and defining properties to running simulations, reviewing results, exporting profiles, and preparing downstream models.
 
@@ -240,15 +244,23 @@ Bench Height: Height of each bench.
 
 Set Rock Properties
 
-Choose between Hoek-Brown and Mohr-Coulomb models and set properties like:
+Choose the material’s strength model and enter its corresponding inputs:
 
-Strength characteristics.
+Hoek-Brown or Mohr-Coulomb for the appropriate rock-mass strength description.
 
-Friction parameters.
+CNI for fracture and intact-rock strengths, RQD and joint-set properties.
 
-[figure: Layer properties]
+Anisotropic Linear Model (ALM2) for bedding and rock-mass strengths, bedding orientation and four transition angles.
+
+See Rock Properties for the input tables and the illustrated CNI and ALM2 setup guides.
+
+[figure: Layer properties in an earlier interface layout]
+
+This screenshot shows an earlier layout. Use the current Properties guides for the CNI and ALM2 parameter windows.
 
 Rock properties are set separately for each section layer. Alternatively, if 3D models are used to generate sections, properties can be defined initially at the 3D model level. Sections created using the slicing tool automatically inherit these properties from their parent 3D models.
+
+For CNI and ALM2, inherited section layers follow their source material until you apply a local change through Edit section inputs. Use 3D source settings restores the link. Shared 3D ALM2 materials use true bedding dip and geographic dip direction; a directly entered apparent dip belongs to one section.
 
 General Section Properties
 
@@ -532,6 +544,8 @@ Water table — evaluate dry, wet, or alternative groundwater conditions.
 
 Loads or roads — assess line loads, distributed loads, or alternative road positions.
 
+For a CNI or ALM2 layer that still inherits from a 3D material, use Edit section inputs to change only the scenario section. Editing the source material affects every section that still inherits from it. Run the duplicated section before using its result actions or assigning its results for block-model export.
+
 When running simulations for duplicated sections, make sure each scenario has either:
 
 A unique section name, for example:
@@ -577,7 +591,7 @@ open a detached plot window.
 
 Detached plot windows are static snapshots and can be kept open side by side to compare cross-sections. From a detached window, the same cross-section can be opened in another window. Legend visibility, plot-item visibility, fit, copy, and save controls remain available.
 
-The estimated profile coordinates and angles are also displayed in the logs, and the results folder contains the generated plots and optimal-profile data. Under Output Tools, use Create cross-section from output to add the optimised result as a new section in the project.
+The estimated profile coordinates and angles are also displayed in the logs, and the results folder contains the generated plots and optimal-profile data. Under Optimisation results, use Create project section to add the optimised result as a new section in the project.
 
 An example of input and output slope profile
 input_output
@@ -598,7 +612,7 @@ Simulation results are shown in the 2D plot window and recorded in the logs. The
 
 [figure: Export output]
 
-Navigate to the tools section in the simulation window (Export output profile to DXF).
+In Simulation, expand Optimisation results and use Optimised profile to DXF. The screenshot above shows an earlier layout.
 
 Select one of the export configurations:
 
@@ -609,6 +623,8 @@ Local XZ - the exported profile coordinates are aligned with the XZ plane (the Y
 Local XY - exported coordinates are flattened, i.e., the section is on the XY plane and is horizontal (Z coordinate is fixed). This is useful for general 2D workflows.
 
 Rocscience - exports a 2D DXF prepared for use in Rocscience software. This option automatically generates the closed external boundary required for the model, so it does not need to be drawn manually after import.
+
+Click Export DXF to save the profile. For slope angles on a grid, use the separate block-model export workflow.
 
 Step 5
 
@@ -635,60 +651,49 @@ By following these steps, you can successfully prepare and import a DXF file int
 
 Step 6
 
-### Simulation Workflow > Exporting the Section Block Model
+### Simulation Workflow > Exporting the Block Model
 URL: https://optimalslope.github.io/manual/pages/Tutorials/Workflow/#exporting-the-section-block-model
 
-Export a 2D or 3D block model CSV using the optimised slope angles.
+Export a 3D block model with slope angles assigned by sector and elevation, or export a 2D grid for one cross-section.
 
-After fetching the simulation results, open Output Tools in the simulation window and click Export block model. The export opens in a separate, resizable window for the selected section.
+Read the numbered instructions, make the changes in the app, then continue to the next stage. Enlarge a screenshot only if you need a closer look.
 
-[figure: Export block model button in Output Tools]
+In the App
 
-Block Model Export
+If a sector has no results
+The app asks whether to include those blocks with empty slope-angle values.
 
-The 3D export window. Select 2D (X, Z) to export a section grid without 3D stratigraphy.
+App Screenshot
 
-1. Choose the export mode and block size
+See the export details below for origin and coordinate settings, CSV columns and optional files. Continue to Import Block Model into Datamine to use the exported CSV in Datamine.
 
-| Mode | Block dimensions in metres | Model requirements
+### Simulation Workflow > Export Details
+URL: https://optimalslope.github.io/manual/pages/Tutorials/Workflow/#block-model-grid-reference
 
-| 3D (X, Y, Z) | X, Y, Z | The section must be associated with 3D stratigraphy.
+Expand a topic for more information.
+3D origin and coordinates
 
-| 2D (X, Z) | X, Z; Y is hidden | Uses the cross-section and its simulation results. No 3D stratigraphy is required.
+The block-model origin is the corner with the lowest X, Y and Z coordinates. Automatic uses the limits of the volume selected for export; Custom position lets you enter another origin. Changing the origin changes the block positions and may exclude part of the model if the origin lies inside it. The original model geometry stays in place, and only blocks within the selected export volume are included.
 
-Smaller blocks provide more detail but produce larger CSV files. Choose dimensions appropriate for the model scale and check the total block count in the preview.
-
-2. Set the block model origin
-
-Under Block Model origin coordinates, choose Automatic to use the model bounds, or Custom position to enter the grid origin. The origin fields are read-only in Automatic mode. The origin is a block corner, not its centroid, and does not have to be zero.
-
-A custom origin below the model bounds extends the grid; an origin inside the bounds crops its lower part. This changes the grid extent without moving the model or slope geometry. Select Automatic to restore the original lower bounds.
-
-In the app, Explain origin and coordinates opens help for the selected export mode only. The resizable, offline window has tabs for Origin and block size and Coordinate systems.
-
-3. Choose the exported coordinates
-
-Under Export coordinate system, select the reference used for exported block centres. The First block centre readout shows the values that will be written to the CSV. Switching coordinate systems changes how positions are expressed. It does not move the grid or its origin, or change block sizes or slope angles. The same physical grid origin is expressed as zero locally and by its position in Ground Model or cross-section coordinates.
-
-3D: origin and Ground Model coordinates
-
-Automatic origin: the Ground Model’s lowest X, Y and Z coordinates.
+Automatic origin: the lowest X, Y and Z coordinates of the volume selected for export. When using a plan boundary, Z uses the lower elevation you entered.
 
 Custom origin: enter X, Y and Z in the Ground Model coordinate system.
 
-Block Model coordinates (local): the grid origin is treated as (0, 0, 0).
+Local coordinates: the shared grid origin is treated as (0, 0, 0).
 
-Ground Model coordinates: block centres retain their coordinates in the Ground Model coordinate system.
+Model coordinates: block centres retain their coordinates in the model coordinate system.
 
-[figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
-
-With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.
+The diagrams below use “Ground Model coordinates” for this model coordinate system.
 
 [figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
 
 With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.
 
-2D: origin and cross-section coordinates
+[figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
+
+With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.
+
+2D origin and coordinates
 
 Automatic origin: the cross-section’s lowest X and Z coordinates.
 
@@ -710,29 +715,51 @@ With 20 m blocks, the first centre is (10, 10) m locally, or (110, 60) m in cros
 
 The origin is a block corner; exported coordinates are block centres. When importing or combining models, match the coordinate system, origin and block dimensions.
 
-4. Check the preview
+Edit sector boundaries
 
-The preview updates when you change the dimensions, origin or coordinate option. Check the grid extent, block count and First block centre before exporting.
+Select a drawn dividing boundary to move it, rotate it using its end handles, or open Boundary equation…. The equation A × X + B × Y + C = 0 uses model X/Y coordinates in metres and describes a vertical plane at every elevation. Click Update boundary to apply edited coefficients. Detected boundaries from imported sectors have read-only equations.
 
-Colours show slope angles in degrees; grey blocks have no angle and export with a blank slope_angle value.
+Boundary Equation
 
-In 3D, drag to rotate and scroll to zoom. Axis colours are X red, Y green and Z blue.
+Edit a drawn boundary numerically using its equation in model coordinates.
 
-In 2D, pan and zoom to inspect the grid. Use Fit view to restore the full view in either mode.
+3D CSV columns
 
-The grid covers a rectangular area or volume; it is not clipped to rock boundaries or the excavation shape. Fine grid lines may be hidden at larger scales.
+The 3D block model CSV columns are:
 
-5. Export the CSV
+X,Y,Z,dX,dY,dZ,Sector,SlopeAng,AngSrc
 
-Click Export CSV, choose a file name and save location, and save the file. If export is unavailable, follow the explanation shown in the window and check the results, model requirements and input values. Grids larger than 10 million blocks require larger block dimensions or a smaller extent.
+X, Y, Z are block-centre coordinates; dX, dY, dZ are block dimensions in metres. Sector is the sector number and SlopeAng is the slope angle in degrees. AngSrc identifies how the slope angle was assigned:
 
-The CSV contains block centre coordinates, block dimensions and slope_angle in degrees:
+| AngSrc | Meaning
 
-3D: X, Y, Z, dX, dY, dZ, slope_angle
+| 1 | Optimised angle from the assigned section’s saved profile.
 
-2D: X, Z, dX, dZ, slope_angle
+| 2 | Angle of the lowest optimised bench, assigned below the toe.
 
-For a 3D Datamine workflow, continue with Import Block Model into Datamine.
+| 0 | User-specified slope angle, assigned above the crest.
+
+| 3 | No valid, up-to-date optimisation results; SlopeAng is blank.
+
+The standalone 2D section grid retains the columns X,Z,dX,dZ,slope_angle. A blank angle in either format means missing angle data; do not interpret it as 0°.
+
+DXF files and Excel report
+
+The optional files for a 3D block model export are:
+
+Outer plan boundary (.dxf): the outer XY outline, in model coordinates at Z = 0. Reimport it using Plan boundary (no 3D ground model). This outline is not a closed 3D model, and its Z values do not define a ground surface.
+
+Sector dividing lines (.dxf): internal dividing segments in model X/Y coordinates at Z = 0. Use the same outer boundary when reimporting; section assignments are not included in this file.
+
+Excel sector report (.xlsx): sector plan, boundary information, profile angles, CSV angle bands and sector vertices for review.
+
+Export area and common issues
+
+The 3D export includes blocks whose centres lie inside the selected volume and sector boundaries. With a plan boundary, blocks are included within the outline and specified elevation range; blocks above ground level may be included because no 3D ground surface is supplied. A 2D section grid remains rectangular.
+
+Switching exported coordinate systems changes how positions are expressed; it does not move the physical grid or change its block sizes or slope angles. Axis colours in 3D are X red, Y green and Z blue. Fine grid lines may be hidden at larger scales.
+
+If export is unavailable, follow the explanation in the window and check the model boundaries, section assignments, results and input values. Reduce the export extent or increase block dimensions if the grid exceeds the export limit.
 
 Step 7
 
@@ -775,7 +802,7 @@ Block Size — enter the X, Y, and Z block dimensions.
 
 Number of Blocks — enter the number of blocks in X, Y, and Z.
 
-Use the same dimensions and coordinate frame as the export. With Ground Model coordinates, use the export’s Ground Model origin. With Block Model coordinates (local), the grid origin is zero on each axis. The First block centre is not the model origin.
+Use the same dimensions and coordinate system as the export. With Model coordinates, use the grid origin in model coordinates. With Local coordinates, the shared grid origin is zero on each axis. Earlier screenshots call these Ground Model coordinates and Block Model coordinates (local). The First block centre is not the model origin.
 
 [figure: Datamine specify model parameters dialog]
 
@@ -855,11 +882,19 @@ Repeat the import workflow for the model that contains the OptimalSlope slope-an
 
 For the 3D OptimalSlope CSV, map X, Y and Z to Datamine coordinate fields X, Y and Z; map dX, dY and dZ to XINC, YINC and ZINC. These column names differ from the example base-model fields above. Check that both models use the same coordinate system, origin and block dimensions before combining them.
 
-The slope-angle field should be imported as:
+Import the slope angle and sector metadata as numeric attributes. Current 3D sector exports use SlopeAng; the standalone 2D section grid uses slope_angle. Older 3D files may also use slope_angle and omit sector metadata. Use the actual CSV header when mapping fields.
 
 | Field | Datamine field type | Data type
 
-| slope_angle | Attribute | Numeric
+| SlopeAng (or slope_angle in 2D/older files) | Attribute | Numeric
+
+| Sector | Attribute | Numeric
+
+| AngSrc | Attribute | Numeric
+
+Preserve blank slope-angle values as missing data. Before using the model for mine planning, check AngSrc to distinguish optimised angles, the lowest bench angle assigned below the toe, the user-specified angle above the crest, and missing results.
+
+Sector and AngSrc belong to the current 3D export. Do not expect these fields in a standalone 2D section-grid CSV.
 
 Save this imported model with a clear name. In this tutorial, the suggested example name is:
 
@@ -906,21 +941,22 @@ Glossary
 
 Review key OptimalSlope, slope design, simulation, and export terms.
 
-### Tutorials > Tutorials
+### Tutorials
 URL: https://optimalslope.github.io/manual/pages/tutorials/
 
 Practical exercises
 
-Slope Optimisation Case Studies
+### Tutorials > Slope Optimisation Case Studies
+URL: https://optimalslope.github.io/manual/pages/tutorials/
 
-Practise the Slope Optimiser workflow with six worked cases. Begin with a homogeneous slope, then explore layered materials, groundwater, crest and toe anchors, and geological faults.
+Practise the Slope Optimiser workflow with eight worked exercises. Begin with a homogeneous slope, then explore layered materials, groundwater, crest and toe anchors, geological faults, and directional rock strength with CNI and ALM2.
 
 Start Case 1a to follow your first exercise online, or choose a case below. Each case includes its input values, illustrated steps, and example results.
 
 ### Tutorials > Tutorials Overview
 URL: https://optimalslope.github.io/manual/pages/tutorials/#case-study-overview
 
-Six exercises introduce four types of slope model, using the same workflow.
+Eight exercises introduce six types of slope model, using the same workflow.
 
 The shared workflow
 
@@ -938,7 +974,7 @@ Review results
 
 Export
 
-The case studies introduce the modelling and optimisation of open-pit slopes using homogeneous and layered materials, groundwater and geological faults. Cases 1a and 1b introduce the Mohr-Coulomb and Generalised Hoek-Brown strength models. Cases 3a and 3b compare crest and toe anchors using the same groundwater setup.
+The case studies introduce the modelling and optimisation of open-pit slopes using homogeneous and layered materials, groundwater and geological faults. Cases 1a and 1b introduce the Mohr-Coulomb and Generalised Hoek-Brown strength models. Cases 3a and 3b compare crest and toe anchors using the same groundwater setup. Case 5 introduces CNI joint-set inputs and directional strength previews. Case 6 introduces ALM2 bedding strength and estimated transition angles.
 
 Cases 1a / 1b
 
@@ -976,6 +1012,24 @@ Water and faults
 
 Case 4
 
+Case 5
+
+### Tutorials > Anisotropic CNI
+URL: https://optimalslope.github.io/manual/pages/tutorials/
+
+Joint sets and directional strength
+
+Case 5
+
+Case 6
+
+### Tutorials > Anisotropic ALM2
+URL: https://optimalslope.github.io/manual/pages/tutorials/
+
+Bedding strength and transitions
+
+Case 6
+
 ### Tutorials > Before you begin
 URL: https://optimalslope.github.io/manual/pages/tutorials/#before-you-begin
 
@@ -1006,7 +1060,7 @@ Follow the exercises online and download the models to practise in the software.
 ### Tutorials > Tutorial models
 URL: https://optimalslope.github.io/manual/pages/tutorials/
 
-DXF sections, starter and final CBF projects, and example exported profiles, organised in the same case folders as the workbook.
+Models for the original six exercises: DXF sections, starter and final CBF projects, and example exported profiles, organised in the same case folders as the workbook.
 Download tutorial models ZIP
 
 ### Tutorials > Optional Workbook PDF
@@ -1015,7 +1069,19 @@ URL: https://optimalslope.github.io/manual/pages/tutorials/
 All six exercises for printing or offline use, with numbered steps, material inputs, screenshots, and example results. PDF, approximately 28 MB.
 Download workbook PDF
 
-Use the starter project when you want to begin with an existing project file, or import the DXF to follow an exercise from the beginning. The final project provides a reference for checking the completed setup. Each online case includes the workbook’s example result plot.
+### Tutorials > Case 5 CNI models
+URL: https://optimalslope.github.io/manual/pages/tutorials/
+
+Additional exercise with a DXF, starter and completed CBF projects, material inputs, and the saved reference result. Follow the instructions online.
+Download Tutorial 5 CNI ZIP
+
+### Tutorials > Case 6 ALM2 models
+URL: https://optimalslope.github.io/manual/pages/tutorials/
+
+ALM2 DXF, starter and completed CBF projects, and the saved example result.
+Download Tutorial 6 ALM2 ZIP
+
+Use the starter project when you want to begin with an existing project file, or import the DXF to follow an exercise from the beginning. The final project provides a reference for checking the completed setup. The original six exercises include the workbook’s example result plots; Cases 5 and 6 include saved CNI and ALM2 example results.
 
 The supplied final projects use Automatic results storage rather than the author’s folder. Before running a new simulation, use Save As to save your working copy; its results folder will be created beside that .cbf file.
 
@@ -1086,6 +1152,26 @@ Classify faults separately from rock layers, assign fault strength properties, a
 Workbook: pages 31-36.
 Open Case 4
 
+Case 5
+
+### Tutorials > Anisotropic Slope Optimisation with CNI
+URL: https://optimalslope.github.io/manual/pages/tutorials/
+
+Enter seven joint sets, inspect directional strength curves and stereonets, and optimise the 30° joint-dip / 90° section-azimuth example.
+
+Online exercise: separate CNI model download and saved example result.
+Open Case 5
+
+Case 6
+
+### Tutorials > Anisotropic Slope Optimisation with ALM2
+URL: https://optimalslope.github.io/manual/pages/tutorials/
+
+Enter bedding and rock-mass strengths, inspect estimated transitions, and review the optimised slope.
+
+Online exercise: separate ALM2 model download and saved example result.
+Open Case 6
+
 Case 3b builds on Case 3a. Open Case3A_final.cbf from Case_3A_water_crest, then save the toe-anchor variant separately in Case_3B_water_toe so that both setups remain available for comparison.
 
 Open a case above for the full online instructions. Use Properties when you need an explanation of a material, geometry, or optional input.
@@ -1103,7 +1189,7 @@ Each online case ends with instructions for exporting a DXF and creating a proje
 
 Export the output profile to DXF.
 
-Export the section block model as a CSV with optimised slope angles.
+Export a 3D block model or 2D section grid as a CSV with optimised slope angles.
 
 Import the output into Rocscience RS2.
 
@@ -1111,12 +1197,13 @@ Help and Solutions for geometry warnings, simulation checks, or export issues.
 
 Glossary for definitions of the terms used in the exercises.
 
-### Case 1a: Homogeneous Slope with Mohr-Coulomb > Case 1a: Homogeneous Slope with Mohr-Coulomb
+### Case 1a: Homogeneous Slope with Mohr-Coulomb
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-1a/
 
 Case 1a
 
-Create and Optimise Your First Slope
+### Case 1a: Homogeneous Slope with Mohr-Coulomb > Create and Optimise Your First Slope
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-1a/
 
 Create a homogeneous rock-mass section, assign Mohr-Coulomb properties, prescribe the crest, and optimise the slope to a target Factor of Safety.
 
@@ -1272,11 +1359,11 @@ The supplied Case1A-final.cbf is a reference for the completed model setup. Comp
 ### Case 1a: Homogeneous Slope with Mohr-Coulomb > Export and Reuse the Output
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-1a/#export-and-reuse-the-output
 
-On the Simulation page, expand Output Tools.
+On the Simulation page, expand Optimisation results.
 
 Choose the required DXF export format, then click Export DXF.
 
-To bring the optimised geometry back into the project, click Create project section from output.
+To bring the optimised geometry back into the project, click Create project section.
 
 Open Visualiser and find the new section in Navigation.
 
@@ -1292,15 +1379,15 @@ Open Visualiser and find the new section in Navigation.
 
 Exporting the Optimised Profile
 
-Choose the export format to suit the receiving software before exporting the DXF.
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
 
 Creating a Project Section from Output
 
-The new section can be viewed in the Visualiser alongside the original model.
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-To export optimised slope angles as a block model CSV, follow Exporting the Section Block Model.
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
 
 Viewing the Output Section
 
@@ -1308,12 +1395,13 @@ Case 1a example after creating a project section from the optimised output.
 
 Previous Tutorials Overview Next Case 1b: Homogeneous Slope with Hoek-Brown
 
-### Case 1b: Homogeneous Slope with Hoek-Brown > Case 1b: Homogeneous Slope with Hoek-Brown
+### Case 1b: Homogeneous Slope with Hoek-Brown
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-1b/
 
 Case 1b
 
-Use the Hoek-Brown Strength Model
+### Case 1b: Homogeneous Slope with Hoek-Brown > Use the Hoek-Brown Strength Model
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-1b/
 
 Optimise a homogeneous rock mass using Generalised Hoek-Brown parameters and a crest anchor.
 
@@ -1439,11 +1527,11 @@ Cases 1a and 1b change the strength model and other inputs, including bench heig
 ### Case 1b: Homogeneous Slope with Hoek-Brown > Export and Reuse the Output
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-1b/#export-and-reuse-the-output
 
-On the Simulation page, expand Output Tools.
+On the Simulation page, expand Optimisation results.
 
 Choose the required DXF export format, then click Export DXF.
 
-To bring the optimised geometry back into the project, click Create project section from output.
+To bring the optimised geometry back into the project, click Create project section.
 
 Open Visualiser and find the new section in Navigation.
 
@@ -1459,24 +1547,25 @@ Open Visualiser and find the new section in Navigation.
 
 Exporting the Optimised Profile
 
-Choose the export format to suit the receiving software before exporting the DXF.
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
 
 Creating a Project Section from Output
 
-The new section can be viewed in the Visualiser alongside the original model.
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-To export optimised slope angles as a block model CSV, follow Exporting the Section Block Model.
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 1a: Homogeneous Slope with Mohr-Coulomb Next Case 2: Layered Slope
 
-### Case 2: Layered Slope > Case 2: Layered Slope
+### Case 2: Layered Slope
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-2/
 
 Case 2
 
-Assign Properties Across Geological Layers
+### Case 2: Layered Slope > Assign Properties Across Geological Layers
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-2/
 
 Define different material properties for four rock layers, apply common bench settings, and optimise a layered open-pit slope.
 
@@ -1598,11 +1687,11 @@ Check that the crest is prescribed at 1300 m, the bench-compatible height is 330
 ### Case 2: Layered Slope > Export and Reuse the Output
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-2/#export-and-reuse-the-output
 
-On the Simulation page, expand Output Tools.
+On the Simulation page, expand Optimisation results.
 
 Choose the required DXF export format, then click Export DXF.
 
-To bring the optimised geometry back into the project, click Create project section from output.
+To bring the optimised geometry back into the project, click Create project section.
 
 Open Visualiser and find the new section in Navigation.
 
@@ -1618,24 +1707,25 @@ Open Visualiser and find the new section in Navigation.
 
 Exporting the Optimised Profile
 
-Choose the export format to suit the receiving software before exporting the DXF.
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
 
 Creating a Project Section from Output
 
-The new section can be viewed in the Visualiser alongside the original model.
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-To export optimised slope angles as a block model CSV, follow Exporting the Section Block Model.
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 1b: Homogeneous Slope with Hoek-Brown Next Case 3a: Groundwater with a Crest Anchor
 
-### Case 3a: Groundwater with a Crest Anchor > Case 3a: Groundwater with a Crest Anchor
+### Case 3a: Groundwater with a Crest Anchor
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-3a/
 
 Case 3a
 
-Add Groundwater to a Layered Slope
+### Case 3a: Groundwater with a Crest Anchor > Add Groundwater to a Layered Slope
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-3a/
 
 Assign an imported piezometric line, define the rock layers, and optimise the slope with a fixed crest.
 
@@ -1778,11 +1868,11 @@ Keep the completed Case 3a project for the next exercise. The supplied Case3A_fi
 ### Case 3a: Groundwater with a Crest Anchor > Export and Reuse the Output
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-3a/#export-and-reuse-the-output
 
-On the Simulation page, expand Output Tools.
+On the Simulation page, expand Optimisation results.
 
 Choose the required DXF export format, then click Export DXF.
 
-To bring the optimised geometry back into the project, click Create project section from output.
+To bring the optimised geometry back into the project, click Create project section.
 
 Open Visualiser and find the new section in Navigation.
 
@@ -1798,24 +1888,25 @@ Open Visualiser and find the new section in Navigation.
 
 Exporting the Optimised Profile
 
-Choose the export format to suit the receiving software before exporting the DXF.
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
 
 Creating a Project Section from Output
 
-The new section can be viewed in the Visualiser alongside the original model.
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-To export optimised slope angles as a block model CSV, follow Exporting the Section Block Model.
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 2: Layered Slope Next Case 3b: Groundwater with a Toe Anchor
 
-### Case 3b: Groundwater with a Toe Anchor > Case 3b: Groundwater with a Toe Anchor
+### Case 3b: Groundwater with a Toe Anchor
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-3b/
 
 Case 3b
 
-Fix the Toe and Compare the Slope
+### Case 3b: Groundwater with a Toe Anchor > Fix the Toe and Compare the Slope
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-3b/
 
 Reuse the groundwater model from Case 3a, prescribe the lower endpoint, and compare the result with the crest-anchored slope.
 
@@ -1938,11 +2029,11 @@ The supplied Case3B_final.cbf provides the reference setup. Keep the two project
 ### Case 3b: Groundwater with a Toe Anchor > Export and Reuse the Output
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-3b/#export-and-reuse-the-output
 
-On the Simulation page, expand Output Tools.
+On the Simulation page, expand Optimisation results.
 
 Choose the required DXF export format, then click Export DXF.
 
-To bring the optimised geometry back into the project, click Create project section from output.
+To bring the optimised geometry back into the project, click Create project section.
 
 Open Visualiser and find the new section in Navigation.
 
@@ -1958,24 +2049,25 @@ Open Visualiser and find the new section in Navigation.
 
 Exporting the Optimised Profile
 
-Choose the export format to suit the receiving software before exporting the DXF.
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
 
 Creating a Project Section from Output
 
-The new section can be viewed in the Visualiser alongside the original model.
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-To export optimised slope angles as a block model CSV, follow Exporting the Section Block Model.
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 3a: Groundwater with a Crest Anchor Next Case 4: Groundwater and Faults
 
-### Case 4: Groundwater and Faults > Case 4: Groundwater and Faults
+### Case 4: Groundwater and Faults
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/
 
 Case 4
 
-Add Faults to the Groundwater Model
+### Case 4: Groundwater and Faults > Add Faults to the Groundwater Model
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/
 
 Classify groundwater and faults separately from rock layers, assign fault strength properties, and optimise the resulting slope.
 
@@ -2133,11 +2225,11 @@ Confirm that F32 and F42 have the intended strength values, the piezometric line
 ### Case 4: Groundwater and Faults > Export and Reuse the Output
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/#export-and-reuse-the-output
 
-On the Simulation page, expand Output Tools.
+On the Simulation page, expand Optimisation results.
 
 Choose the required DXF export format, then click Export DXF.
 
-To bring the optimised geometry back into the project, click Create project section from output.
+To bring the optimised geometry back into the project, click Create project section.
 
 Open Visualiser and find the new section in Navigation.
 
@@ -2153,33 +2245,501 @@ Open Visualiser and find the new section in Navigation.
 
 Exporting the Optimised Profile
 
-Choose the export format to suit the receiving software before exporting the DXF.
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
 
 Creating a Project Section from Output
 
-The new section can be viewed in the Visualiser alongside the original model.
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-To export optimised slope angles as a block model CSV, follow Exporting the Section Block Model.
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
 
 ### Case 4: Groundwater and Faults > Continue with Your Own Scenarios
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/#continue-with-your-own-scenarios
 
 You have now worked through homogeneous materials, layered geology, groundwater, crest and toe anchors, and faults. Keep separate projects or duplicated sections when changing a scenario, and check all affected inputs before running it. See Creating Different Scenarios for the workflow.
 
-Previous Case 3b: Groundwater with a Toe Anchor Return to Tutorials Overview
+Previous Case 3b: Groundwater with a Toe Anchor Next Case 5: Anisotropic Slope Optimisation with CNI
 
-### Properties > Properties
+### Case 5: Anisotropic Slope Optimisation with CNI
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/
+
+Case 5
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Anisotropic Slope Optimisation with CNI
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/
+
+See CNI model properties for input definitions and Cylwik (2021) for the model reference.
+
+Exercise folder: Files for users/Case_5_CNI in the tutorial models ZIP.
+
+Before starting, complete the account setup. The ZIP includes DXF geometry, starter and completed projects, and reference data.
+
+The example contains seven joint sets, with a 30° dip for the first set and a 90° section azimuth. Joint orientations affect strength; the material boundary remains horizontal.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Create and Import the Section
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#create-and-import-the-section
+
+Download and extract the Tutorial 5 models ZIP above.
+
+Choose File > New.
+
+Choose File > Import Section > DXF and open CNI_GroundModel.dxf from Files for users/Case_5_CNI.
+
+Select Meters under Import as, then click OK.
+
+Click the South face of the view cube. Expand the imported section in Navigation and select MATERIAL_1_Homogeneous_CNI_rock.
+
+Rename the section to DIP_30_AZ_90 before running the simulation.
+
+To skip the import steps, open Case5_starter.cbf and continue below.
+
+The supplied closed region extends from X = 0 to 1600 m and Z = -200 to 195 m. Its lower boundary extends below the planned pit floor so that the analysis has material beneath the 195 m slope. The joint orientations are strength inputs, not instructions to rotate this rectangle.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Define Bench and Material Properties
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#define-bench-and-material-properties
+
+Select MATERIAL_1_Homogeneous_CNI_rock, then enter:
+
+| Property | Value
+
+| Bench height | 15 m
+
+| Bench face angle | 78.5°
+
+| Minimum berm width | 7.5 m
+
+| Unit weight | 26.2 kN/m³
+
+| Strength model | Anisotropic CNI (Cylwik, 2021)
+
+Open the CNI parameter editor from the Strength Model panel.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Enter the CNI Parameters
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#enter-the-cni-parameters
+
+Enter the following strength and orientation values:
+
+| CNI Input | Value
+
+| Fracture cohesion | 27.8 kPa
+
+| Fracture friction angle | 24.2°
+
+| Intact rock cohesion | 8924 kPa
+
+| Intact rock friction angle | 48.6°
+
+| RQD | 30%
+
+| Section orientation source | Entered geographic azimuth
+
+| Section geographic azimuth | 90°
+
+| Model +Y geographic bearing | 0°
+
+| Override estimate | Off
+
+The section azimuth is measured clockwise from North, so 90° points east. The first joint set dips 30° towards 180° (south).
+
+Click Add joint set until there are seven rows, then enter every row below. Probabilities are decimal values between 0 and 1, lengths and spacings are in metres, and dip directions are bearings clockwise from North.
+
+See the CNI joint-set guide for an explanation of dip, dip direction, mean spacing and mean length.
+
+| Joint Set | Probability | Dip Direction (°) | Dip (°) | Mean Length (m) | Mean Spacing (m)
+
+| 1 | 1.00 | 180 | 30 | 15.8 | 0.2
+
+| 2 | 0.44 | 106 | 80 | 10.1 | 1.4
+
+| 3 | 0.33 | 348 | 72 | 6.1 | 1.3
+
+| 4 | 0.26 | 36 | 74 | 7.5 | 1.3
+
+| 5 | 0.42 | 279 | 64 | 7.0 | 1.4
+
+| 6 | 0.19 | 348 | 55 | 7.7 | 1.6
+
+| 7 | 0.37 | 42 | 57 | 7.1 | 1.3
+
+Case 5 CNI Parameters
+
+CNI inputs for this exercise. The shared-reference note shown in the screenshot does not apply to local edits made through Edit section inputs.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Inspect the Directional Strength
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#inspect-the-directional-strength
+
+Before applying the inputs, click Plot / table.
+
+On Section plot, check that the heading reports section azimuth 90°.
+
+Inspect the cohesion and friction-angle curves. Cohesion uses the left axis in kPa; friction angle uses the right axis in degrees.
+
+Check the calculated values below, then close the preview and click Apply in the CNI parameter editor.
+
+For these inputs, the preview reports:
+
+| Calculated Quantity | Reference Value
+
+| Intact rock weighting factor | 0.0996
+
+| Rock bridge cohesion | 913.862 kPa
+
+| Rock bridge friction angle | 33.646°
+
+These rock-bridge values are calculated from the inputs. Do not enter them in place of the fracture or intact-rock strengths.
+
+Case 5 Section Strength Curve
+
+The curve uses 91 samples from -90° to +90°. These dips describe possible shear-plane orientations in the section, not the bench face or overall slope angle.
+
+Positive signed dip falls towards the section’s +X direction; negative signed dip falls towards -X. At this orientation, those geographic bearings are 90° and 270°, respectively. Horizontal planes have no unique down-dip bearing.
+Optional: inspect the numerical table and 3D stereonets
+
+Open Section table to inspect the strength values at individual signed shear-plane dips.
+
+Case 5 Directional Strength Table
+
+The table, section plot and simulation export use the same directional strength values.
+
+Open 3D stereonets to inspect the material across other plane orientations.
+
+Case 5 CNI Stereonets
+
+The stereonets describe the material across 3D orientations and remain unchanged when only the section azimuth changes.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Set the Slope Geometry
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#set-the-slope-geometry
+
+Select DIP_30_AZ_90 in Navigation and enter:
+
+| Section Input | Value
+
+| Bench definition | Bench height
+
+| Target FoS | 1.30
+
+| Slope Anchor > Prescribed point | Crest
+
+| Horizontal Crest Position | 800 m
+
+| Crest elevation | 195 m, on the upper surface
+
+| Failure Direction | Right to left
+
+| Target slope height | 195 m
+
+| Bench-compatible slope height | 195 m
+
+| Roads, water table, faults and external loads | None
+
+The height fits 13 × 15 m = 195 m. Check that the crest is at X = 800 m, Z = 195 m, the planned toe elevation is Z = 0 m, and the estimated OSA search range is approximately 13.7° to 54.9°.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Save and Run the Simulation
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#save-and-run-the-simulation
+
+Choose File > Save As and save the project as Case5_working.cbf in the exercise folder. Use a separate working folder if you want to keep the supplied reference project for comparison.
+
+Select the Simulation tab beside Visualiser, at the bottom of the main workspace, then select DIP_30_AZ_90.
+
+Set Simulation results location to Automatic. A section simulation folder is created beside the saved .cbf project when the simulation starts.
+
+Click Start. If Simulation Check lists an issue, use Fix to open the affected field, correct it, and select Check Again.
+
+Once the check passes, click Start again. Review any later geometry or groundwater warnings and select your configured account if prompted. If the folder belongs to another account, cancel and choose a separate Custom folder to keep its existing results.
+
+Monitor the Node status summary and use Fetch results to retrieve the output.
+
+For more detail, see Running Simulations. If the analysis does not start, use Simulation Does Not Start.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Review the Results
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#review-the-results
+
+The completed saved run reports:
+
+| Result | Reference Value
+
+| Target FoS | 1.30
+
+| Achieved FoS | 1.3164
+
+| Overall slope angle | 52.8°
+
+| Slope height | 195 m
+
+| Bench intervals | 13 × 15 m
+
+| Fixed crest | X = 800 m, Z = 195 m
+
+Case 5 Saved Simulation Result
+
+Saved result for this exercise. The plot rounds FoS to 1.316; green OFA labels describe individual profile segments.
+
+Confirm that FoS meets the target, the crest stays at X = 800 m, Z = 195 m, the toe is at Z = 0 m, and the slope retains 13 × 15 m benches over 195 m. Use the overall slope angle for comparison, rather than an individual green OFA label.
+
+Results may vary with solver version. If yours differs substantially, check the seven joint sets, section orientation, failure direction, crest coordinates and optimiser settings.
+
+### Case 5: Anisotropic Slope Optimisation with CNI > Export and Reuse the Output
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-5/#export-and-reuse-the-output
+
+On the Simulation page, expand Optimisation results.
+
+Choose the required DXF export format, then click Export DXF.
+
+To bring the optimised geometry back into the project, click Create project section.
+
+Open Visualiser and find the new section in Navigation.
+
+| Export option | When to use it
+
+| Rocscience | Prepare a 2D DXF for Rocscience software. The orientation is converted to the required import plane and the closed external boundary is generated automatically.
+
+| Global | Keep the original global coordinates for comparison with the source model.
+
+| Local XZ | Align the section with the XZ plane, with a fixed Y coordinate.
+
+| Local XY | Flatten the section onto the XY plane, with a fixed Z coordinate.
+
+Exporting the Optimised Profile
+
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
+
+Creating a Project Section from Output
+
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
+
+For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
+
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+
+Previous Case 4: Groundwater and Faults Next Case 6: Anisotropic Slope Optimisation with ALM2
+
+### Case 6: Anisotropic Slope Optimisation with ALM2
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/
+
+Case 6
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Anisotropic Slope Optimisation with ALM2
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/
+
+This example uses the second-generation Anisotropic Linear Model (ALM2). See ALM2 model properties for input definitions and model references.
+
+Exercise folder: Files for users/Case_6_ALM2 in the tutorial models ZIP.
+
+Before starting, complete the account setup. The ZIP includes DXF geometry, starter and completed projects, and reference data.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Create and Import the Section
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#create-and-import-the-section
+
+Download and extract the Tutorial 6 models ZIP above.
+
+Choose File > New.
+
+Choose File > Import Section > DXF and open ALM2_GroundModel.dxf from Files for users/Case_6_ALM2.
+
+Select Meters under Import as, then click OK.
+
+Click the South face of the view cube. Expand the section in Navigation and select ALM2_rock.
+
+Rename the section to Case6_ALM2 before running the simulation.
+
+To skip the import steps, open Case6_starter.cbf and continue below.
+
+The imported topography has a 59° planar face between elevations 0 and 195 m, with horizontal ground on either side. The region extends below the toe to allow trial failure surfaces.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Define Bench and Material Properties
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#define-bench-and-material-properties
+
+Select ALM2_rock, then enter:
+
+| Property | Value
+
+| Bench height | 15 m
+
+| Bench face angle | 90°
+
+| Minimum berm width | 7.5 m
+
+| Unit weight | 26.2 kN/m³
+
+| Strength model | Anisotropic linear (ALM2)
+
+Open the ALM2 parameter editor from the Strength Model panel.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Enter the ALM2 Parameters
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#enter-the-alm2-parameters
+
+Enter the two strength envelopes:
+
+| Strength Input | Bedding | Rock Mass
+
+| Cohesion (kPa) | 11 | 385
+
+| Friction angle (°) | 21 | 53
+
+Define the bedding orientation directly in this section:
+
+| Orientation Input | Value
+
+| Bedding orientation | Apparent dip — entered for this section
+
+| Apparent bedding dip | +90°
+
+The +90° dip represents vertical bedding; no geographic dip direction is required. For the alternative true-dip method, see the ALM2 setup guide.
+
+Enter the estimated transition angles:
+
+| Transition Input | Estimated Value | Side
+
+| A1 | 2.3° | Negative
+
+| B1 | 52.8° | Negative
+
+| A2 | 0° | Positive
+
+| B2 | 21.3° | Positive
+
+These are estimated example values, not calibrated design parameters.
+
+Case 6 ALM2 Parameters
+
+ALM2 editor with the inputs for this exercise.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Check the Strength Transition
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#check-the-strength-transition
+
+The horizontal axis is shear-plane dip minus bedding dip. Check the transition graph before clicking Apply:
+
+Bedding strength applies from −2.3° to 0°.
+
+Rock-mass strength applies at −52.8° and below, and +21.3° and above.
+
+Between these ranges, strength transitions linearly between the two envelopes.
+
+A2 = 0° is valid. Each side must satisfy 0 ≤ A < B ≤ 90°; both transition widths remain greater than zero.
+
+Case 6 Estimated Strength Transition
+
+Angular transition between bedding and rock-mass strength.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Set the Slope Geometry
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#set-the-slope-geometry
+
+Select Case6_ALM2 in Navigation and enter:
+
+| Section Input | Value
+
+| Bench definition | Bench height
+
+| Target FoS | 1.30
+
+| Slope Anchor > Prescribed point | Crest
+
+| Horizontal Crest Position | 165.479 m
+
+| Crest elevation | 195 m, on the upper plateau
+
+| Failure Direction | Right to left
+
+| Target slope height | 195 m
+
+| Bench-compatible slope height | 195 m
+
+| Roads, water table, faults and external loads | None
+
+Check that the estimated OSA search range is approximately 49.7° to 63.4°. The prescribed crest lies behind the top of the imported planar face.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Save and Run the Simulation
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#save-and-run-the-simulation
+
+Choose File > Save As and save the project as Case6_working.cbf in the exercise folder. Use a separate working folder if you want to keep the supplied reference project for comparison.
+
+Select the Simulation tab beside Visualiser, at the bottom of the main workspace, then select Case6_ALM2.
+
+Set Simulation results location to Automatic. A section simulation folder is created beside the saved .cbf project when the simulation starts.
+
+Click Start. If Simulation Check lists an issue, use Fix to open the affected field, correct it, and select Check Again.
+
+Once the check passes, click Start again. Review any later geometry or groundwater warnings and select your configured account if prompted. If the folder belongs to another account, cancel and choose a separate Custom folder to keep its existing results.
+
+Monitor the Node status summary and use Fetch results to retrieve the output.
+
+For more detail, see Running Simulations. If the analysis does not start, use Simulation Does Not Start.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Review the Results
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#review-the-results
+
+The supplied completed project contains this saved example result:
+
+| Result | Saved Example Value
+
+| Target FoS | 1.30
+
+| Achieved FoS | 1.7225
+
+| Overall slope angle | 56.55°
+
+| Slope height | 195 m
+
+| Bench intervals | 13 × 15 m
+
+| Fixed crest | X = 165.479 m, Z = 195 m
+
+Case 6 Saved Simulation Result
+
+The plot displays FoS rounded to 1.723.
+
+Confirm that the crest remains at X = 165.479 m, Z = 195 m, the toe is at Z = 0 m, and the profile retains 13 × 15 m benches over 195 m. Compare the overall slope angle, rather than an individual green OFA label.
+
+The saved FoS exceeds 1.30, but is not within the specified 1% tolerance of that target. Results may vary with solver version; review the final log and compare the inputs if your run differs.
+
+### Case 6: Anisotropic Slope Optimisation with ALM2 > Export and Reuse the Output
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-6/#export-and-reuse-the-output
+
+On the Simulation page, expand Optimisation results.
+
+Choose the required DXF export format, then click Export DXF.
+
+To bring the optimised geometry back into the project, click Create project section.
+
+Open Visualiser and find the new section in Navigation.
+
+| Export option | When to use it
+
+| Rocscience | Prepare a 2D DXF for Rocscience software. The orientation is converted to the required import plane and the closed external boundary is generated automatically.
+
+| Global | Keep the original global coordinates for comparison with the source model.
+
+| Local XZ | Align the section with the XZ plane, with a fixed Y coordinate.
+
+| Local XY | Flatten the section onto the XY plane, with a fixed Z coordinate.
+
+Exporting the Optimised Profile
+
+Earlier layout: the current panel is Optimisation results. Choose the export format to suit the receiving software.
+
+Creating a Project Section from Output
+
+In the current app, use Optimisation results > Create project section. View the new section in the Visualiser.
+
+For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
+
+For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+
+Previous Case 5: Anisotropic Slope Optimisation with CNI Return to Tutorials Overview
+
+### Properties
 URL: https://optimalslope.github.io/manual/pages/properties/6-properties/
 
 Simulation input reference
 
-Properties
+### Properties > Properties
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/
 
 Reference guide for slope anchors, bench and rock inputs, loads, faults, roads, and groundwater settings used to define simulations.
 
-1 Bench Height Understand fixed and estimated bench height definitions. 2 Bench Properties Review unit weight, bench face angle, berm width, and bench count. 3 Rock Properties Set Hoek-Brown or Mohr-Coulomb strength parameters. 4 Section Properties Define the slope anchor, slope geometry, target FoS, loads, roads, and water-pressure method. 5 Transfer Properties Reuse section settings and mapped layer properties on another section. 6 Faults Add fault polylines, define fault segmentation, and assign material properties. 7 Water Table Define the piezometric line for selected cross-sections.
+1 Bench Height Understand fixed and estimated bench height definitions. 2 Bench Properties Review unit weight, bench face angle, berm width, and bench count. 3 Rock Properties Set rock-mass strength, CNI joint sets and ALM2 bedding parameters. 4 Section Properties Define the slope anchor, slope geometry, target FoS, loads, roads, and water-pressure method. 5 Transfer Properties Reuse section settings and mapped layer properties on another section. 6 Faults Add fault polylines, define fault segmentation, and assign material properties. 7 Water Table Define the piezometric line for selected cross-sections.
 
 Bench geometry
 
@@ -2242,9 +2802,12 @@ URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#rock-p
 
 Rock strength properties are set according to the selected strength model.
 
-Hoek-Brown or Mohr-Coulomb properties are set depending on the strength model of the material type.
+Select the strength model for the material, then enter its corresponding parameters. The models below use different descriptions of rock-mass strength; choose inputs appropriate to the geological conditions and available test data.
 
-Hoek-Brown Strength Model
+Choose a model: Hoek-Brown, Mohr-Coulomb, CNI or ALM2.
+
+### Properties > Hoek-Brown Strength Model
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#hoek-brown-strength-model
 
 | Name | Measurement type | Info
 
@@ -2258,7 +2821,8 @@ Hoek-Brown Strength Model
 
 | Disturbance Factor | - | Factor accounting for rock mass strength reduction due to stress relaxation and blasting.
 
-Mohr-Coulomb Strength Model
+### Properties > Mohr-Coulomb Strength Model
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#mohr-coulomb-strength-model
 
 | Name | Measurement type | Info
 
@@ -2267,6 +2831,174 @@ Mohr-Coulomb Strength Model
 | Cohesion | kPa | Cohesion of the rock mass.
 
 Bench and rock properties can be set for individual 3D stratigraphic models. If sections are generated using the slicing tool, they automatically inherit these properties. If sections are imported directly, properties can be set manually for each layer in a particular section.
+
+For anisotropic strength, see the CNI model and joint-set guide or the ALM2 setup guide.
+
+Anisotropic strength
+
+### Properties > Anisotropic CNI (Cylwik, 2021)
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#cni-strength-model
+
+Describe joint sets and inspect how rock-mass strength varies with shear-plane orientation.
+
+CNI calculates direction-dependent cohesion and friction angle using fracture strength, intact-rock strength, RQD and the orientation and dimensions of the joint sets within a rock material.
+
+Follow the six steps below to enter the material inputs, check the directional strength previews and apply the settings.
+
+Before you start: have the fracture and intact-rock strengths, RQD, section orientation and joint-set measurements available. Use parameters selected for your material; screenshot values are examples.
+
+Follow the steps and use the numbered highlights to find each control in the app. Screenshot values are examples. Enlarge a screenshot for a closer view.
+
+In the App
+
+CNI App Screenshot
+
+CNI Joint-Set Guide
+
+1. Joint sets
+
+A joint set is a group of approximately parallel fractures. Define each set within a rock material as a separate row in the CNI editor.
+
+2. Dip: inclination from horizontal
+
+Dip measures how steeply the joint plane tilts, from 0° (horizontal) to 90° (vertical). Measure it along the dip direction.
+
+3. Dip direction: bearing from North
+
+Dip direction is the bearing towards which the joint plane slopes down, measured clockwise from North. In this example, the joint dips 30° towards 180° (south).
+
+4. Mean spacing and mean length
+
+Mean spacing is the average perpendicular distance between adjacent joints in a set. Mean length describes their average extent along the fractures. Enter both in metres.
+
+CNI inputs and section orientation
+
+Enter fracture and intact-rock cohesion in kPa, friction angles in degrees, and RQD as a percentage. The intact-rock weighting factor is estimated from RQD; Override estimate allows an explicit value to be entered.
+
+Each joint set has an occurrence probability between 0 and 1, a dip and geographic dip direction, and mean length and spacing in metres.
+
+Geographic bearings are clockwise from North. Model +Y geographic bearing relates the model coordinate system to North. The section azimuth can be entered or calculated from the section geometry, according to the selected orientation source.
+
+The section plot and numerical table use the same directional strength values as the simulation export. The app accounts for the selected failure direction, including reversed section orientations. The stereonets describe the material across 3D orientations.
+
+Use 3D settings or edit a section
+
+Cross-sections generated from a 3D rock unit initially use its CNI inputs. Use Edit section inputs to change the selected section layer independently. Applying the changes leaves the source rock unit and other sections unchanged. Use 3D source settings restores inheritance from the source unit. Materials in directly imported sections have their own inputs.
+
+CNI model reference
+
+Cylwik, S. D. (2021). Three-Dimensional Anisotropic Shear Strength of Jointed Rock Masses. 55th U.S. Rock Mechanics/Geomechanics Symposium, Houston, Texas, 20–23 June. ARMA 21–1799.
+
+For a worked example with input tables, app screenshots and a saved simulation result, follow Tutorial 5: Anisotropic Slope Optimisation with CNI.
+
+Anisotropic strength
+
+### Properties > Anisotropic Linear Model (ALM2)
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#alm2-strength-model
+
+Enter bedding and rock-mass strengths, define bedding orientation, and check the settings for your section.
+
+Anisotropic linear (ALM2) represents strength anisotropy: shear strength varies with the orientation of the shear plane relative to bedding. It uses separate Mohr-Coulomb cohesion and friction-angle parameters for the bedding planes and the rock mass. Four transition angles allow different transitions between bedding and rock-mass strength on either side of the bedding plane.
+
+Select Anisotropic linear (ALM2) in the material’s strength-model selector and open its parameters. Follow the five steps below to enter the inputs, check the previews and apply the settings.
+
+Before you start: have the bedding and rock-mass strength parameters, bedding orientation and four transition angles available. Use parameters selected for your material; screenshot values are examples.
+
+A 3D rock unit requires true bedding dip and geographic dip direction. An apparent dip entered directly is a section-specific input; it cannot define the bedding orientation of a shared 3D material.
+
+Follow the steps and use the numbered highlights to find each control in the app. Screenshot values are examples. Enlarge a screenshot for a closer view.
+
+How will you define bedding orientation?
+
+Explore Transition Angles
+
+Change A1, B1, A2 and B2 to see the two transition zones and the bedding-strength range move. The vertical scale shows the transition between the bedding and rock-mass strength envelopes; actual strength depends on your material parameters and stress.
+
+Negative Side · A1 / B1 A1 (°) B1 (°) Positive Side · A2 / B2 A2 (°) B2 (°)
+
+For each side: 0 ≤ A < B ≤ 90°.
+
+Negative-Side Transition−22° to −12°
+
+Bedding Strength−12° to +29°
+
+Positive-Side Transition+29° to +46°
+
+Example exploration. Edit project parameters in the app.
+
+Explore Apparent Dip
+
+Change the inputs or drag the section-bearing slider. You can also select a bearing on the curve. This preview explores bedding geometry; project settings are edited in the app.
+
+True bedding dip (°) Bedding dip direction (°) Section +X bearing (°)
+Section +X bearing · clockwise from North
+
+Apparent bedding dip28.4812°
+
+Plan View
+
+Green: beddingBlue: section +X
+
+All bearings are clockwise from North. Positive apparent dip falls towards section +X; negative apparent dip falls towards −X.
+
+Vertical Views
+
+In the App
+
+ALM2 App Screenshot
+
+ALM2 Details
+
+Expand a topic for definitions and additional guidance.
+Strength parameters and units
+
+| Input | Units | Meaning
+
+| Bedding strength — Cohesion | kPa | Cohesion of the bedding planes.
+
+| Bedding strength — Friction angle | Degrees | Friction angle of the bedding planes.
+
+| Rock-mass strength — Cohesion | kPa | Cohesion of the rock mass.
+
+| Rock-mass strength — Friction angle | Degrees | Friction angle of the rock mass.
+
+Cohesion must be non-negative. Friction angles must be at least 0° and less than 90°. Use parameters selected for your material; screenshot values are examples.
+
+If rock-mass cohesion or friction angle is below its bedding value, the app shows a warning. This does not prevent applying otherwise valid inputs. Transition pairs must still satisfy 0 ≤ A < B ≤ 90°, and all required inputs must be finite and within their allowed ranges.
+
+Transition angle definitions
+
+The editor measures the angle of the shear plane relative to bedding as shear-plane dip minus bedding dip. Angles are expressed between −90° and +90° because a plane repeats every 180°. A1/B1 apply to negative relative angles, and A2/B2 to positive relative angles.
+
+Bedding strength applies from −A1 to +A2.
+
+Between −B1 and −A1, and between +A2 and +B2, strength transitions between the bedding and rock-mass envelopes.
+
+Rock-mass strength is reached at −B1 and +B2.
+
+When using true dip and dip direction, the two sides are defined relative to the bedding dip direction. For directly entered apparent dip, they are defined relative to the section’s reference +X direction. The app accounts for section orientation automatically; do not manually swap A1/A2 and B1/B2 simply because a section is reversed.
+
+The diagram displays the angular transition, rather than a factor-of-safety result. It can be previewed as soon as the four transition angles are valid, even while other fields are incomplete.
+
+True and apparent dip
+
+Apparent dip depends on the section orientation. A section along the bedding dip direction shows the true dip. A section along strike shows an apparent dip of 0° for non-vertical bedding. The app accounts for section orientation and any mirroring required by the selected failure direction when preparing simulation inputs.
+
+For vertical bedding, apparent dip cannot be determined when the section plane is parallel to the bedding plane. The app flags this as undefined. Review the bedding and section orientations before exporting simulation inputs.
+
+Use 3D settings or edit a section
+
+Cross-sections generated from a 3D rock unit use that unit’s ALM2 parameters. Use Edit section inputs to change the parameters for a rock layer in one section. Applying the changes affects only that layer in the selected section; the 3D rock unit and other sections keep their existing parameters. Use 3D source settings restores the link to the 3D rock unit, so the section uses its latest parameters.
+
+ALM2 references
+
+The parameter window also includes ALM2 transition angles and references. It links to both parts of Mercer’s model-development overview:
+
+Mercer, K. G. (2012). The history and development of the anisotropic linear model: Part 1. Australian Centre for Geomechanics Newsletter, Vol. 38, July, pp. 13–16.
+
+Mercer, K. G. (2013). The history and development of the anisotropic linear model: Part 2. Australian Centre for Geomechanics Newsletter, Vol. 40, July, pp. 1–5.
+
+The documented ALM2 inputs require a simulation solver that supports ALM2.
 
 Section-level inputs
 
@@ -2594,16 +3326,17 @@ Help and Solutions — common geometry, OSA search region, simulation, and expor
 
 Glossary — definitions of common OptimalSlope terms.
 
-### Project Management > Project Management
+### Project Management
 URL: https://optimalslope.github.io/manual/pages/project/3-project-management/
 
 Project setup and data management
 
-Project Management
+### Project Management > Project Management
+URL: https://optimalslope.github.io/manual/pages/project/3-project-management/
 
 Create, save, load, import, slice, trim, and export project data in Slope Optimiser.
 
-1 Create Projects Start a new project using the menu, shortcut, or toolbar button. 2 Save and Load Save project files and open existing Slope Optimiser project data. 3 Import Data Import stratigraphy, sections, water surfaces, and boundary surfaces. 4 Create Sections Generate cross-sections from selected 3D shapes using slicing. 5 Trim Sections Use boundary surfaces to trim sections to excavation or pushback limits. 6 Export Data Export shapes, project geometry, and cross-section simulation data.
+1 Create Projects Start a new project using the menu, shortcut, or toolbar button. 2 Save and Load Save project files and open existing Slope Optimiser project data. 3 Import Data Import stratigraphy, sections, water surfaces, and boundary surfaces. 4 Create Sections Generate cross-sections from selected 3D shapes using slicing. 5 Trim Sections Use boundary surfaces to trim sections to excavation or pushback limits. 6 Export Data Export geometry, block models with slope angles, and cross-section simulation inputs.
 
 Project creation
 
@@ -2805,13 +3538,13 @@ Export data
 ### Project Management > Exporting Project Data
 URL: https://optimalslope.github.io/manual/pages/project/3-project-management/#exporting-project-data
 
-Export selected geometry or cross-section data for downstream modelling and simulation workflows.
+Export geometry, 3D block models, 2D section grids, or cross-section simulation inputs.
 
 Exporting 2D/3D shapes
 
 Selected shapes in the visualiser can be exported by clicking Export in the file menu.
 
-Supported export file formats
+Shape export formats
 
 | Format | Description | File extension
 
@@ -2823,6 +3556,32 @@ Supported export file formats
 
 | IMAGE | Image format | .bmp
 
+Exporting block models
+
+Export a 3D block model as CSV, with slope angles assigned from optimised section results by sector and elevation. Open Export > Block model on the main toolbar; you do not need to select a section first.
+
+Open Define sectors and choose the export area: selected closed 3D rock layers, a separate model envelope, or a plan boundary with an elevation range.
+
+Define the sector boundaries and assign an optimised section to each sector. Use current, fetched results for the sections supplying slope angles.
+
+Select the sectors to export and enter the X, Y and Z block dimensions, grid origin and coordinate system.
+
+Review the Plan or 3D preview and Angle coverage. Choose Combined CSV or CSV per sector and any optional files.
+
+Click Export CSV and choose the output location.
+
+Block Model Export
+
+Review the block model and slope-angle coverage before exporting.
+
+The CSV contains block-centre coordinates, block dimensions, sector identifiers, slope angles and their sources. Optional DXF files contain the outer plan boundary and sector dividing lines; the Excel sector report (.xlsx) provides sector and angle information for review.
+
+For one cross-section, use Simulation > Optimisation results > Export 2D section grid. Set the X and Z block dimensions, origin and coordinate system, review the rectangular grid, then export its CSV.
+
+Blocks without valid section results have blank slope angles, not 0°. Check angle coverage before export. When importing the CSV into mine-planning software, match its coordinate system, grid origin and block dimensions.
+
+Follow the block-model export guide for the illustrated workflow, or see export details for CSV columns, coordinates and optional files.
+
 Exporting cross-section data
 
 A project can contain multiple cross-sections. Each cross-section can be considered an individual simulation project containing the properties required for the simulation.
@@ -2833,12 +3592,13 @@ Select a cross-section.
 
 In the Properties panel, select Export under the tools section.
 
-### Controls > Controls
+### Controls
 URL: https://optimalslope.github.io/manual/pages/controls/1-interface/
 
 Interface guide
 
-Visualisation Controls
+### Controls > Visualisation Controls
+URL: https://optimalslope.github.io/manual/pages/controls/1-interface/
 
 Use the visualisation controls to navigate the model, change the viewing direction, adjust object display styles, and manage selected slices or 3D models in the project.
 
@@ -3017,7 +3777,7 @@ Deletes the selected item from the project.
 
 Use transparency together with wireframe display when checking internal stratigraphy, overlapping geometry, fault surfaces, or trimmed cross-section boundaries.
 
-### Help and Solutions > Help and Solutions
+### Help and Solutions
 URL: https://optimalslope.github.io/manual/pages/troubleshooting/
 
 Help and Solutions
@@ -3174,6 +3934,20 @@ Select Overwrite and start only if you intend to replace the existing run with a
 
 Fetching an existing cloud run requires its original account to be configured on this computer. Starting a new run with your account does not grant access to another account’s cloud results.
 
+CNI or ALM2 inputs are incomplete
+
+For CNI, complete the fracture and intact-rock strengths, RQD and every joint-set row. Lengths and spacings must be greater than zero. Enter the section geographic azimuth or choose Calculate from 3D slice with a valid model +Y bearing.
+
+For ALM2, complete both strength envelopes and the bedding orientation. Each transition pair must satisfy 0 ≤ A < B ≤ 90°. The transition graph only needs valid A1, B1, A2 and B2; it can appear before the remaining inputs are complete.
+
+An ALM2 warning about rock-mass strength being below bedding strength is advisory. It does not prevent Apply or export when the required inputs are valid.
+
+A shared 3D ALM2 material requires true dip and dip direction. If vertical bedding gives an undefined apparent dip, check that the section intersects the bedding plane.
+
+For an inherited section layer, choose Edit section inputs to make a local change, or Use 3D source settings to restore inheritance.
+
+See the CNI setup guide and ALM2 setup guide for the input definitions and previews.
+
 Related workflow section Review the full simulation setup workflow.
 
 Results and exports
@@ -3215,11 +3989,13 @@ Block model output does not look correct
 
 Check that:
 
-3D (X, Y, Z) export has associated 3D stratigraphy; for a section without it, use 2D (X, Z);
+3D block model export has a defined area: closed rock layers, a separate ground envelope, or a plan boundary with an elevation range. A 3D geological model is not required for the plan-boundary option;
+
+selected sectors have the intended section assignments and current optimisation results;
 
 block dimensions are appropriate for the model scale;
 
-the grid origin and Block coordinates option match the downstream model;
+the grid origin and coordinate system match the downstream model;
 
 exported coordinates are treated as block centres, not block corners;
 
@@ -3227,14 +4003,19 @@ exported fields are mapped correctly in downstream software;
 
 slope-angle fields are imported as numeric attributes where required.
 
-Grey preview blocks have blank slope-angle values. The exported grid is rectangular and is not clipped to material boundaries.
+Grey preview blocks have blank slope-angle values. Review Angle coverage to distinguish optimised angles, values below the toe, the above-crest fallback and missing results. A blank angle is not 0°.
 
-### Data Preparation > Data Preparation
+A 3D block model includes blocks whose centres lie inside the selected volume and sectors. A plan boundary uses the XY outline and elevation range, so air blocks may be included. A standalone 2D section grid is rectangular and has blank angles outside the optimised profile’s elevation range.
+
+Open Export > Block model on the main toolbar for 3D export. For one section, use Simulation > Optimisation results > Export 2D section grid. Follow the block-model export guide for the current workflow.
+
+### Data Preparation
 URL: https://optimalslope.github.io/manual/pages/Data Suitability/7-data/
 
 Input quality and geometry checks
 
-Data Preparation
+### Data Preparation > Data Preparation
+URL: https://optimalslope.github.io/manual/pages/Data Suitability/7-data/
 
 Prepare 3D stratigraphy and section data for reliable cross-section generation, material assignment, and simulation results in Slope Optimiser.
 
@@ -3388,7 +4169,7 @@ Help and Solutions — common geometry, OSA search region, simulation, and expor
 
 Glossary — definitions of common OptimalSlope terms.
 
-### Glossary > Glossary
+### Glossary
 URL: https://optimalslope.github.io/manual/pages/glossary/
 
 Reference
@@ -3520,7 +4301,7 @@ The weight of material per unit volume, entered in kN/m³. It contributes to the
 ### Glossary > Strength model
 URL: https://optimalslope.github.io/manual/pages/glossary/
 
-A mathematical relationship used to describe how a material resists failure under stress. Slope Optimiser supports the Mohr-Coulomb and Hoek-Brown models for rock layers.
+A mathematical relationship used to describe how a material resists failure under stress. Rock layers can use Mohr-Coulomb, Hoek-Brown, anisotropic CNI or ALM2.
 
 ### Glossary > Mohr-Coulomb model
 URL: https://optimalslope.github.io/manual/pages/glossary/
@@ -3531,6 +4312,41 @@ A linear shear-strength model defined primarily by cohesion and friction angle.
 URL: https://optimalslope.github.io/manual/pages/glossary/
 
 An empirical, non-linear strength criterion for rock masses. Its inputs describe intact-rock strength, rock-mass condition, material characteristics, confinement, and disturbance.
+
+### Glossary > Anisotropic Linear Model (ALM2)
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+An anisotropic strength model with separate Mohr-Coulomb parameters for bedding planes and the rock mass. Shear strength depends on the angle of the shear plane relative to bedding. Four transition angles, A1/B1 and A2/B2, define the transitions between bedding and rock-mass strength on the two sides. See ALM2 parameters.
+
+### Glossary > Anisotropic CNI (Cylwik, 2021)
+URL: https://optimalslope.github.io/manual/pages/glossary/#cni-model
+
+A directional strength model using fracture and intact-rock strengths, RQD and joint-set properties to calculate cohesion and friction angle for different shear-plane orientations. The section plot and numerical table use the section’s orientation; the stereonets describe strength across 3D orientations. See CNI parameters.
+
+### Glossary > Joint set
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+A family of approximately parallel fractures within a rock material. Each CNI row defines one set’s occurrence probability, dip direction, dip, mean length and mean spacing. A joint set is not a separate geological layer.
+
+### Glossary > Mean length and mean spacing
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+In CNI, mean length describes the fracture’s extent along the joint; mean spacing is the perpendicular distance between adjacent joints in the same set. Both are entered in metres and must be greater than zero. Their ratio contributes to the directional strength calculation. See the joint-set diagram.
+
+### Glossary > RQD and intact-rock weighting factor
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+Rock Quality Designation (RQD) is entered as a percentage from 0 to 100. CNI estimates the dimensionless intact-rock weighting factor as w = 0.44 × (RQD / 100)² + 0.06. Override estimate allows a calibrated value from 0 to 1; turning it off restores the RQD estimate.
+
+### Glossary > True bedding dip and dip direction
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+True dip is the steepest downward inclination of a bedding plane from horizontal. Dip direction is the geographic bearing, clockwise from North, towards which the plane dips.
+
+### Glossary > Apparent bedding dip
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+The inclination of bedding as seen in a particular vertical section. It depends on the section direction and can differ from the true dip. In ALM2, directly entered apparent dip uses the section’s reference +X direction; the geographic preview shows the calculated dip relative to the selected final +X bearing. Positive dip falls towards +X and negative dip towards −X in the relevant axes. The app accounts for failure-direction mirroring when preparing simulation inputs.
 
 ### Glossary > Friction angle (φ)
 URL: https://optimalslope.github.io/manual/pages/glossary/
@@ -3723,7 +4539,17 @@ An individual face entity in a DXF file. A model exported as separate 3D Faces r
 ### Glossary > Block model
 URL: https://optimalslope.github.io/manual/pages/glossary/
 
-A 3D grid of blocks used to represent material, geometry, or simulation result attributes such as slope angle.
+A grid of blocks used to represent material, geometry, or result attributes such as slope angle. OptimalSlope exports a 3D grid across sectors or a standalone rectangular 2D section grid. A 3D grid can use closed rock layers, a separate ground envelope, or a plan boundary and elevation range without a 3D geological model.
+
+### Glossary > Sector (block model export)
+URL: https://optimalslope.github.io/manual/pages/glossary/#export-sector
+
+A part of the block model area represented by one optimised cross-section. The section provides slope angles at each elevation within that sector. All selected sectors use the same block dimensions and origin. See sector setup.
+
+### Glossary > Angle source (AngSrc)
+URL: https://optimalslope.github.io/manual/pages/glossary/
+
+A numeric field in the 3D block model CSV identifying how each slope angle was assigned: optimised profile (1), lowest optimised bench below the toe (2), user-specified angle above the crest (0), or no valid optimisation results (3). For AngSrc = 3, the SlopeAng field is blank; AngSrc itself is not blank. A blank slope angle means missing data, not 0°. The standalone 2D section grid has a slope_angle field and no AngSrc field.
 
 ### Glossary > JSON simulation export
 URL: https://optimalslope.github.io/manual/pages/glossary/
