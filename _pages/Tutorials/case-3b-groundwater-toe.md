@@ -26,7 +26,7 @@ next_case_title: "Case 4: Groundwater and Faults"
 
 <section class="os-tutorials-hero" markdown="0">
 <div class="kicker">Case 3b</div>
-<div class="os-tutorials-hero-title">Fix the Toe and Compare the Slope</div>
+<h1 id="{{ page.id }}" class="os-tutorials-hero-title no_toc">Fix the Toe and Compare the Slope</h1>
 <p>Reuse the groundwater model from Case 3a, prescribe the lower endpoint, and compare the result with the crest-anchored slope.</p>
 </section>
 

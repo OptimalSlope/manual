@@ -7,8 +7,9 @@
         <span>Expand</span>
       </button>
     </div>
-    <button class="os-expandable-media-stage" type="button" data-media-expand aria-label="Expand {{ include.title | escape }}">
-      <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" style="width: auto; max-width: 100%; height: auto;" loading="lazy">
+    <button class="os-expandable-media-stage" type="button" data-media-expand aria-label="Expand {{ include.title | escape }}" {% if include.crop_height %}style="position:relative;display:block;width:100%;aspect-ratio:{{ include.width }}/{{ include.crop_height }};overflow:hidden"{% endif %}>
+      <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" style="{% if include.crop_height %}position:absolute;top:0;left:0;width:100%;max-width:none;height:auto;transform:translateY(-{{ include.crop_top | default: 0 | times: 100.0 | divided_by: include.height }}%);{% else %}width: auto; max-width: 100%; height: auto;{% endif %}" loading="lazy">
+      {% if include.markers %}{% assign markers = include.markers | split: '|' %}{% for marker in markers %}{% assign point = marker | split: ',' %}<span class="os-media-callout" aria-hidden="true" style="left:{{ point[0] }}%;top:{{ point[1] }}%">{{ forloop.index }}</span>{% endfor %}{% endif %}
     </button>
   </div>
   {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}

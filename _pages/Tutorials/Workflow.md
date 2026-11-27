@@ -5,6 +5,7 @@ date: 2010-06-30
 category: Tutorials
 layout: post
 nav_order: 30
+title_in_card: true
 ---
 
 <style>
@@ -342,6 +343,7 @@ nav_order: 30
 
 <section class="os-workflow-hero" markdown="0">
 <div class="kicker">Simulation Workflow Tutorial</div>
+<h1 id="{{ page.id }}" class="no_toc">Simulation Workflow</h1>
 <p>Follow the complete Slope Optimiser workflow, from importing a section and defining properties to running simulations, reviewing results, exporting profiles, and preparing downstream models.</p>
 </section>
 
@@ -417,15 +419,23 @@ Specify properties for benches if your cross-section includes them:
 - **Bench Height**: Height of each bench.
 
 #### Set Rock Properties
-Choose between Hoek-Brown and Mohr-Coulomb models and set properties like:
-- **Strength characteristics**.
-- **Friction parameters**.
+Choose the material's strength model and enter its corresponding inputs:
+
+- **Hoek-Brown** or **Mohr-Coulomb** for the appropriate rock-mass strength description.
+- [**CNI**]({{ '/pages/properties/6-properties/' | relative_url }}#cni-strength-model) for fracture and intact-rock strengths, RQD and joint-set properties.
+- [**Anisotropic Linear Model (ALM2)**]({{ '/pages/properties/6-properties/' | relative_url }}#alm2-strength-model) for bedding and rock-mass strengths, bedding orientation and four transition angles.
+
+See [Rock Properties]({{ '/pages/properties/6-properties/' | relative_url }}#rock-properties) for the input tables and the illustrated CNI and ALM2 setup guides.
 
 <p align="center">
-  <img width="519" height="826" src="https://OptimalSlope.github.io/manual/assets/tutorial/layer_properties.png" alt="Layer properties"/>
+  <img width="519" height="826" src="https://OptimalSlope.github.io/manual/assets/tutorial/layer_properties.png" alt="Layer properties in an earlier interface layout"/>
 </p>
 
+This screenshot shows an earlier layout. Use the current [Properties guides]({{ '/pages/properties/6-properties/' | relative_url }}#rock-properties) for the CNI and ALM2 parameter windows.
+
 Rock properties are set separately for each section layer. Alternatively, if 3D models are used to generate sections, properties can be defined initially at the 3D model level. Sections created using the slicing tool automatically inherit these properties from their parent 3D models.
+
+For **CNI and ALM2**, inherited section layers follow their source material until you apply a local change through **Edit section inputs**. **Use 3D source settings** restores the link. Shared 3D ALM2 materials use true bedding dip and geographic dip direction; a directly entered apparent dip belongs to one section.
 
 #### General Section Properties
 Set general properties for the section:
@@ -681,6 +691,8 @@ Typical scenario changes may include:
 - **Water table** — evaluate dry, wet, or alternative groundwater conditions.
 - **Loads or roads** — assess line loads, distributed loads, or alternative road positions.
 
+For a CNI or ALM2 layer that still inherits from a 3D material, use **Edit section inputs** to change only the scenario section. Editing the source material affects every section that still inherits from it. Run the duplicated section before using its result actions or assigning its results for block-model export.
+
 When running simulations for duplicated sections, make sure each scenario has either:
 
 - **A unique section name**, for example:
@@ -720,7 +732,7 @@ Slope Optimiser returns an interactive **Output Plot** showing the estimated opt
 
 Detached plot windows are static snapshots and can be kept open side by side to compare cross-sections. From a detached window, the same cross-section can be opened in another window. Legend visibility, plot-item visibility, fit, copy, and save controls remain available.
 
-The estimated profile coordinates and angles are also displayed in the logs, and the results folder contains the generated plots and optimal-profile data. Under **Output Tools**, use **Create cross-section from output** to add the optimised result as a new section in the project.
+The estimated profile coordinates and angles are also displayed in the logs, and the results folder contains the generated plots and optimal-profile data. Under **Optimisation results**, use **Create project section** to add the optimised result as a new section in the project.
 
 
 
@@ -756,12 +768,14 @@ Simulation results are shown in the 2D plot window and recorded in the logs. The
   <img width="415" height="66" src="https://OptimalSlope.github.io/manual/assets/tutorial/export.png" alt="Export output"/>
 </p>
 
-- Navigate to the tools section in the simulation window (`Export output profile to DXF`).
+- In **Simulation**, expand **Optimisation results** and use **Optimised profile to DXF**. The screenshot above shows an earlier layout.
 - Select one of the export configurations:
     - `Global` - the exported profile coordinates use the original global coordinate system. This is useful when the result is visualised relative to the original section or 3D models.
     - `Local XZ` - the exported profile coordinates are aligned with the XZ plane (the Y coordinate is fixed).
     - `Local XY` - exported coordinates are flattened, i.e., the section is on the XY plane and is horizontal (Z coordinate is fixed). This is useful for general 2D workflows.
     - `Rocscience` - exports a 2D DXF prepared for use in Rocscience software. This option automatically generates the closed external boundary required for the model, so it does not need to be drawn manually after import.
+
+- Click **Export DXF** to save the profile. For slope angles on a grid, use the separate [block-model export workflow](#exporting-the-section-block-model).
 
 
 </div>
@@ -795,62 +809,37 @@ By following these steps, you can successfully prepare and import a DXF file int
 </div>
 </section>
 
+{% include task-guide-styles.html %}
+
 <section class="os-workflow-step" markdown="1">
 <div class="os-workflow-step-head" markdown="0">
 <div class="label">Step 6</div>
-<h2 id="exporting-the-section-block-model">Exporting the Section Block Model</h2>
-<p>Export a 2D or 3D block model CSV using the optimised slope angles.</p>
+<h2 id="exporting-the-section-block-model">Exporting the Block Model</h2>
+<p>Export a 3D block model with slope angles assigned by sector and elevation, or export a 2D grid for one cross-section.</p>
 </div>
 <div class="os-workflow-step-body" markdown="1">
 
-After fetching the simulation results, open **Output Tools** in the simulation window and click **Export block model**. The export opens in a separate, resizable window for the selected section.
+{% include block-model-export-guide.html %}
 
-<p align="center">
-  <img width="789" height="61" class="os-workflow-export-button" src="{{ '/assets/docs_images/block_model_export_button.png' | relative_url }}" alt="Export block model button in Output Tools" loading="lazy"/>
-</p>
+See the [export details](#block-model-grid-reference) below for origin and coordinate settings, CSV columns and optional files. Continue to [Import Block Model into Datamine](#import-block-model-into-datamine) to use the exported CSV in Datamine.
 
-<figure class="os-expandable-media os-workflow-block-model">
-  <div class="os-expandable-media-window" data-media-title="Block Model Export" data-media-static="true">
-    <div class="os-expandable-media-toolbar">
-      <span class="os-expandable-media-title">Block Model Export</span>
-      <button class="os-expandable-media-expand" type="button" data-media-expand aria-label="Expand Block Model Export">
-        <i class="fa fa-expand" aria-hidden="true"></i><span>Expand</span>
-      </button>
-    </div>
-    <button class="os-expandable-media-stage" type="button" data-media-expand aria-label="Expand Block Model Export">
-      <img width="1698" height="1005" src="{{ '/assets/docs_images/block_model_export.png' | relative_url }}" alt="Block model export window showing 3D mode, X/Y/Z block sizes, Automatic and Custom position origin options, Explain origin and coordinates help, export coordinate system choices, and the coloured block preview" loading="lazy"/>
-    </button>
-  </div>
-  <figcaption>The 3D export window. Select 2D (X, Z) to export a section grid without 3D stratigraphy.</figcaption>
-</figure>
+### Export Details
+{: #block-model-grid-reference }
 
-#### 1. Choose the export mode and block size
+Expand a topic for more information.
 
-| Mode | Block dimensions in metres | Model requirements |
-| --- | --- | --- |
-| **3D (X, Y, Z)** | **X**, **Y**, **Z** | The section must be associated with 3D stratigraphy. |
-| **2D (X, Z)** | **X**, **Z**; Y is hidden | Uses the cross-section and its simulation results. No 3D stratigraphy is required. |
+<details class="os-reference">
+<summary id="d-origin-and-ground-model-coordinates">3D origin and coordinates</summary>
+<div class="os-reference-body" markdown="1">
 
-Smaller blocks provide more detail but produce larger CSV files. Choose dimensions appropriate for the model scale and check the total block count in the preview.
+The block-model origin is the corner with the lowest X, Y and Z coordinates. **Automatic** uses the limits of the volume selected for export; **Custom position** lets you enter another origin. Changing the origin changes the block positions and may exclude part of the model if the origin lies inside it. The original model geometry stays in place, and only blocks within the selected export volume are included.
 
-#### 2. Set the block model origin
-
-Under **Block Model origin coordinates**, choose **Automatic** to use the model bounds, or **Custom position** to enter the grid origin. The origin fields are read-only in Automatic mode. The origin is a block corner, not its centroid, and does not have to be zero.
-
-A custom origin below the model bounds extends the grid; an origin inside the bounds crops its lower part. This changes the grid extent without moving the model or slope geometry. Select **Automatic** to restore the original lower bounds.
-
-In the app, **Explain origin and coordinates** opens help for the selected export mode only. The resizable, offline window has tabs for **Origin and block size** and **Coordinate systems**.
-
-#### 3. Choose the exported coordinates
-
-Under **Export coordinate system**, select the reference used for exported block centres. The **First block centre** readout shows the values that will be written to the CSV. Switching coordinate systems changes how positions are expressed. It does not move the grid or its origin, or change block sizes or slope angles. The same physical grid origin is expressed as zero locally and by its position in Ground Model or cross-section coordinates.
-
-##### 3D: origin and Ground Model coordinates
-
-- **Automatic origin:** the Ground Model’s lowest X, Y and Z coordinates.
+- **Automatic origin:** the lowest X, Y and Z coordinates of the volume selected for export. When using a plan boundary, Z uses the lower elevation you entered.
 - **Custom origin:** enter X, Y and Z in the Ground Model coordinate system.
-- **Block Model coordinates (local):** the grid origin is treated as (0, 0, 0).
-- **Ground Model coordinates:** block centres retain their coordinates in the Ground Model coordinate system.
+- **Local coordinates:** the shared grid origin is treated as (0, 0, 0).
+- **Model coordinates:** block centres retain their coordinates in the model coordinate system.
+
+The diagrams below use “Ground Model coordinates” for this model coordinate system.
 
 <figure>
   <a href="{{ '/assets/docs_images/block-model-origin-3d.png' | relative_url }}">
@@ -866,7 +855,12 @@ Under **Export coordinate system**, select the reference used for exported block
   <figcaption>With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.</figcaption>
 </figure>
 
-##### 2D: origin and cross-section coordinates
+</div>
+</details>
+
+<details class="os-reference">
+<summary id="d-origin-and-cross-section-coordinates">2D origin and coordinates</summary>
+<div class="os-reference-body" markdown="1">
 
 - **Automatic origin:** the cross-section’s lowest X and Z coordinates.
 - **Custom origin:** enter X and Z in the cross-section coordinate system.
@@ -893,26 +887,75 @@ For a rotated section, its X and Z coordinates are not global 3D coordinates.
 The origin is a block corner; exported coordinates are block centres. When importing or combining models, match the coordinate system, origin and block dimensions.
 </div>
 
-#### 4. Check the preview
+</div>
+</details>
 
-The preview updates when you change the dimensions, origin or coordinate option. Check the grid extent, block count and **First block centre** before exporting.
+<details class="os-reference">
+<summary>Edit sector boundaries</summary>
+<div class="os-reference-body" markdown="1">
 
-- Colours show slope angles in degrees; grey blocks have no angle and export with a blank `slope_angle` value.
-- In 3D, drag to rotate and scroll to zoom. Axis colours are X red, Y green and Z blue.
-- In 2D, pan and zoom to inspect the grid. Use **Fit view** to restore the full view in either mode.
+Select a drawn dividing boundary to move it, rotate it using its end handles, or open **Boundary equation…**. The equation **A × X + B × Y + C = 0** uses model X/Y coordinates in metres and describes a vertical plane at every elevation. Click **Update boundary** to apply edited coefficients. Detected boundaries from imported sectors have read-only equations.
 
-The grid covers a rectangular area or volume; it is not clipped to rock boundaries or the excavation shape. Fine grid lines may be hidden at larger scales.
+{% include expandable-image.html
+   src="/assets/docs_images/block-model-boundary-equation.png"
+   title="Boundary Equation"
+   alt="Boundary equation editor with A, B and C coefficients for a vertical sector-dividing plane"
+   width="682" height="482" preview_width="540"
+   caption="Edit a drawn boundary numerically using its equation in model coordinates."
+%}
 
-#### 5. Export the CSV
+</div>
+</details>
 
-Click **Export CSV**, choose a file name and save location, and save the file. If export is unavailable, follow the explanation shown in the window and check the results, model requirements and input values. Grids larger than 10 million blocks require larger block dimensions or a smaller extent.
+<details class="os-reference">
+<summary>3D CSV columns</summary>
+<div class="os-reference-body" markdown="1">
 
-The CSV contains block centre coordinates, block dimensions and `slope_angle` in degrees:
+The 3D block model CSV columns are:
 
-- **3D:** `X, Y, Z, dX, dY, dZ, slope_angle`
-- **2D:** `X, Z, dX, dZ, slope_angle`
+```text
+X,Y,Z,dX,dY,dZ,Sector,SlopeAng,AngSrc
+```
 
-For a 3D Datamine workflow, continue with [Import Block Model into Datamine](#import-block-model-into-datamine).
+`X`, `Y`, `Z` are block-centre coordinates; `dX`, `dY`, `dZ` are block dimensions in metres. `Sector` is the sector number and `SlopeAng` is the slope angle in degrees. `AngSrc` identifies how the slope angle was assigned:
+
+| AngSrc | Meaning |
+| --- | --- |
+| **1** | Optimised angle from the assigned section's saved profile. |
+| **2** | Angle of the lowest optimised bench, assigned below the toe. |
+| **0** | User-specified slope angle, assigned above the crest. |
+| **3** | No valid, up-to-date optimisation results; `SlopeAng` is blank. |
+
+The standalone **2D section grid** retains the columns `X,Z,dX,dZ,slope_angle`. A blank angle in either format means missing angle data; do not interpret it as 0°.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary>DXF files and Excel report</summary>
+<div class="os-reference-body" markdown="1">
+
+The optional files for a 3D block model export are:
+
+- **Outer plan boundary (.dxf):** the outer XY outline, in model coordinates at Z = 0. Reimport it using **Plan boundary (no 3D ground model)**. This outline is not a closed 3D model, and its Z values do not define a ground surface.
+- **Sector dividing lines (.dxf):** internal dividing segments in model X/Y coordinates at Z = 0. Use the same outer boundary when reimporting; section assignments are not included in this file.
+- **Excel sector report (.xlsx):** sector plan, boundary information, profile angles, CSV angle bands and sector vertices for review.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary>Export area and common issues</summary>
+<div class="os-reference-body" markdown="1">
+
+The 3D export includes blocks whose centres lie inside the selected volume and sector boundaries. With a plan boundary, blocks are included within the outline and specified elevation range; blocks above ground level may be included because no 3D ground surface is supplied. A 2D section grid remains rectangular.
+
+Switching exported coordinate systems changes how positions are expressed; it does not move the physical grid or change its block sizes or slope angles. Axis colours in 3D are X red, Y green and Z blue. Fine grid lines may be hidden at larger scales.
+
+If export is unavailable, follow the explanation in the window and check the model boundaries, section assignments, results and input values. Reduce the export extent or increase block dimensions if the grid exceeds the export limit.
+
+</div>
+</details>
 </div>
 </section>
 
@@ -960,7 +1003,7 @@ Specify the block model parameters:
 - **Block Size** — enter the X, Y, and Z block dimensions.
 - **Number of Blocks** — enter the number of blocks in X, Y, and Z.
 
-Use the same dimensions and coordinate frame as the export. With **Ground Model coordinates**, use the export's Ground Model origin. With **Block Model coordinates (local)**, the grid origin is zero on each axis. The **First block centre** is not the model origin.
+Use the same dimensions and coordinate system as the export. With **Model coordinates**, use the grid origin in model coordinates. With **Local coordinates**, the shared grid origin is zero on each axis. Earlier screenshots call these **Ground Model coordinates** and **Block Model coordinates (local)**. The **First block centre** is not the model origin.
 
 <p align="center">
   <img width="562" height="268" src="{{ '/assets/datamine-import/datamine-import-step-03.png' | relative_url }}" alt="Datamine specify model parameters dialog">
@@ -1043,16 +1086,22 @@ Repeat the import workflow for the model that contains the OptimalSlope slope-an
 
 For the **3D** OptimalSlope CSV, map `X`, `Y` and `Z` to Datamine coordinate fields `X`, `Y` and `Z`; map `dX`, `dY` and `dZ` to `XINC`, `YINC` and `ZINC`. These column names differ from the example base-model fields above. Check that both models use the same coordinate system, origin and block dimensions before combining them.
 
-The slope-angle field should be imported as:
+Import the slope angle and sector metadata as numeric attributes. Current 3D sector exports use `SlopeAng`; the standalone 2D section grid uses `slope_angle`. Older 3D files may also use `slope_angle` and omit sector metadata. Use the actual CSV header when mapping fields.
 
 <table class="os-field-table">
 <thead>
 <tr><th>Field</th><th>Datamine field type</th><th>Data type</th></tr>
 </thead>
 <tbody>
-<tr><td><code>slope_angle</code></td><td>Attribute</td><td>Numeric</td></tr>
+<tr><td><code>SlopeAng</code> (or <code>slope_angle</code> in 2D/older files)</td><td>Attribute</td><td>Numeric</td></tr>
+<tr><td><code>Sector</code></td><td>Attribute</td><td>Numeric</td></tr>
+<tr><td><code>AngSrc</code></td><td>Attribute</td><td>Numeric</td></tr>
 </tbody>
 </table>
+
+Preserve blank slope-angle values as missing data. Before using the model for mine planning, check <code>AngSrc</code> to distinguish optimised angles, the lowest bench angle assigned below the toe, the user-specified angle above the crest, and missing results.
+
+`Sector` and `AngSrc` belong to the current 3D export. Do not expect these fields in a standalone 2D section-grid CSV.
 
 Save this imported model with a clear name. In this tutorial, the suggested example name is:
 

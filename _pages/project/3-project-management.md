@@ -16,6 +16,7 @@ nav_sections:
     anchor: trim-section-to-boundary-surface
   - title: Exporting Project Data
     anchor: exporting-project-data
+title_in_card: true
 ---
 
 <style>
@@ -78,7 +79,9 @@ nav_sections:
   letter-spacing: 0.08em;
 }
 
-.os-pm-hero-title {
+.os-pm-hero .os-pm-hero-title {
+  padding: 0;
+  border: 0;
   position: relative;
   z-index: 1;
   margin: 10px 0 12px;
@@ -372,6 +375,12 @@ nav_sections:
   .os-action-card {
     grid-template-columns: 1fr;
   }
+
+  .os-pm-page table.os-format-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 </style>
 
@@ -379,7 +388,7 @@ nav_sections:
 
 <section class="os-pm-hero" markdown="0">
 <div class="kicker">Project setup and data management</div>
-<div class="os-pm-hero-title">Project Management</div>
+<h1 id="{{ page.id }}" class="os-pm-hero-title no_toc">Project Management</h1>
 <p>Create, save, load, import, slice, trim, and export project data in Slope Optimiser.</p>
 </section>
 
@@ -417,7 +426,7 @@ nav_sections:
 <a href="#exporting-project-data">
 <span class="icon">6</span>
 <strong>Export Data</strong>
-<span>Export shapes, project geometry, and cross-section simulation data.</span>
+<span>Export geometry, block models with slope angles, and cross-section simulation inputs.</span>
 </a>
 </div>
 
@@ -667,7 +676,7 @@ The resulting section is updated using the boundary surface, so the section bett
 <div class="os-pm-section-head" markdown="0">
 <div class="label">Export data</div>
 <h2 id="exporting-project-data">Exporting Project Data</h2>
-<p>Export selected geometry or cross-section data for downstream modelling and simulation workflows.</p>
+<p>Export geometry, 3D block models, 2D section grids, or cross-section simulation inputs.</p>
 </div>
 <div class="os-pm-section-body" markdown="1">
 
@@ -675,7 +684,7 @@ The resulting section is updated using the boundary surface, so the section bett
 
 Selected shapes in the visualiser can be exported by clicking **Export** in the file menu.
 
-<div class="os-subtitle">Supported export file formats</div>
+<div class="os-subtitle">Shape export formats</div>
 
 <table class="os-format-table">
 <thead>
@@ -708,6 +717,34 @@ Selected shapes in the visualiser can be exported by clicking **Export** in the 
 </tr>
 </tbody>
 </table>
+
+<div class="os-subtitle" id="exporting-block-models">Exporting block models</div>
+
+Export a **3D block model** as CSV, with slope angles assigned from optimised section results by sector and elevation. Open **Export > Block model** on the main toolbar; you do not need to select a section first.
+
+1. Open **Define sectors** and choose the export area: selected closed **3D rock layers**, a **separate model envelope**, or a **plan boundary** with an elevation range.
+2. Define the sector boundaries and assign an optimised section to each sector. Use current, fetched results for the sections supplying slope angles.
+3. Select the sectors to export and enter the **X, Y and Z block dimensions**, grid origin and coordinate system.
+4. Review the **Plan** or **3D** preview and **Angle coverage**. Choose **Combined CSV** or **CSV per sector** and any optional files.
+5. Click **Export CSV** and choose the output location.
+
+{% include expandable-image.html
+   src="/assets/block-model-export/screenshots/imported-export-3d-current.png"
+   title="Block Model Export"
+   alt="Block model export window showing assigned sectors, block dimensions, a 3D slope-angle preview and angle coverage"
+   width="1332" height="1062" preview_width="760"
+   caption="Review the block model and slope-angle coverage before exporting."
+%}
+
+The CSV contains block-centre coordinates, block dimensions, sector identifiers, slope angles and their sources. Optional **DXF** files contain the outer plan boundary and sector dividing lines; the **Excel sector report (.xlsx)** provides sector and angle information for review.
+
+For one cross-section, use **Simulation > Optimisation results > Export 2D section grid**. Set the **X and Z block dimensions**, origin and coordinate system, review the rectangular grid, then export its CSV.
+
+<div class="os-note" markdown="1">
+Blocks without valid section results have **blank slope angles**, not 0°. Check angle coverage before export. When importing the CSV into mine-planning software, match its coordinate system, grid origin and block dimensions.
+</div>
+
+Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the illustrated workflow, or see [export details]({{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-grid-reference) for CSV columns, coordinates and optional files.
 
 <div class="os-subtitle">Exporting cross-section data</div>
 

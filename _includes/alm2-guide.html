@@ -1,0 +1,112 @@
+<link rel="stylesheet" href="{{ '/assets/alm2-guide/guide.css' | relative_url }}">
+<div id="alm2-guide" class="beg alm2-guide" data-doc-images="{{ '/assets/docs_images/' | relative_url }}" data-guide-images="{{ '/assets/alm2-guide/screenshots/' | relative_url }}">
+  <p class="beg-guide-note">Follow the steps and use the numbered highlights to find each control in the app. Screenshot values are examples. Enlarge a screenshot for a closer view.</p>
+  <div class="beg-legacy-anchors" aria-hidden="true">
+    <span id="alm2-strength-inputs"></span>
+    <span id="alm2-bedding-orientation"></span>
+    <span id="bedding-orientation-in-a-3d-model"></span>
+    <span id="bedding-orientation-in-a-standalone-2d-section"></span>
+    <span id="transition-angles"></span>
+    <span id="check-the-apparent-dip-preview"></span>
+    <span id="apply-alm2-inputs"></span>
+  </div>
+  <div class="ag-content" hidden>
+    <nav class="beg-steps" aria-label="ALM2 setup steps"></nav>
+    <div class="beg-eyebrow" id="ag-step-number"></div>
+    <section class="beg-instructions" aria-labelledby="ag-step-title">
+      <h4 id="ag-step-title" tabindex="-1"></h4>
+      <div id="ag-orientation-options" hidden>
+        <p class="ag-mode-hint">How will you define bedding orientation?</p>
+        <div class="beg-mode" role="group" aria-label="Bedding orientation inputs">
+          <button id="ag-geographic" type="button" data-bedding="geographic" aria-pressed="true"><strong>True dip and dip direction</strong><span>For 3D rock units or sections with a known geographic direction.</span></button>
+          <button id="ag-apparent" type="button" data-bedding="apparent" aria-pressed="false"><strong>Apparent dip for this section</strong><span>Enter the signed dip already known in the cross-section.</span></button>
+        </div>
+      </div>
+      <div id="ag-instructions"></div>
+      <section id="ag-transition-preview" class="ag-live-preview" aria-labelledby="ag-transition-heading" hidden>
+        <h4 id="ag-transition-heading">Explore Transition Angles</h4>
+        <p>Change A1, B1, A2 and B2 to see the two transition zones and the bedding-strength range move. The vertical scale shows the transition between the bedding and rock-mass strength envelopes; actual strength depends on your material parameters and stress.</p>
+        <div class="ag-transition-sides">
+          <fieldset><legend>Negative Side · A1 / B1</legend>
+            <label for="ag-transition-a1">A1 (°)<input id="ag-transition-a1" type="number" min="0" max="90" step="any" value="12"></label>
+            <input id="ag-transition-a1-slider" class="ag-bearing-slider" type="range" min="0" max="90" step="0.1" value="12" aria-label="A1 angle">
+            <label for="ag-transition-b1">B1 (°)<input id="ag-transition-b1" type="number" min="0" max="90" step="any" value="22"></label>
+            <input id="ag-transition-b1-slider" class="ag-bearing-slider" type="range" min="0" max="90" step="0.1" value="22" aria-label="B1 angle">
+          </fieldset>
+          <fieldset><legend>Positive Side · A2 / B2</legend>
+            <label for="ag-transition-a2">A2 (°)<input id="ag-transition-a2" type="number" min="0" max="90" step="any" value="29"></label>
+            <input id="ag-transition-a2-slider" class="ag-bearing-slider" type="range" min="0" max="90" step="0.1" value="29" aria-label="A2 angle">
+            <label for="ag-transition-b2">B2 (°)<input id="ag-transition-b2" type="number" min="0" max="90" step="any" value="46"></label>
+            <input id="ag-transition-b2-slider" class="ag-bearing-slider" type="range" min="0" max="90" step="0.1" value="46" aria-label="B2 angle">
+          </fieldset>
+        </div>
+        <p class="ag-transition-rule">For each side: <strong>0 ≤ A &lt; B ≤ 90°</strong>.</p>
+        <div class="ag-dip-presets"><button type="button" id="ag-transition-symmetric">Symmetric example</button><button type="button" id="ag-transition-reset">Reset screenshot example</button></div>
+        <p id="ag-transition-error" class="ag-dip-error" role="status" hidden></p>
+        <div id="ag-transition-visuals">
+          <svg id="ag-transition-chart" class="ag-transition-chart" viewBox="0 0 720 315" role="img" aria-label="ALM2 angular strength transition"></svg>
+          <div class="ag-transition-ranges" aria-live="polite">
+            <div><strong>Negative-Side Transition</strong><output id="ag-transition-negative">−22° to −12°</output></div>
+            <div><strong>Bedding Strength</strong><output id="ag-transition-range">−12° to +29°</output></div>
+            <div><strong>Positive-Side Transition</strong><output id="ag-transition-positive">+29° to +46°</output></div>
+          </div>
+          <p id="ag-transition-status"></p>
+        </div>
+        <p class="ag-transition-note">Example exploration. Edit project parameters in the app.</p>
+      </section>
+      <section id="ag-live-preview" class="ag-live-preview" aria-labelledby="ag-dip-heading" hidden>
+        <h4 id="ag-dip-heading">Explore Apparent Dip</h4>
+        <p>Change the inputs or drag the section-bearing slider. You can also select a bearing on the curve. This preview explores bedding geometry; project settings are edited in the app.</p>
+        <div class="ag-dip-inputs">
+          <label for="ag-true-dip">True bedding dip (°)<input id="ag-true-dip" type="number" min="0" max="90" step="any" value="30"></label>
+          <label for="ag-dip-direction">Bedding dip direction (°)<input id="ag-dip-direction" type="number" min="0" max="360" step="any" value="65"></label>
+          <label for="ag-section-bearing">Section +X bearing (°)<input id="ag-section-bearing" type="number" min="0" max="360" step="any" value="45"></label>
+        </div>
+        <label class="ag-slider-label" for="ag-bearing-slider">Section +X bearing · clockwise from North</label>
+        <input id="ag-bearing-slider" class="ag-bearing-slider" type="range" min="0" max="360" step="0.1" value="45">
+        <div class="ag-dip-presets" role="group" aria-label="Explore section directions">
+          <button type="button" data-bearing-offset="0">Along dip direction</button>
+          <button type="button" data-bearing-offset="90">Along strike</button>
+          <button type="button" data-bearing-offset="180">Opposite dip direction</button>
+          <button type="button" id="ag-dip-reset">Reset example</button>
+        </div>
+        <div class="ag-dip-readout"><span>Apparent bedding dip</span><output id="ag-dip-result" for="ag-true-dip ag-dip-direction ag-section-bearing ag-bearing-slider" aria-live="polite">28.4812°</output><p id="ag-dip-status"></p></div>
+        <p id="ag-dip-error" class="ag-dip-error" role="status" hidden></p>
+        <div id="ag-dip-visuals">
+          <svg id="ag-dip-chart" class="ag-dip-chart" viewBox="0 0 720 290" role="img" aria-label="Signed apparent dip versus section +X bearing. Use the slider or bearing input to change the selected direction."></svg>
+          <div class="ag-dip-diagrams">
+            <figure><figcaption>Plan View</figcaption><svg id="ag-dip-plan" viewBox="0 0 320 245" role="img" aria-label="Bedding dip direction in green and section +X bearing in blue, viewed from above"></svg><p class="ag-dip-legend"><span>Green: bedding</span><span>Blue: section +X</span></p><p>All bearings are clockwise from North. Positive apparent dip falls towards section +X; negative apparent dip falls towards −X.</p></figure>
+            <figure><figcaption>Vertical Views</figcaption><svg id="ag-dip-vertical" viewBox="0 0 320 410" role="img" aria-label="True bedding dip and the signed apparent dip in the selected section"></svg></figure>
+          </div>
+        </div>
+      </section>
+      <ol id="ag-controls" class="beg-instruction-list"></ol>
+    </section>
+    <section class="beg-visual" aria-labelledby="ag-visual-title">
+      <h4 id="ag-visual-title" class="beg-gallery-title">In the App</h4>
+      <div id="ag-screenshots"></div>
+    </section>
+    <div class="beg-check" id="ag-check" role="note"></div>
+    <div class="beg-paging">
+      <button type="button" id="ag-back">← Previous</button>
+      <span id="ag-progress" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="ag-next" class="beg-primary">Next step →</button>
+    </div>
+  </div>
+  <noscript>
+    <ol>
+      <li>Enter the bedding and rock-mass cohesion in kPa and friction angles in degrees.</li>
+      <li>For true dip and dip direction, enter true bedding dip, geographic dip direction and model +Y bearing. For directly entered apparent dip, use a signed value relative to the section reference +X direction.</li>
+      <li>Enter A1/B1 and A2/B2. Each pair must satisfy 0 ≤ A &lt; B ≤ 90°.</li>
+      <li>Check the apparent dip using the section’s final +X direction, or verify the directly entered dip against its reference axes. Resolve undefined-dip messages.</li>
+      <li>Check the strength units and orientations, then click Apply in the app.</li>
+    </ol>
+    <p>Read the detailed definitions and guidance below for transition angles and section overrides.</p>
+  </noscript>
+  <dialog id="ag-image-dialog" aria-labelledby="ag-zoom-title">
+    <div class="beg-dialog-head"><h4 id="ag-zoom-title">ALM2 App Screenshot</h4><button type="button" id="ag-close-image">Close ✕</button></div>
+    <div class="beg-view-tools" role="group" aria-label="Enlarged screenshot view"><button type="button" data-view="focus" aria-pressed="true">Focus on control</button><button type="button" data-view="full" aria-pressed="false">Full window</button></div>
+    <div id="ag-zoom-stage" class="beg-stage" role="group" aria-label="ALM2 app screenshot controls"></div>
+    <p id="ag-zoom-description"></p>
+  </dialog>
+</div>

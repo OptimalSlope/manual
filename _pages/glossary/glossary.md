@@ -10,6 +10,7 @@ toc_h_max: 2
 nav_order: 72
 nav_parent: Help and Solutions
 nav_position: bottom
+title_in_card: true
 ---
 
 
@@ -288,7 +289,7 @@ nav_position: bottom
 
 <section class="os-guide-hero" markdown="0">
 <div class="kicker">Reference</div>
-<h1>Glossary</h1>
+<h1 id="{{ page.id }}" class="no_toc">Glossary</h1>
 <p>Definitions of common OptimalSlope, slope design, and simulation terms used throughout the manual.</p>
 </section>
 
@@ -425,7 +426,7 @@ The weight of material per unit volume, entered in kN/m³. It contributes to the
 
 <div class="os-glossary-term" markdown="1">
 <h3>Strength model</h3>
-A mathematical relationship used to describe how a material resists failure under stress. Slope Optimiser supports the Mohr-Coulomb and Hoek-Brown models for rock layers.
+A mathematical relationship used to describe how a material resists failure under stress. Rock layers can use Mohr-Coulomb, Hoek-Brown, anisotropic CNI or ALM2.
 </div>
 
 <div class="os-glossary-term" markdown="1">
@@ -436,6 +437,41 @@ A linear shear-strength model defined primarily by cohesion and friction angle.
 <div class="os-glossary-term" markdown="1">
 <h3>Hoek-Brown model</h3>
 An empirical, non-linear strength criterion for rock masses. Its inputs describe intact-rock strength, rock-mass condition, material characteristics, confinement, and disturbance.
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>Anisotropic Linear Model (ALM2)</h3>
+An anisotropic strength model with separate Mohr-Coulomb parameters for bedding planes and the rock mass. Shear strength depends on the angle of the shear plane relative to bedding. Four transition angles, A1/B1 and A2/B2, define the transitions between bedding and rock-mass strength on the two sides. See [ALM2 parameters]({{ '/pages/properties/6-properties/' | relative_url }}#alm2-strength-model).
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3 id="cni-model">Anisotropic CNI (Cylwik, 2021)</h3>
+A directional strength model using fracture and intact-rock strengths, RQD and joint-set properties to calculate cohesion and friction angle for different shear-plane orientations. The section plot and numerical table use the section's orientation; the stereonets describe strength across 3D orientations. See [CNI parameters]({{ '/pages/properties/6-properties/' | relative_url }}#cni-strength-model).
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>Joint set</h3>
+A family of approximately parallel fractures within a rock material. Each CNI row defines one set's occurrence probability, dip direction, dip, mean length and mean spacing. A joint set is not a separate geological layer.
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>Mean length and mean spacing</h3>
+In CNI, mean length describes the fracture's extent along the joint; mean spacing is the perpendicular distance between adjacent joints in the same set. Both are entered in metres and must be greater than zero. Their ratio contributes to the directional strength calculation. See the [joint-set diagram]({{ '/pages/properties/6-properties/' | relative_url }}#cni-joint-set-guide).
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>RQD and intact-rock weighting factor</h3>
+Rock Quality Designation (RQD) is entered as a percentage from 0 to 100. CNI estimates the dimensionless intact-rock weighting factor as **w = 0.44 × (RQD / 100)² + 0.06**. **Override estimate** allows a calibrated value from 0 to 1; turning it off restores the RQD estimate.
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>True bedding dip and dip direction</h3>
+True dip is the steepest downward inclination of a bedding plane from horizontal. Dip direction is the geographic bearing, clockwise from North, towards which the plane dips.
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>Apparent bedding dip</h3>
+The inclination of bedding as seen in a particular vertical section. It depends on the section direction and can differ from the true dip. In ALM2, directly entered apparent dip uses the section's reference +X direction; the geographic preview shows the calculated dip relative to the selected final +X bearing. Positive dip falls towards +X and negative dip towards −X in the relevant axes. The app accounts for failure-direction mirroring when preparing simulation inputs.
 </div>
 
 <div class="os-glossary-term" markdown="1">
@@ -638,7 +674,17 @@ An individual face entity in a DXF file. A model exported as separate 3D Faces r
 
 <div class="os-glossary-term" markdown="1">
 <h3>Block model</h3>
-A 3D grid of blocks used to represent material, geometry, or simulation result attributes such as slope angle.
+A grid of blocks used to represent material, geometry, or result attributes such as slope angle. OptimalSlope exports a 3D grid across sectors or a standalone rectangular 2D section grid. A 3D grid can use closed rock layers, a separate ground envelope, or a plan boundary and elevation range without a 3D geological model.
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3 id="export-sector">Sector (block model export)</h3>
+A part of the block model area represented by one optimised cross-section. The section provides slope angles at each elevation within that sector. All selected sectors use the same block dimensions and origin. See [sector setup]({{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-sectors).
+</div>
+
+<div class="os-glossary-term" markdown="1">
+<h3>Angle source (AngSrc)</h3>
+A numeric field in the 3D block model CSV identifying how each slope angle was assigned: optimised profile (1), lowest optimised bench below the toe (2), user-specified angle above the crest (0), or no valid optimisation results (3). For **AngSrc = 3**, the **SlopeAng** field is blank; AngSrc itself is not blank. A blank slope angle means missing data, not 0°. The standalone 2D section grid has a **slope_angle** field and no AngSrc field.
 </div>
 
 <div class="os-glossary-term" markdown="1">

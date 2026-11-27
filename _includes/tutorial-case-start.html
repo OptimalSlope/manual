@@ -1,7 +1,9 @@
 <div class="os-tutorials-start" markdown="1">
 
-**Exercise folder:** `Files for users/{{ page.exercise_folder }}` in the <a href="{{ '/assets/tutorials/workshop/tutorial-models.zip' | relative_url }}" target="_self" download="tutorial-models.zip">tutorial models ZIP</a>.
+{% assign tutorial_models_url = page.models_url | default: '/assets/tutorials/workshop/tutorial-models.zip' %}
+{% assign tutorial_models_filename = page.models_filename | default: 'tutorial-models.zip' %}
+**Exercise folder:** `Files for users/{{ page.exercise_folder }}` in the <a href="{{ tutorial_models_url | relative_url }}" target="_self" download="{{ tutorial_models_filename }}">tutorial models ZIP</a>.
 
-Before starting, complete the [account setup]({{ '/pages/tutorials/#before-you-begin' | relative_url }}). Follow the steps below online; the <a href="{{ '/assets/tutorials/workshop/Workshop_Instructions_EN.pdf' | relative_url }}" target="_self" download="Workshop_Instructions_EN.pdf">workbook PDF</a> is available for printing or offline use. This case corresponds to workbook pages {{ page.workbook_pages }}.
+Before starting, complete the [account setup]({{ '/pages/tutorials/#before-you-begin' | relative_url }}). {% if page.workbook_pages %}Follow the steps below online; the <a href="{{ '/assets/tutorials/workshop/Workshop_Instructions_EN.pdf' | relative_url }}" target="_self" download="Workshop_Instructions_EN.pdf">workbook PDF</a> is available for printing or offline use. This case corresponds to workbook pages {{ page.workbook_pages }}.{% else %}The ZIP includes DXF geometry, starter and completed projects, and reference data.{% endif %}
 
 </div>

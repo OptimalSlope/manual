@@ -2,6 +2,7 @@
 layout: home
 title: Overview
 permalink: /
+title_in_card: true
 ---
 
 <style>
@@ -66,7 +67,9 @@ permalink: /
   letter-spacing: 0.08em;
 }
 
-.os-home-hero-title {
+.os-home-hero .os-home-hero-title {
+  padding: 0;
+  border: 0;
   margin: 10px 0 12px;
   color: white;
   font-size: clamp(42px, 6vw, 76px);
@@ -437,7 +440,7 @@ permalink: /
 
 <section class="os-home-hero" markdown="0">
 <div class="kicker">Slope Optimiser user manual</div>
-<div class="os-home-hero-title">Slope Optimiser Manual</div>
+<h1 id="{{ page.id | default: 'manual-title' }}" class="os-home-hero-title no_toc">Slope Optimiser Manual</h1>
 <p>Learn how to prepare data, manage projects, define slope simulation properties, run simulations, and export results from the OptimalSlope CAD interface.</p>
 <div class="os-home-actions">
 <a class="os-home-button primary" href="https://optimalslope.com/files/OptimalSlope_Latest.zip">Download OptimalSlope</a>

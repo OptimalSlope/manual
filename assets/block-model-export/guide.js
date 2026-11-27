@@ -1,0 +1,273 @@
+import { images, sourceChoices, getSteps, warningStep, focusFrame } from './guide-data.mjs';
+
+function mountGuide(root) {
+const $ = selector => root.querySelector(selector);
+const state = { mode: '3d', step: 0, control: 0, source: null, focused: true, zoomWarning: false };
+const steps = () => getSteps(state.mode, state.source);
+const activeStep = () => steps()[state.step];
+const viewerStep = () => state.zoomWarning ? warningStep : activeStep();
+const pressed = value => String(Boolean(value));
+
+function imageUrl(image) {
+  return (image.base === 'docs' ? root.dataset.docImages : root.dataset.tourImages) + image.file;
+}
+
+function createPreview(imageKey, rect, alt = '') {
+  const art = document.createElement('span'); art.className = 'beg-source-art';
+  if (!alt) art.setAttribute('aria-hidden', 'true');
+  const picture = document.createElement('img');
+  const image = images[imageKey];
+  const [x, y, width, height] = rect;
+  picture.src = imageUrl(image); picture.alt = alt; picture.draggable = false;
+  picture.width = image.width; picture.height = image.height;
+  Object.assign(picture.style, { width: `${image.width / width * 100}%`, left: `${-x / width * 100}%`, top: `${-y / height * 100}%` });
+  art.style.aspectRatio = `${width} / ${height}`;
+  art.append(picture);
+  return art;
+}
+
+function renderExportExample(container, example) {
+  container.replaceChildren(); container.hidden = !example;
+  if (!example) return;
+  const image = images[example.image];
+  const heading = document.createElement('h3');
+  heading.id = 'beg-export-example-title'; heading.textContent = '3D Block Model Example';
+  const figure = document.createElement('figure'); figure.className = 'beg-screen-card';
+  const link = document.createElement('a'); link.className = 'beg-result-link';
+  link.href = imageUrl(image); link.target = '_blank'; link.rel = 'noopener';
+  link.setAttribute('aria-label', 'View the full block model screenshot (opens in a new tab)');
+  const enlarge = document.createElement('span'); enlarge.className = 'beg-result-enlarge'; enlarge.textContent = 'View full screenshot ↗';
+  link.append(createPreview(example.image, example.rect, image.caption), enlarge);
+  const caption = document.createElement('figcaption'); caption.className = 'beg-result-caption'; caption.textContent = example.description;
+  figure.append(link, caption); container.append(heading, figure);
+}
+
+function renderSourceChoices(container) {
+  const heading = document.createElement('h3');
+  heading.id = 'beg-source-title'; heading.textContent = 'Choose your starting data';
+  const hint = document.createElement('p');
+  hint.className = 'beg-source-hint'; hint.textContent = 'Choose the data you have. Each card opens its setup and export instructions.';
+  const cards = document.createElement('div'); cards.className = 'beg-source-cards';
+  cards.setAttribute('role', 'group'); cards.setAttribute('aria-labelledby', heading.id);
+  for (const choice of sourceChoices) {
+    const selected = choice.source === state.source;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'beg-source-card'; button.dataset.source = choice.source;
+    button.setAttribute('aria-pressed', pressed(selected));
+    const preview = document.createElement('span'); preview.className = 'beg-source-preview';
+    const art = createPreview(choice.image, choice.rect);
+    const [, , width, height] = choice.rect;
+    art.style.width = `${Math.min(100, width / height / (8 / 5) * 100)}%`;
+    preview.append(art);
+    const body = document.createElement('span'); body.className = 'beg-source-body';
+    const title = document.createElement('strong'); title.className = 'beg-source-name'; title.textContent = choice.title;
+    const description = document.createElement('span'); description.className = 'beg-source-description'; description.textContent = choice.description;
+    const badge = document.createElement('span'); badge.className = 'beg-source-badge'; badge.textContent = selected ? '✓ Selected' : 'Choose workflow →';
+    body.append(title, description, badge); button.append(preview, body); cards.append(button);
+  }
+  container.append(heading, hint, cards);
+}
+
+function renderStage(stage, step, imageKey, zoom = false, warning = false) {
+  const active = zoom ? step.controls[state.control] : null;
+  const image = images[imageKey];
+  const frame = focusFrame(image, active?.rect || [0, 0, image.width, image.height], zoom && state.focused);
+  stage.replaceChildren();
+  stage.style.aspectRatio = `${frame.width} / ${frame.height}`;
+  const picture = document.createElement('img');
+  picture.src = imageUrl(image);
+  picture.alt = image.caption;
+  picture.width = image.width;
+  picture.height = image.height;
+  picture.draggable = false;
+  Object.assign(picture.style, {
+    width: `${image.width / frame.width * 100}%`,
+    left: `${-frame.x / frame.width * 100}%`,
+    top: `${-frame.y / frame.height * 100}%`
+  });
+  stage.append(picture);
+  step.controls.forEach((control, index) => {
+    if (control.image !== imageKey) return;
+    const [x, y, width, height] = control.rect;
+    if (x + width < frame.x || y + height < frame.y || x > frame.x + frame.width || y > frame.y + frame.height) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'beg-hotspot';
+    if (zoom) {
+      button.dataset.control = index;
+      button.setAttribute('aria-pressed', pressed(index === state.control));
+    } else {
+      button.dataset.enlarge = index;
+      button.dataset.context = warning ? 'warning' : 'step';
+    }
+    button.setAttribute('aria-label', `Enlarge ${index + 1}. ${control.label}`);
+    Object.assign(button.style, {
+      left: `${(x - frame.x) / frame.width * 100}%`,
+      top: `${(y - frame.y) / frame.height * 100}%`,
+      width: `${width / frame.width * 100}%`,
+      height: `${height / frame.height * 100}%`
+    });
+    const marker = document.createElement('span');
+    marker.className = 'beg-marker';
+    marker.textContent = index + 1;
+    marker.setAttribute('aria-hidden', 'true');
+    button.append(marker);
+    stage.append(button);
+  });
+}
+
+function renderInstructions(container, step) {
+  container.replaceChildren();
+  step.controls.forEach(entry => {
+    const item = document.createElement('li');
+    const title = document.createElement('strong'); title.textContent = entry.label;
+    const description = document.createElement('p'); description.textContent = entry.description;
+    item.append(title, description); container.append(item);
+  });
+}
+
+function renderScreenshots(container, step, warning = false) {
+  container.replaceChildren();
+  for (const imageKey of new Set(step.controls.map(control => control.image))) {
+    const image = images[imageKey];
+    const figure = document.createElement('figure'); figure.className = 'beg-screen-card';
+    const heading = document.createElement('figcaption'); heading.className = 'beg-shot-caption';
+    const caption = document.createElement('span'); caption.textContent = image.caption;
+    const enlarge = document.createElement('button'); enlarge.type = 'button';
+    enlarge.textContent = 'Enlarge ↗'; enlarge.dataset.enlarge = step.controls.findIndex(control => control.image === imageKey);
+    enlarge.dataset.context = warning ? 'warning' : 'step';
+    heading.append(caption, enlarge); figure.append(heading);
+    if (image.note) {
+      const note = document.createElement('p'); note.className = 'beg-capture-note'; note.textContent = image.note; figure.append(note);
+    }
+    const stage = document.createElement('div'); stage.className = 'beg-stage';
+    stage.setAttribute('role', 'group'); stage.setAttribute('aria-label', image.caption);
+    renderStage(stage, step, imageKey, false, warning);
+    figure.append(stage); container.append(figure);
+  }
+}
+
+function renderViewer() {
+  if (!$('#beg-image-dialog').open) return;
+  const step = viewerStep();
+  const control = step.controls[state.control];
+  const image = images[control.image];
+  $('#beg-zoom-title').textContent = `${state.control + 1}. ${control.label}`;
+  $('#beg-zoom-description').textContent = control.description + (image.note ? ' ' + image.note : '');
+  root.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', pressed((button.dataset.view === 'focus') === state.focused)));
+  renderStage($('#beg-zoom-stage'), step, control.image, true);
+}
+
+function render() {
+  root.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', pressed(button.dataset.mode === state.mode)));
+  const sources = $('#beg-source-options');
+  sources.hidden = state.mode !== '3d';
+  sources.replaceChildren();
+  if (state.mode === '3d') renderSourceChoices(sources);
+  const content = $('#beg-step-content');
+  content.hidden = state.mode === '3d' && !state.source;
+  if (content.hidden) return;
+  const list = steps();
+  const step = activeStep();
+  const navigation = $('.beg-steps');
+  navigation.replaceChildren();
+  list.forEach((entry, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.step = index;
+    if (index === state.step) button.setAttribute('aria-current', 'step');
+    const number = document.createElement('span');
+    number.className = 'beg-step-number'; number.textContent = index + 1;
+    button.append(number, document.createTextNode(entry.label));
+    navigation.append(button);
+  });
+  $('#beg-step-number').textContent = `Step ${state.step + 1} of ${list.length}`;
+  $('#beg-step-title').textContent = step.title;
+  $('#beg-instructions').textContent = step.intro;
+  renderInstructions($('#beg-controls'), step);
+  renderScreenshots($('#beg-screenshots'), step);
+  $('#beg-check').replaceChildren();
+  const checkTitle = document.createElement('strong'); checkTitle.textContent = 'Before continuing: ';
+  $('#beg-check').append(checkTitle, document.createTextNode(step.check));
+  const warning = $('#beg-warning-details'); warning.hidden = !step.showWarning; warning.open = false;
+  if (step.showWarning) {
+    renderInstructions($('#beg-warning-instructions'), warningStep);
+    renderScreenshots($('#beg-warning-screenshots'), warningStep, true);
+  } else {
+    $('#beg-warning-instructions').replaceChildren(); $('#beg-warning-screenshots').replaceChildren();
+  }
+  renderExportExample($('#beg-export-example'), step.example);
+  $('#beg-back').disabled = state.step === 0;
+  $('#beg-next').textContent = state.step === list.length - 1 ? 'Start again ↺' : 'Next step →';
+  $('#beg-progress').textContent = `${state.step + 1} / ${list.length}`;
+}
+
+function go(index) {
+  state.step = index; state.control = 0; state.zoomWarning = false; state.focused = true;
+  render(); $('#beg-step-title').focus();
+}
+
+let lastZoomTrigger;
+root.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || !root.contains(button)) return;
+  if (button.dataset.mode) { state.mode = button.dataset.mode; go(0); }
+  else if (button.dataset.step !== undefined) go(Number(button.dataset.step));
+  else if (button.dataset.source) {
+    state.source = button.dataset.source;
+    go(0);
+  }
+  else if (button.dataset.control !== undefined) {
+    state.control = Number(button.dataset.control); renderViewer();
+    $(`#beg-zoom-stage [data-control="${state.control}"]`)?.focus({ preventScroll: true });
+  }
+  else if (button.dataset.view) { state.focused = button.dataset.view === 'focus'; renderViewer(); }
+  else if (button.id === 'beg-back') go(Math.max(0, state.step - 1));
+  else if (button.id === 'beg-next') go((state.step + 1) % steps().length);
+  else if (button.dataset.enlarge !== undefined) {
+    state.control = Number(button.dataset.enlarge); state.zoomWarning = button.dataset.context === 'warning'; state.focused = true;
+    lastZoomTrigger = button;
+    $('#beg-image-dialog').showModal();
+    renderViewer();
+  } else if (button.id === 'beg-close-image') $('#beg-image-dialog').close();
+});
+$('#beg-image-dialog').addEventListener('close', () => { if (lastZoomTrigger?.isConnected) lastZoomTrigger.focus({ preventScroll: true }); });
+function followLegacyAnchor() {
+  const destinations = {
+    'export-3d-sector-model': ['3d', 0],
+    'export-2d-section-grid': ['2d', 0],
+    'block-model-sectors': ['3d', 1],
+    'block-grid-settings': ['3d', 3],
+    'review-the-preview-and-angle-coverage': ['3d', 4],
+    'choose-output-files-and-export': ['3d', 5]
+  };
+  const id = window.location.hash.slice(1);
+  const destination = destinations[id];
+  if (!destination) return false;
+  [state.mode, state.step] = destination;
+  if (state.mode === '3d' && state.step > 0) state.source ||= 'rocks';
+  state.control = 0; state.zoomWarning = false; state.focused = true;
+  render();
+  if (state.step > 0) $('#beg-step-title').before(root.querySelector(`#${id}`));
+  return true;
+}
+window.addEventListener('hashchange', followLegacyAnchor);
+if (!followLegacyAnchor()) render();
+return () => window.removeEventListener('hashchange', followLegacyAnchor);
+}
+
+let activeRoot;
+let dispose = () => {};
+export function initializeBlockExportGuide() {
+  const root = document.getElementById('block-export-guide');
+  if (root === activeRoot) return;
+  dispose(); activeRoot = root;
+  dispose = root ? mountGuide(root) : () => {};
+}
+
+initializeBlockExportGuide();
+if (typeof window.require === 'function') {
+  window.require(['gitbook'], function (gitbook) {
+    gitbook.events.bind('page.change', initializeBlockExportGuide);
+  });
+}

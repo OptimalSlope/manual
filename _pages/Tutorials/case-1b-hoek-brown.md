@@ -26,7 +26,7 @@ next_case_title: "Case 2: Layered Slope"
 
 <section class="os-tutorials-hero" markdown="0">
 <div class="kicker">Case 1b</div>
-<div class="os-tutorials-hero-title">Use the Hoek-Brown Strength Model</div>
+<h1 id="{{ page.id }}" class="os-tutorials-hero-title no_toc">Use the Hoek-Brown Strength Model</h1>
 <p>Optimise a homogeneous rock mass using Generalised Hoek-Brown parameters and a crest anchor.</p>
 </section>
 

@@ -26,7 +26,7 @@ next_case_title: "Case 3a: Groundwater with a Crest Anchor"
 
 <section class="os-tutorials-hero" markdown="0">
 <div class="kicker">Case 2</div>
-<div class="os-tutorials-hero-title">Assign Properties Across Geological Layers</div>
+<h1 id="{{ page.id }}" class="os-tutorials-hero-title no_toc">Assign Properties Across Geological Layers</h1>
 <p>Define different material properties for four rock layers, apply common bench settings, and optimise a layered open-pit slope.</p>
 </section>
 

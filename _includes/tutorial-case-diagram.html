@@ -6,12 +6,18 @@
   </defs>
   <g clip-path="url(#tutorial-slope-{{ include.kind }})">
     <rect x="10" y="26" width="300" height="70" fill="#adc8ca"/>
-    {% unless include.kind == 'homogeneous' %}
+    {% unless include.kind == 'homogeneous' or include.kind == 'cni' or include.kind == 'alm2' %}
     <rect x="10" y="26" width="300" height="24" fill="#c5dcda"/>
     <rect x="10" y="50" width="300" height="24" fill="#83a9a7"/>
     <rect x="10" y="74" width="300" height="22" fill="#d9c9a2"/>
     <path d="M10 50H310M10 74H310" stroke="#ffffff" stroke-width="2"/>
     {% endunless %}
+    {% if include.kind == 'cni' %}
+    <path d="M10 74L140 108M40 48L260 108M120 28L310 80M220 18L310 44" fill="none" stroke="#477879" stroke-width="2" stroke-dasharray="5 3"/>
+    {% endif %}
+    {% if include.kind == 'alm2' %}
+    <path d="M70 10V100M120 10V100M170 10V100M220 10V100M270 10V100" fill="none" stroke="#477879" stroke-width="2"/>
+    {% endif %}
     {% if include.kind == 'groundwater' or include.kind == 'faults' %}
     <path d="M10 89L310 48" fill="none" stroke="#0879a4" stroke-width="2" stroke-dasharray="8 5"/>
     {% endif %}

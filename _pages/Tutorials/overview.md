@@ -2,7 +2,7 @@
 title: Tutorials
 author: Dainius Jenkus
 date: 2026-10-09
-last_updated: 9 October 2026
+last_updated: 27 November 2026
 category: Tutorials
 layout: post
 permalink: /pages/tutorials/
@@ -27,8 +27,8 @@ nav_sections:
 
 <section class="os-tutorials-hero" markdown="0">
 <div class="kicker">Practical exercises</div>
-<div class="os-tutorials-hero-title">Slope Optimisation Case Studies</div>
-<p>Practise the Slope Optimiser workflow with six worked cases. Begin with a homogeneous slope, then explore layered materials, groundwater, crest and toe anchors, and geological faults.</p>
+<h1 id="{{ page.id }}" class="os-tutorials-hero-title no_toc">Slope Optimisation Case Studies</h1>
+<p>Practise the Slope Optimiser workflow with eight worked exercises. Begin with a homogeneous slope, then explore layered materials, groundwater, crest and toe anchors, geological faults, and directional rock strength with CNI and ALM2.</p>
 </section>
 
 [Start Case 1a]({{ '/pages/tutorials/case-1a/' | relative_url }}) to follow your first exercise online, or choose a case below. Each case includes its input values, illustrated steps, and example results.
@@ -36,7 +36,7 @@ nav_sections:
 <section class="os-tutorials-section" markdown="1">
 <div class="os-tutorials-section-head" markdown="0">
 <h2 id="case-study-overview">Tutorials Overview</h2>
-<p>Six exercises introduce four types of slope model, using the same workflow.</p>
+<p>Eight exercises introduce six types of slope model, using the same workflow.</p>
 </div>
 <div class="os-tutorials-section-body" markdown="1">
 
@@ -53,7 +53,7 @@ nav_sections:
 </ol>
 </nav>
 
-The case studies introduce the modelling and optimisation of open-pit slopes using homogeneous and layered materials, groundwater and geological faults. Cases **1a and 1b** introduce the Mohr-Coulomb and Generalised Hoek-Brown strength models. Cases **3a and 3b** compare crest and toe anchors using the same groundwater setup.
+The case studies introduce the modelling and optimisation of open-pit slopes using homogeneous and layered materials, groundwater and geological faults. Cases **1a and 1b** introduce the Mohr-Coulomb and Generalised Hoek-Brown strength models. Cases **3a and 3b** compare crest and toe anchors using the same groundwater setup. **Case 5** introduces CNI joint-set inputs and directional strength previews. **Case 6** introduces ALM2 bedding strength and estimated transition angles.
 
 <div class="os-tutorials-overview-grid" markdown="0">
 <article class="os-tutorials-card os-tutorials-overview-card">
@@ -83,6 +83,20 @@ The case studies introduce the modelling and optimisation of open-pit slopes usi
 <h3>Faults</h3>
 <p>Water and faults</p>
 <div class="os-tutorials-overview-links"><a href="{{ '/pages/tutorials/case-4/' | relative_url }}">Case 4</a></div>
+</article>
+<article class="os-tutorials-card os-tutorials-overview-card">
+<div class="os-tutorials-case-label">Case 5</div>
+{% include tutorial-case-diagram.html kind="cni" label="Schematic homogeneous slope with inclined joint sets" %}
+<h3>Anisotropic CNI</h3>
+<p>Joint sets and directional strength</p>
+<div class="os-tutorials-overview-links"><a href="{{ '/pages/tutorials/case-5/' | relative_url }}">Case 5</a></div>
+</article>
+<article class="os-tutorials-card os-tutorials-overview-card">
+<div class="os-tutorials-case-label">Case 6</div>
+{% include tutorial-case-diagram.html kind="alm2" label="Schematic homogeneous slope with vertical bedding" %}
+<h3>Anisotropic ALM2</h3>
+<p>Bedding strength and transitions</p>
+<div class="os-tutorials-overview-links"><a href="{{ '/pages/tutorials/case-6/' | relative_url }}">Case 6</a></div>
 </article>
 </div>
 
@@ -125,7 +139,7 @@ New to the interface? Read [Quick Start]({{ '/pages/quick-start/' | relative_url
 <div class="os-tutorials-grid" markdown="0">
 <div class="os-tutorials-card">
 <h3>Tutorial models</h3>
-<p>DXF sections, starter and final CBF projects, and example exported profiles, organised in the same case folders as the workbook.</p>
+<p>Models for the original six exercises: DXF sections, starter and final CBF projects, and example exported profiles, organised in the same case folders as the workbook.</p>
 <a class="os-tutorials-download" href="{{ '/assets/tutorials/workshop/tutorial-models.zip' | relative_url }}" target="_self" download="tutorial-models.zip">Download tutorial models ZIP</a>
 </div>
 <div class="os-tutorials-card">
@@ -133,9 +147,19 @@ New to the interface? Read [Quick Start]({{ '/pages/quick-start/' | relative_url
 <p>All six exercises for printing or offline use, with numbered steps, material inputs, screenshots, and example results. PDF, approximately 28 MB.</p>
 <a class="os-tutorials-download" href="{{ '/assets/tutorials/workshop/Workshop_Instructions_EN.pdf' | relative_url }}" target="_self" download="Workshop_Instructions_EN.pdf">Download workbook PDF</a>
 </div>
+<div class="os-tutorials-card">
+<h3>Case 5 CNI models</h3>
+<p>Additional exercise with a DXF, starter and completed CBF projects, material inputs, and the saved reference result. Follow the instructions online.</p>
+<a class="os-tutorials-download" href="{{ '/assets/tutorials/cni/tutorial-5-cni.zip' | relative_url }}" target="_self" download="tutorial-5-cni.zip">Download Tutorial 5 CNI ZIP</a>
+</div>
+<div class="os-tutorials-card">
+<h3>Case 6 ALM2 models</h3>
+<p>ALM2 DXF, starter and completed CBF projects, and the saved example result.</p>
+<a class="os-tutorials-download" href="{{ '/assets/tutorials/alm2/tutorial-6-alm2.zip' | relative_url }}" target="_self" download="tutorial-6-alm2.zip">Download Tutorial 6 ALM2 ZIP</a>
+</div>
 </div>
 
-Use the **starter** project when you want to begin with an existing project file, or import the DXF to follow an exercise from the beginning. The **final** project provides a reference for checking the completed setup. Each online case includes the workbook's example result plot.
+Use the **starter** project when you want to begin with an existing project file, or import the DXF to follow an exercise from the beginning. The **final** project provides a reference for checking the completed setup. The original six exercises include the workbook's example result plots; Cases 5 and 6 include saved CNI and ALM2 example results.
 
 The supplied final projects use **Automatic** results storage rather than the author's folder. Before running a new simulation, use **Save As** to save your working copy; its results folder will be created beside that `.cbf` file.
 
@@ -194,6 +218,20 @@ The workbook was prepared for the IOC 2026 OPTIMALMINE School on 7 October 2026.
 <p><strong>Workbook:</strong> pages 31-36.</p>
 <a class="os-tutorials-case-link" href="{{ '/pages/tutorials/case-4/' | relative_url }}">Open Case 4</a>
 </article>
+<article class="os-tutorials-card">
+<div class="os-tutorials-case-label">Case 5</div>
+<h3>Anisotropic Slope Optimisation with CNI</h3>
+<p>Enter seven joint sets, inspect directional strength curves and stereonets, and optimise the 30° joint-dip / 90° section-azimuth example.</p>
+<p><strong>Online exercise:</strong> separate CNI model download and saved example result.</p>
+<a class="os-tutorials-case-link" href="{{ '/pages/tutorials/case-5/' | relative_url }}">Open Case 5</a>
+</article>
+<article class="os-tutorials-card">
+<div class="os-tutorials-case-label">Case 6</div>
+<h3>Anisotropic Slope Optimisation with ALM2</h3>
+<p>Enter bedding and rock-mass strengths, inspect estimated transitions, and review the optimised slope.</p>
+<p><strong>Online exercise:</strong> separate ALM2 model download and saved example result.</p>
+<a class="os-tutorials-case-link" href="{{ '/pages/tutorials/case-6/' | relative_url }}">Open Case 6</a>
+</article>
 </div>
 
 <div class="os-callout os-callout--important" markdown="1">
@@ -219,7 +257,7 @@ Compare the achieved Factor of Safety, slope height, bench geometry, and prescri
 Each online case ends with instructions for exporting a DXF and creating a project section from the output. Choose **Rocscience** when exporting for a Rocscience workflow; this option automatically generates the closed external boundary. The same shared instructions are on workbook pages 37-38.
 
 - [Export the output profile to DXF]({{ '/pages/Tutorials/Workflow/#exporting-output-profile-to-dxf' | relative_url }}).
-- [Export the section block model]({{ '/pages/Tutorials/Workflow/#exporting-the-section-block-model' | relative_url }}) as a CSV with optimised slope angles.
+- [Export a 3D block model or 2D section grid]({{ '/pages/Tutorials/Workflow/#exporting-the-section-block-model' | relative_url }}) as a CSV with optimised slope angles.
 - [Import the output into Rocscience RS2]({{ '/pages/Tutorials/Workflow/#importing-output-into-rockscience-rs2' | relative_url }}).
 - [Help and Solutions]({{ '/pages/troubleshooting/' | relative_url }}) for geometry warnings, simulation checks, or export issues.
 - [Glossary]({{ '/pages/glossary/' | relative_url }}) for definitions of the terms used in the exercises.

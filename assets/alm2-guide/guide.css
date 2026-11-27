@@ -1,0 +1,65 @@
+@import url('../block-model-export/guide.css');
+.alm2-guide .ag-mode-hint { font-size: 15px; color: var(--blue); font-weight: 700; margin: 0 0 10px; }
+.alm2-guide #ag-orientation-options { margin: 16px 0 20px; }
+.alm2-guide #ag-progress { color: var(--muted); font-size: 13px; }
+.alm2-guide #ag-zoom-description { font-size: 14px; margin: 14px 4px 0; }
+.alm2-guide .ag-live-preview { --dip-green: #30844d; --dip-blue: #086aac; margin: 22px 0 26px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
+.alm2-guide .ag-live-preview h4 { margin: 0 0 8px; color: var(--blue); font-size: 22px; }
+.alm2-guide .ag-live-preview p { font-size: 14px; line-height: 1.5; }
+.alm2-guide .ag-dip-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.alm2-guide .ag-dip-inputs label, .alm2-guide .ag-slider-label { display: block; font-size: 14px; font-weight: 700; color: var(--blue); }
+.alm2-guide .ag-dip-inputs input { display: block; width: 100%; font: inherit; font-weight: 400; margin-top: 7px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; }
+.alm2-guide .ag-slider-label { margin-top: 18px; }
+.alm2-guide .ag-bearing-slider { display: block; width: 100%; margin: 12px 0 16px; accent-color: var(--dip-blue); }
+.alm2-guide .ag-live-preview input:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.alm2-guide .ag-dip-presets { display: flex; flex-wrap: wrap; gap: 7px; }
+.alm2-guide .ag-dip-presets button { font-size: 13px; padding: 7px 10px; }
+.alm2-guide .ag-dip-readout { margin: 18px 0 12px; padding: 14px 16px; border-left: 4px solid var(--dip-blue); background: #fff; border-radius: 0 10px 10px 0; }
+.alm2-guide .ag-dip-readout > span { display: block; font-size: 13px; color: var(--muted); }
+.alm2-guide #ag-dip-result { display: block; font-size: 29px; font-weight: 800; color: var(--blue); }
+.alm2-guide #ag-dip-status { margin: 3px 0 0; }
+.alm2-guide .ag-dip-error { padding: 12px; color: #8c300c; background: #fff3eb; border-radius: 8px; }
+.alm2-guide .ag-dip-chart { display: block; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; cursor: crosshair; touch-action: pan-y; }
+.alm2-guide .ag-dip-grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.alm2-guide .ag-dip-grid text { stroke: none; fill: var(--muted); font: 12px sans-serif; }
+.alm2-guide .ag-dip-label { fill: var(--ink); font: 12px sans-serif; }
+.alm2-guide .ag-dip-curve { fill: none; stroke: var(--dip-blue); stroke-width: 2.5; }
+.alm2-guide .ag-dip-marker { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; stroke-width: 1; }
+.alm2-guide .ag-dip-dot { fill: var(--orange); stroke: #fff; stroke-width: 2; }
+.alm2-guide .ag-dip-bedding { stroke: var(--dip-green); stroke-width: 3; }
+.alm2-guide .ag-dip-section { stroke: var(--dip-blue); stroke-width: 3; }
+.alm2-guide .ag-dip-green-fill { fill: var(--dip-green); }
+.alm2-guide .ag-dip-blue-fill { fill: var(--dip-blue); }
+.alm2-guide .ag-dip-green-text { fill: var(--dip-green); font: 13px sans-serif; }
+.alm2-guide .ag-dip-blue-text { fill: var(--dip-blue); font: 13px sans-serif; }
+.alm2-guide .ag-dip-diagrams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.alm2-guide .ag-dip-diagrams figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.alm2-guide .ag-dip-diagrams figcaption { font-size: 15px; font-weight: 700; color: var(--blue); }
+.alm2-guide .ag-dip-diagrams svg { display: block; width: 100%; }
+.alm2-guide .ag-dip-diagrams p { margin: 8px 0; font-size: 13px; }
+.alm2-guide .ag-dip-legend { display: flex; flex-wrap: wrap; gap: 12px; }
+.alm2-guide .ag-dip-legend span:first-child { color: var(--dip-green); }
+.alm2-guide .ag-dip-legend span:last-child { color: var(--dip-blue); }
+.alm2-guide .ag-transition-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.alm2-guide .ag-transition-sides fieldset { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.alm2-guide .ag-transition-sides legend { width: auto; padding: 0 5px; border: 0; font-size: 15px; font-weight: 700; color: var(--blue); }
+.alm2-guide .ag-transition-sides label { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--blue); font-size: 14px; font-weight: 700; }
+.alm2-guide .ag-transition-sides input[type="number"] { width: 100px; padding: 8px 10px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.alm2-guide .ag-transition-rule { margin: 12px 0; }
+.alm2-guide .ag-transition-chart { display: block; width: 100%; margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.alm2-guide .ag-transition-rock { fill: #e5eef8; }
+.alm2-guide .ag-transition-zone { fill: #fff0db; }
+.alm2-guide .ag-transition-bedding { fill: #e1f3e8; }
+.alm2-guide .ag-transition-curve { fill: none; stroke: var(--dip-green); stroke-width: 3; }
+.alm2-guide .ag-transition-boundary { stroke: var(--orange); stroke-width: 1; stroke-dasharray: 3 3; }
+.alm2-guide .ag-transition-point { fill: var(--orange); stroke: #fff; stroke-width: 1; }
+.alm2-guide .ag-transition-label { fill: var(--ink); font: 12px sans-serif; }
+.alm2-guide .ag-transition-ranges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+.alm2-guide .ag-transition-ranges > div { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.alm2-guide .ag-transition-ranges strong { display: block; margin-bottom: 5px; font-size: 12px; color: var(--blue); }
+.alm2-guide .ag-transition-ranges output { font-size: 15px; color: var(--ink); }
+.alm2-guide .ag-transition-note { color: var(--muted); }
+@media (max-width: 600px) {
+  .alm2-guide .ag-live-preview { padding: 14px; }
+  .alm2-guide .ag-dip-inputs, .alm2-guide .ag-dip-diagrams, .alm2-guide .ag-transition-sides, .alm2-guide .ag-transition-ranges { grid-template-columns: 1fr; }
+}

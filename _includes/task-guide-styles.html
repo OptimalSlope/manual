@@ -1,0 +1,56 @@
+<style>
+.os-task-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.os-task-routes a {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, var(--soft));
+  color: var(--blue);
+  text-decoration: none;
+}
+.os-task-routes a:hover { border-color: var(--orange); }
+.os-task-routes strong { display: block; margin-bottom: 6px; }
+.os-task-routes span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.os-reference {
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+}
+.os-reference > summary {
+  padding: 15px 18px;
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+  scroll-margin-top: 20px;
+}
+.os-reference > summary::marker { color: var(--orange); }
+.os-reference > summary:focus-visible,
+.os-task-routes a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.os-reference[open] > summary { border-bottom: 1px solid var(--line); }
+.os-reference-body { padding: 4px 18px 16px; }
+.os-media-callout {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ca4b0c;
+  color: #fff;
+  font: 700 14px/1 sans-serif;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+</style>

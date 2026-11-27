@@ -163,5 +163,45 @@
     "width": 1334,
     "height": 1179,
     "preview_width": 420
+  },
+  "case5-cni-parameters.png": {
+    "width": 1100,
+    "height": 950,
+    "preview_width": 640
+  },
+  "case5-result.png": {
+    "width": 1200,
+    "height": 850,
+    "preview_width": 640
+  },
+  "case5-stereonets.png": {
+    "width": 1200,
+    "height": 840,
+    "preview_width": 640
+  },
+  "case5-strength-curve.png": {
+    "width": 1100,
+    "height": 690,
+    "preview_width": 640
+  },
+  "case6-alm2-parameters.png": {
+    "width": 1100,
+    "height": 1050,
+    "preview_width": 640
+  },
+  "case6-transition-preview.png": {
+    "width": 1000,
+    "height": 300,
+    "preview_width": 640
+  },
+  "case6-result.png": {
+    "width": 1200,
+    "height": 900,
+    "preview_width": 640
+  },
+  "case5-strength-table.png": {
+    "width": 1100,
+    "height": 690,
+    "preview_width": 640
   }
 }

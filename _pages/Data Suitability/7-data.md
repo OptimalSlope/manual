@@ -6,6 +6,7 @@ category: Data
 layout: post
 nav_order: 71
 nav_parent: Help and Solutions
+title_in_card: true
 ---
 
 <style>
@@ -68,7 +69,9 @@ nav_parent: Help and Solutions
   letter-spacing: 0.08em;
 }
 
-.os-data-hero-title {
+.os-data-hero .os-data-hero-title {
+  padding: 0;
+  border: 0;
   position: relative;
   z-index: 1;
   margin: 10px 0 12px;
@@ -367,7 +370,7 @@ nav_parent: Help and Solutions
 
 <section class="os-data-hero" markdown="0">
 <div class="kicker">Input quality and geometry checks</div>
-<div class="os-data-hero-title">Data Preparation</div>
+<h1 id="{{ page.id }}" class="os-data-hero-title no_toc">Data Preparation</h1>
 <p>Prepare 3D stratigraphy and section data for reliable cross-section generation, material assignment, and simulation results in Slope Optimiser.</p>
 </section>
 

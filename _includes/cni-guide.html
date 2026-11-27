@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="{{ '/assets/cni-guide/guide.css' | relative_url }}">
+<div id="cni-guide" class="beg cni-guide" data-guide-images="{{ '/assets/tutorials/cni/images/' | relative_url }}">
+  <p class="beg-guide-note">Follow the steps and use the numbered highlights to find each control in the app. Screenshot values are examples. Enlarge a screenshot for a closer view.</p>
+  <div class="beg-legacy-anchors" aria-hidden="true">
+    <span id="cni-strength-inputs"></span><span id="cni-section-orientation"></span><span id="cni-joint-set-inputs"></span><span id="cni-section-strength-preview"></span><span id="cni-stereonets"></span><span id="apply-cni-inputs"></span>
+  </div>
+  <div id="cg-content" class="cg-content" hidden>
+    <nav class="beg-steps" aria-label="CNI setup steps"></nav>
+    <div class="beg-eyebrow" id="cg-step-number"></div>
+    <section class="beg-instructions" aria-labelledby="cg-step-title">
+      <h4 id="cg-step-title" class="no_toc" tabindex="-1"></h4>
+      <div id="cg-instructions"></div>
+      <ol id="cg-controls" class="beg-instruction-list"></ol>
+    </section>
+    <section class="beg-visual" aria-labelledby="cg-visual-title">
+      <h4 id="cg-visual-title" class="beg-gallery-title no_toc">In the App</h4>
+      <div id="cg-screenshots"></div>
+    </section>
+    <div class="beg-check" id="cg-check" role="note"></div>
+    <div class="beg-paging">
+      <button type="button" id="cg-back">← Previous</button>
+      <span id="cg-progress" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="cg-next" class="beg-primary">Next step →</button>
+    </div>
+  </div>
+  <noscript>
+    <ol>
+      <li>Enter fracture and intact-rock cohesion in kPa, friction angles in degrees and RQD as a percentage. Review the estimated intact-rock weighting factor.</li>
+      <li>Choose whether to enter the section geographic azimuth or calculate it from the 3D slice. Geographic bearings are clockwise from North.</li>
+      <li>Add a row for each joint set: occurrence probability, dip direction, dip, mean length and mean spacing.</li>
+      <li>Open Plot / table and check the section strength curves and numerical samples.</li>
+      <li>Review the 3D stereonets for strength across shear-plane orientations.</li>
+      <li>Resolve validation messages and click Apply in the app.</li>
+    </ol>
+  </noscript>
+  <dialog id="cg-image-dialog" aria-labelledby="cg-zoom-title">
+    <div class="beg-dialog-head"><h4 id="cg-zoom-title" class="no_toc">CNI App Screenshot</h4><button type="button" id="cg-close-image">Close ✕</button></div>
+    <div id="cg-view-tools" class="beg-view-tools" role="group" aria-label="Enlarged screenshot view"><button type="button" data-view="focus" aria-pressed="true">Focus on control</button><button type="button" data-view="full" aria-pressed="false">Full window</button></div>
+    <div id="cg-zoom-key" class="cg-screenshot-key" role="group" aria-label="Screenshot controls"></div>
+    <div id="cg-zoom-stage" class="beg-stage" role="group" aria-label="CNI app screenshot controls"></div>
+    <p id="cg-zoom-description"></p>
+  </dialog>
+</div>

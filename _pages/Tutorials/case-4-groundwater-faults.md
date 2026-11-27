@@ -16,6 +16,8 @@ section_name: Case4_GroundModel1
 project_file: Case4_final.cbf
 previous_case_url: /pages/tutorials/case-3b/
 previous_case_title: "Case 3b: Groundwater with a Toe Anchor"
+next_case_url: /pages/tutorials/case-5/
+next_case_title: "Case 5: Anisotropic Slope Optimisation with CNI"
 ---
 
 {% include tutorial-styles.html %}
@@ -24,7 +26,7 @@ previous_case_title: "Case 3b: Groundwater with a Toe Anchor"
 
 <section class="os-tutorials-hero" markdown="0">
 <div class="kicker">Case 4</div>
-<div class="os-tutorials-hero-title">Add Faults to the Groundwater Model</div>
+<h1 id="{{ page.id }}" class="os-tutorials-hero-title no_toc">Add Faults to the Groundwater Model</h1>
 <p>Classify groundwater and faults separately from rock layers, assign fault strength properties, and optimise the resulting slope.</p>
 </section>
 

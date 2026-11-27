@@ -5,6 +5,7 @@ date: 2010-06-30
 category: Properties
 layout: post
 nav_order: 40
+title_in_card: true
 ---
 
 <style>
@@ -67,7 +68,9 @@ nav_order: 40
   letter-spacing: 0.08em;
 }
 
-.os-props-hero-title {
+.os-props-hero .os-props-hero-title {
+  padding: 0;
+  border: 0;
   margin: 10px 0 12px;
   color: white;
   font-size: clamp(38px, 5vw, 64px);
@@ -164,7 +167,8 @@ nav_order: 40
   font-size: 12px;
 }
 
-.os-props-section-head h2 {
+.os-props-section-head h2,
+.os-props-section-head h3 {
   margin: 8px 0 8px;
   color: var(--ink);
   font-size: clamp(26px, 3vw, 40px);
@@ -352,7 +356,7 @@ nav_order: 40
 
 <section class="os-props-hero" markdown="0">
 <div class="kicker">Simulation input reference</div>
-<div class="os-props-hero-title">Properties</div>
+<h1 id="{{ page.id }}" class="os-props-hero-title no_toc">Properties</h1>
 <p>Reference guide for slope anchors, bench and rock inputs, loads, faults, roads, and groundwater settings used to define simulations.</p>
 </section>
 
@@ -372,7 +376,7 @@ nav_order: 40
 <a href="#rock-properties">
 <span class="icon">3</span>
 <strong>Rock Properties</strong>
-<span>Set Hoek-Brown or Mohr-Coulomb strength parameters.</span>
+<span>Set rock-mass strength, CNI joint sets and ALM2 bedding parameters.</span>
 </a>
 
 <a href="#general-section-properties">
@@ -497,9 +501,11 @@ See [Target and Bench-Compatible Slope Heights](#target-and-bench-compatible-slo
 </div>
 <div class="os-props-section-body" markdown="1">
 
-Hoek-Brown or Mohr-Coulomb properties are set depending on the strength model of the material type.
+Select the strength model for the material, then enter its corresponding parameters. The models below use different descriptions of rock-mass strength; choose inputs appropriate to the geological conditions and available test data.
 
-<div class="os-subtitle">Hoek-Brown Strength Model</div>
+Choose a model: [Hoek-Brown](#hoek-brown-strength-model), [Mohr-Coulomb](#mohr-coulomb-strength-model), [CNI](#cni-strength-model) or [ALM2](#alm2-strength-model).
+
+<h3 id="hoek-brown-strength-model" class="os-subtitle">Hoek-Brown Strength Model</h3>
 
 <table class="os-props-table">
 <thead>
@@ -538,7 +544,7 @@ Hoek-Brown or Mohr-Coulomb properties are set depending on the strength model of
 </tbody>
 </table>
 
-<div class="os-subtitle">Mohr-Coulomb Strength Model</div>
+<h3 id="mohr-coulomb-strength-model" class="os-subtitle">Mohr-Coulomb Strength Model</h3>
 
 <table class="os-props-table">
 <thead>
@@ -565,6 +571,161 @@ Hoek-Brown or Mohr-Coulomb properties are set depending on the strength model of
 <div class="os-callout os-callout--important" markdown="1">
 Bench and rock properties can be set for individual 3D stratigraphic models. If sections are generated using the slicing tool, they automatically inherit these properties. If sections are imported directly, properties can be set manually for each layer in a particular section.
 </div>
+
+For anisotropic strength, see the [CNI model and joint-set guide](#cni-strength-model) or the [ALM2 setup guide](#alm2-strength-model).
+
+</div>
+</section>
+
+<section class="os-props-section" markdown="1">
+<div class="os-props-section-head" markdown="0">
+<div class="label">Anisotropic strength</div>
+<h3 id="cni-strength-model">Anisotropic CNI (Cylwik, 2021)</h3>
+<p>Describe joint sets and inspect how rock-mass strength varies with shear-plane orientation.</p>
+</div>
+<div class="os-props-section-body" markdown="1">
+
+CNI calculates direction-dependent cohesion and friction angle using fracture strength, intact-rock strength, RQD and the orientation and dimensions of the joint sets within a rock material.
+
+Follow the six steps below to enter the material inputs, check the directional strength previews and apply the settings.
+
+**Before you start:** have the fracture and intact-rock strengths, RQD, section orientation and joint-set measurements available. Use parameters selected for your material; screenshot values are examples.
+
+{% include cni-guide.html %}
+
+<h4 id="cni-joint-set-guide">CNI Joint-Set Guide</h4>
+
+{% include cni-joint-guide.html %}
+
+<details class="os-reference">
+<summary>CNI inputs and section orientation</summary>
+<div class="os-reference-body" markdown="1">
+
+- Enter fracture and intact-rock cohesion in **kPa**, friction angles in **degrees**, and **RQD as a percentage**. The intact-rock weighting factor is estimated from RQD; **Override estimate** allows an explicit value to be entered.
+- Each joint set has an occurrence probability between **0 and 1**, a dip and geographic dip direction, and mean length and spacing in **metres**.
+- Geographic bearings are **clockwise from North**. **Model +Y geographic bearing** relates the model coordinate system to North. The section azimuth can be entered or calculated from the section geometry, according to the selected orientation source.
+- The section plot and numerical table use the same directional strength values as the simulation export. The app accounts for the selected failure direction, including reversed section orientations. The stereonets describe the material across 3D orientations.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary id="cni-inherited-settings-and-section-overrides">Use 3D settings or edit a section</summary>
+<div class="os-reference-body" markdown="1">
+
+Cross-sections generated from a 3D rock unit initially use its CNI inputs. Use **Edit section inputs** to change the selected section layer independently. Applying the changes leaves the source rock unit and other sections unchanged. **Use 3D source settings** restores inheritance from the source unit. Materials in directly imported sections have their own inputs.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary id="cni-model-reference">CNI model reference</summary>
+<div class="os-reference-body" markdown="1">
+
+Cylwik, S. D. (2021). [Three-Dimensional Anisotropic Shear Strength of Jointed Rock Masses](https://www.cnitucson.com/publications/2021_cylwik_a1799_2_v2.pdf). 55th U.S. Rock Mechanics/Geomechanics Symposium, Houston, Texas, 20–23 June. ARMA 21–1799.
+
+</div>
+</details>
+
+For a worked example with input tables, app screenshots and a saved simulation result, follow [Tutorial 5: Anisotropic Slope Optimisation with CNI]({{ '/pages/tutorials/case-5/' | relative_url }}).
+
+</div>
+</section>
+
+{% include task-guide-styles.html %}
+
+<section class="os-props-section" markdown="1">
+<div class="os-props-section-head" markdown="0">
+<div class="label">Anisotropic strength</div>
+<h3 id="alm2-strength-model">Anisotropic Linear Model (ALM2)</h3>
+<p>Enter bedding and rock-mass strengths, define bedding orientation, and check the settings for your section.</p>
+</div>
+<div class="os-props-section-body" markdown="1">
+
+**Anisotropic linear (ALM2)** represents **strength anisotropy**: shear strength varies with the orientation of the shear plane relative to bedding. It uses separate Mohr-Coulomb cohesion and friction-angle parameters for the **bedding planes** and the **rock mass**. Four transition angles allow different transitions between bedding and rock-mass strength on either side of the bedding plane.
+
+Select **Anisotropic linear (ALM2)** in the material's strength-model selector and open its parameters. Follow the five steps below to enter the inputs, check the previews and apply the settings.
+
+**Before you start:** have the bedding and rock-mass strength parameters, bedding orientation and four transition angles available. Use parameters selected for your material; screenshot values are examples.
+
+A **3D rock unit** requires true bedding dip and geographic dip direction. An apparent dip entered directly is a section-specific input; it cannot define the bedding orientation of a shared 3D material.
+
+{% include alm2-guide.html %}
+
+#### ALM2 Details
+{: #alm2-details }
+
+Expand a topic for definitions and additional guidance.
+
+<details class="os-reference">
+<summary>Strength parameters and units</summary>
+<div class="os-reference-body" markdown="1">
+
+| Input | Units | Meaning |
+| --- | --- | --- |
+| **Bedding strength — Cohesion** | kPa | Cohesion of the bedding planes. |
+| **Bedding strength — Friction angle** | Degrees | Friction angle of the bedding planes. |
+| **Rock-mass strength — Cohesion** | kPa | Cohesion of the rock mass. |
+| **Rock-mass strength — Friction angle** | Degrees | Friction angle of the rock mass. |
+{: .os-props-table }
+
+Cohesion must be non-negative. Friction angles must be at least 0° and less than 90°. Use parameters selected for your material; screenshot values are examples.
+
+If rock-mass cohesion or friction angle is below its bedding value, the app shows a **warning**. This does not prevent applying otherwise valid inputs. Transition pairs must still satisfy **0 ≤ A < B ≤ 90°**, and all required inputs must be finite and within their allowed ranges.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary>Transition angle definitions</summary>
+<div class="os-reference-body" markdown="1">
+
+The editor measures the angle of the shear plane relative to bedding as **shear-plane dip minus bedding dip**. Angles are expressed between −90° and +90° because a plane repeats every 180°. **A1/B1** apply to negative relative angles, and **A2/B2** to positive relative angles.
+
+- Bedding strength applies from **−A1 to +A2**.
+- Between **−B1 and −A1**, and between **+A2 and +B2**, strength transitions between the bedding and rock-mass envelopes.
+- Rock-mass strength is reached at **−B1** and **+B2**.
+
+When using true dip and dip direction, the two sides are defined relative to the bedding dip direction. For directly entered apparent dip, they are defined relative to the section's reference +X direction. The app accounts for section orientation automatically; do not manually swap A1/A2 and B1/B2 simply because a section is reversed.
+
+The diagram displays the angular transition, rather than a factor-of-safety result. It can be previewed as soon as the four transition angles are valid, even while other fields are incomplete.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary>True and apparent dip</summary>
+<div class="os-reference-body" markdown="1">
+
+Apparent dip depends on the section orientation. A section along the bedding dip direction shows the true dip. A section along strike shows an apparent dip of 0° for non-vertical bedding. The app accounts for section orientation and any mirroring required by the selected failure direction when preparing simulation inputs.
+
+For vertical bedding, apparent dip cannot be determined when the section plane is parallel to the bedding plane. The app flags this as undefined. Review the bedding and section orientations before exporting simulation inputs.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary id="inherited-settings-and-section-overrides">Use 3D settings or edit a section</summary>
+<div class="os-reference-body" markdown="1">
+
+Cross-sections generated from a 3D rock unit use that unit's ALM2 parameters. Use **Edit section inputs** to change the parameters for a rock layer in one section. Applying the changes affects only that layer in the selected section; the 3D rock unit and other sections keep their existing parameters. **Use 3D source settings** restores the link to the 3D rock unit, so the section uses its latest parameters.
+
+</div>
+</details>
+
+<details class="os-reference">
+<summary>ALM2 references</summary>
+<div class="os-reference-body" markdown="1">
+
+The parameter window also includes **ALM2 transition angles and references**. It links to both parts of Mercer's model-development overview:
+
+- Mercer, K. G. (2012). [The history and development of the anisotropic linear model: Part 1](https://acg.uwa.edu.au/wp-content/uploads/2020/06/NL38_web.pdf#page=13). Australian Centre for Geomechanics Newsletter, Vol. 38, July, pp. 13–16.
+- Mercer, K. G. (2013). [The history and development of the anisotropic linear model: Part 2](https://acg.uwa.edu.au/wp-content/uploads/2020/06/NL40_web_refs.pdf#page=1). Australian Centre for Geomechanics Newsletter, Vol. 40, July, pp. 1–5.
+
+The documented ALM2 inputs require a simulation solver that supports ALM2.
+
+</div>
+</details>
 
 </div>
 </section>

@@ -27,8 +27,11 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.os-tutorials-hero-title {
+.os-tutorials-hero .os-tutorials-hero-title {
   margin: 10px 0 12px;
+  padding: 0;
+  border: 0;
+  color: white;
   font-size: clamp(32px, 5vw, 54px);
   font-weight: 800;
   line-height: 1.08;
@@ -235,6 +238,18 @@
   margin: auto;
 }
 .os-tutorials-page .os-tutorial-image figcaption { color: var(--muted); font-size: 14px; }
+.os-tutorials-optional-preview {
+  margin: 24px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f7fafc;
+}
+.os-tutorials-optional-preview > summary { display: flex; align-items: center; gap: 14px; color: var(--blue); font-weight: 700; cursor: pointer; }
+.os-tutorials-optional-preview > summary::after { content: "+"; margin-left: auto; flex-shrink: 0; font-size: 22px; line-height: 1; }
+.os-tutorials-optional-preview[open] > summary::after { content: "−"; }
+.os-tutorials-optional-preview > summary:focus-visible { outline: 2px solid var(--blue2); outline-offset: 4px; }
+.os-tutorials-optional-preview[open] > summary { margin-bottom: 16px; }
 .os-tutorials-pagination {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

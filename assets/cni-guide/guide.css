@@ -1,0 +1,10 @@
+@import url('../block-model-export/guide.css');
+.cni-guide #cg-instructions { font-size: 15px; line-height: 1.6; }
+.cni-guide #cg-progress { color: var(--muted); font-size: 13px; }
+.cni-guide #cg-zoom-description { font-size: 14px; margin: 14px 4px 0; }
+.cni-guide .cg-screenshot-key { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; background: #fff; }
+.cni-guide .cg-screenshot-key button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; font-size: 13px; text-align: left; }
+.cni-guide .cg-key-number { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 13px/1 sans-serif; }
+.cni-guide .cg-screenshot-key button[aria-pressed="true"] .cg-key-number { background: #fff; color: var(--blue); }
+.cni-guide .beg-stage .beg-hotspot { border-width: 1px; }
+.cni-guide .beg-stage .beg-hotspot[aria-pressed="true"] { border-width: 2px; box-shadow: none; }

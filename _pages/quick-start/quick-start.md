@@ -6,6 +6,7 @@ category: Tutorials
 layout: post
 permalink: /pages/quick-start/
 nav_order: 10
+title_in_card: true
 ---
 
 
@@ -282,9 +283,9 @@ nav_order: 10
 
 <div class="os-guide-page" markdown="1">
 
-<section class="os-guide-hero" markdown="0">
+<section id="{{ page.id }}" class="os-guide-hero" markdown="0">
 <div class="kicker">Quick Start</div>
-<h1 id="run-your-first-simulation">Run your first simulation</h1>
+<h1 id="run-your-first-simulation" class="no_toc">Run your first simulation</h1>
 <p>A short route through Slope Optimiser for new users: prepare data, import or create a section, define properties, run the simulation, review results, and export outputs.</p>
 </section>
 
@@ -362,7 +363,7 @@ For slicing, open the tool, click **Select visible models**, choose the plane di
 At minimum, check and define:
 
 - **Bench properties** such as bench height, bench face angle, berm width, and number of benches.
-- **Rock properties** using the appropriate strength model.
+- **Rock properties** using Hoek-Brown, Mohr-Coulomb, [CNI]({{ '/pages/properties/6-properties/' | relative_url }}#cni-strength-model) or [ALM2]({{ '/pages/properties/6-properties/' | relative_url }}#alm2-strength-model), with the required material inputs.
 - **Slope anchor**: use a crest with a target slope height, or define the toe position and elevation and let the software calculate slope height.
 - **General section properties** such as failure direction and target Factor of Safety.
 - Optional inputs, such as a water table and pressure method, line or distributed loads, roads, tension cracks, and faults.
@@ -422,7 +423,7 @@ After the simulation is complete:
 - detach plots and keep multiple cross-section results open for comparison;
 - export the optimised slope profile to DXF if it is needed for external workflows;
 - create a new project cross-section from the optimised output when required;
-- export a **2D (X, Z)** block model CSV from the section, or a **3D (X, Y, Z)** block model when associated 3D stratigraphy is available;
+- export a **2D section grid** from **Simulation > Optimisation results**, or open **Export > Block model** on the main toolbar for a **3D block model** using rock layers, a separate ground envelope, or a plan boundary and elevation range;
 - use downstream import steps for RS2 or Datamine where relevant.
 
 <div class="os-link-grid" markdown="0">

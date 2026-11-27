@@ -1,0 +1,78 @@
+<link rel="stylesheet" href="{{ '/assets/block-model-export/guide.css' | relative_url }}">
+
+<div id="block-export-guide" class="beg" data-doc-images="{{ '/assets/docs_images/' | relative_url }}" data-tour-images="{{ '/assets/block-model-export/screenshots/' | relative_url }}">
+  {% if include.standalone %}
+  <header class="beg-hero">
+    <div class="beg-eyebrow">Block model export guide</div>
+    <h2>From Optimised Sections to a Block Model</h2>
+    <p>Choose your workflow, then follow one stage at a time. Each stage shows the full instructions and matching numbered highlights on the app screenshots.</p>
+    <a href="{{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model">View in the Simulation Workflow →</a>
+  </header>
+  {% endif %}
+
+  <div class="beg-mode" id="choose-the-export-mode" role="group" aria-label="Choose the export type">
+    <button type="button" id="export-3d-sector-model" data-mode="3d" aria-pressed="true"><strong>3D Block Model</strong><span>Assign a section to each sector.</span></button>
+    <button type="button" id="export-2d-section-grid" data-mode="2d" aria-pressed="false"><strong>2D Section Grid</strong><span>Export one section in X/Z coordinates.</span></button>
+  </div>
+  <div class="beg-legacy-anchors" aria-hidden="true">
+    <span id="block-model-sectors"></span>
+    <span id="block-grid-settings"></span>
+    <span id="review-the-preview-and-angle-coverage"></span>
+    <span id="choose-output-files-and-export"></span>
+  </div>
+  <div id="beg-source-options" class="beg-source-options" hidden></div>
+  <div id="beg-step-content" hidden>
+  <p class="beg-guide-note">Read the numbered instructions, make the changes in the app, then continue to the next stage. Enlarge a screenshot only if you need a closer look.</p>
+  <nav class="beg-steps" aria-label="Export steps"></nav>
+
+  <div class="beg-workspace">
+    <section class="beg-instructions" aria-labelledby="beg-step-title">
+      <div class="beg-eyebrow" id="beg-step-number"></div>
+      <h4 id="beg-step-title" tabindex="-1"></h4>
+      <div id="beg-instructions"></div>
+      <ol id="beg-controls" class="beg-instruction-list"></ol>
+    </section>
+    <section class="beg-visual" aria-labelledby="beg-visual-title">
+      <h4 id="beg-visual-title" class="beg-gallery-title">In the App</h4>
+      <div id="beg-screenshots"></div>
+    </section>
+  </div>
+
+  <div class="beg-check" id="beg-check" role="note"></div>
+  <details id="beg-warning-details" class="beg-warning-details" hidden>
+    <summary>If a sector has no results</summary>
+    <p>The app asks whether to include those blocks with empty slope-angle values.</p>
+    <ol id="beg-warning-instructions" class="beg-instruction-list"></ol>
+    <div id="beg-warning-screenshots"></div>
+  </details>
+  <section id="beg-export-example" class="beg-export-example" aria-labelledby="beg-export-example-title" hidden></section>
+  <div class="beg-paging">
+    <button type="button" id="beg-back">← Previous</button>
+    <span id="beg-progress" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" id="beg-next" class="beg-primary">Next step →</button>
+  </div>
+  </div>
+
+  <noscript>
+    <div class="beg-check">
+      <p><strong>3D block model:</strong> open Export → Block model on the main toolbar, then Define sectors. Use selected rock layers, a separate closed ground envelope, or a plan boundary without a 3D model.</p>
+      <ol>
+        <li>Choose the export area. For a plan boundary, import a closed DXF outline, draw it, or enter X/Y vertices.</li>
+        <li>Draw or import dividing lines. If your imported volumes already represent sectors, assign the Sector boundary role and use Use imported sectors.</li>
+        <li>Assign an optimised section with current results to each sector and click Apply sectors.</li>
+        <li>Set block dimensions, origin and coordinates. With a plan boundary, also enter lower and upper elevations; the grid may include air blocks.</li>
+        <li>Check the selected sectors, section traces, angle coverage and first block centre. Choose Combined CSV or CSV per sector, any optional files, then Export CSV.</li>
+      </ol>
+      <p><strong>2D section grid:</strong> select your section, fetch its results and open Simulation → Optimisation results → Export 2D section grid. Enter X/Z block dimensions, choose the origin and coordinate system, review the grid and Export CSV. This exports one rectangular X/Z grid without sectors.</p>
+      <p>Exported positions are block centres. Blank slope angles mean missing data, not 0°. Cancel a missing-results warning to correct assignments or results, or choose Export with blank angles to keep those blocks with empty angles.</p>
+      <a href="{{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-grid-reference">Read the export details →</a>
+    </div>
+  </noscript>
+
+  <dialog id="beg-image-dialog" aria-labelledby="beg-zoom-title">
+    <div class="beg-dialog-head"><h4 id="beg-zoom-title">App Screenshot</h4><button type="button" id="beg-close-image">Close ✕</button></div>
+    <div class="beg-view-tools" role="group" aria-label="Enlarged screenshot view"><button type="button" data-view="focus" aria-pressed="true">Focus on control</button><button type="button" data-view="full" aria-pressed="false">Full window</button></div>
+    <div id="beg-zoom-stage" class="beg-stage" role="group" aria-label="Enlarged screenshot controls"></div>
+    <p id="beg-zoom-description"></p>
+  </dialog>
+</div>

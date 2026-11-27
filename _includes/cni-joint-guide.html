@@ -1,0 +1,87 @@
+<style>
+.os-cni-joint-guide { margin: 24px 0; }
+.os-cni-joint-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.os-cni-joint-guide-card { min-width: 0; padding: 18px; border: 1px solid #d6e1e8; border-radius: 14px; background: #fff; }
+.os-cni-joint-guide-card h4 { margin: 0 0 8px; color: #0a4e76; font-size: 19px; font-weight: 700; line-height: 1.3; }
+.os-cni-joint-guide-card p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
+.os-cni-joint-guide-card svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 8px auto; font-family: Arial, sans-serif; font-size: 15px; color: #14202b; }
+@media (max-width: 700px) { .os-cni-joint-guide-grid { grid-template-columns: 1fr; } }
+</style>
+
+<figure class="os-cni-joint-guide" aria-label="Guide to the joint-set inputs">
+  <div class="os-cni-joint-guide-grid">
+    <div class="os-cni-joint-guide-card">
+      <h4 class="no_toc">1. Joint sets</h4>
+      <svg viewBox="0 0 320 230" role="img" aria-labelledby="cni-sets-title cni-sets-desc">
+        <title id="cni-sets-title">Two joint sets in one rock material</title>
+        <desc id="cni-sets-desc">A section through one rock material contains two differently oriented groups of approximately parallel fracture traces. Blue lines belong to set 1 and orange lines to set 2.</desc>
+        <defs><clipPath id="cni-joint-rock"><path d="M28 40L70 30L120 38L170 28L220 36L292 30V190H28Z"/></clipPath></defs>
+        <path d="M28 40L70 30L120 38L170 28L220 36L292 30V190H28Z" fill="#f6f0e4" stroke="#9c8d72" stroke-width="1.5"/>
+        <g clip-path="url(#cni-joint-rock)" fill="none" stroke-width="3.5">
+          <path d="M5 52L255 197M5 105L170 200M75 20L310 156M170 15L315 99" stroke="#147ca4"/>
+          <path d="M10 155L150 15M70 205L270 5M185 205L315 75" stroke="#bd571f"/>
+        </g>
+        <path d="M65 214H92" stroke="#147ca4" stroke-width="3.5"/><text x="100" y="219" fill="#147ca4">Set 1</text>
+        <path d="M185 214H212" stroke="#bd571f" stroke-width="3.5"/><text x="220" y="219" fill="#bd571f">Set 2</text>
+      </svg>
+      <p>A <strong>joint set</strong> is a group of approximately parallel fractures. Define each set within a rock material as a separate row in the CNI editor.</p>
+    </div>
+
+    <div class="os-cni-joint-guide-card">
+      <h4 class="no_toc">2. Dip: inclination from horizontal</h4>
+      <svg viewBox="0 0 320 230" role="img" aria-labelledby="cni-dip-title cni-dip-desc">
+        <title id="cni-dip-title">A joint dipping 30 degrees from horizontal</title>
+        <desc id="cni-dip-desc">Viewed along the dip direction, a joint trace falls to the right at 30 degrees below a dashed horizontal reference. The angle between the reference and the trace is the true dip.</desc>
+        <text x="28" y="35" fill="#617180">SIDE VIEW along dip direction</text>
+        <path d="M36 78H287" stroke="#617180" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="206" y="66" fill="#617180">Horizontal</text>
+        <path d="M36 78L273 215" stroke="#147ca4" stroke-width="4"/>
+        <path d="M89 78A53 53 0 0 1 81.9 104.5" fill="none" stroke="#bd571f" stroke-width="2"/>
+        <text x="101" y="108" fill="#bd571f" font-size="20" font-weight="bold">30°</text>
+        <text x="176" y="190" fill="#147ca4" transform="rotate(30 176 190)">Joint trace</text>
+      </svg>
+      <p><strong>Dip</strong> measures how steeply the joint plane tilts, from <strong>0° (horizontal)</strong> to <strong>90° (vertical)</strong>. Measure it along the dip direction.</p>
+    </div>
+
+    <div class="os-cni-joint-guide-card">
+      <h4 class="no_toc">3. Dip direction: bearing from North</h4>
+      <svg viewBox="0 0 320 230" role="img" aria-labelledby="cni-bearing-title cni-bearing-desc">
+        <title id="cni-bearing-title">A joint dipping towards 180 degrees, south</title>
+        <desc id="cni-bearing-desc">In plan view, dip direction is measured clockwise from North. The blue arrow shows an example joint dipping south at a bearing of 180 degrees.</desc>
+        <defs>
+          <marker id="cni-bearing-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#147ca4"/></marker>
+          <marker id="cni-bearing-arc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd571f"/></marker>
+        </defs>
+        <text x="25" y="25" fill="#617180">PLAN VIEW</text>
+        <circle cx="135" cy="112" r="68" fill="#f5f9fb" stroke="#d6e1e8"/>
+        <path d="M57 112H213M135 34V190" stroke="#b4c3ce" stroke-width="1.5"/>
+        <text x="135" y="27" text-anchor="middle" font-weight="bold">N · 0°</text>
+        <text x="220" y="117">E · 90°</text>
+        <text x="135" y="213" text-anchor="middle">S · 180°</text>
+        <text x="42" y="117" text-anchor="middle">W</text>
+        <path d="M135 62A50 50 0 0 1 135 162" fill="none" stroke="#bd571f" stroke-width="2" marker-end="url(#cni-bearing-arc-arrow)"/>
+        <text x="201" y="64" fill="#bd571f">Clockwise</text>
+        <path d="M135 112V188" stroke="#147ca4" stroke-width="3.5" marker-end="url(#cni-bearing-arrow)"/>
+      </svg>
+      <p><strong>Dip direction</strong> is the bearing towards which the joint plane slopes down, measured clockwise from North. In this example, the joint dips <strong>30° towards 180° (south)</strong>.</p>
+    </div>
+
+    <div class="os-cni-joint-guide-card">
+      <h4 class="no_toc">4. Mean spacing and mean length</h4>
+      <svg viewBox="0 0 320 230" role="img" aria-labelledby="cni-size-title cni-size-desc">
+        <title id="cni-size-title">Fracture length and perpendicular spacing</title>
+        <desc id="cni-size-desc">Two parallel finite fracture traces are shown. A dimension along one trace represents length. A second dimension perpendicular to the traces represents spacing between adjacent fractures of the same joint set.</desc>
+        <defs><marker id="cni-dimension-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M10 0L0 5L10 10" fill="none" stroke="#617180" stroke-width="1.5"/></marker></defs>
+        <path d="M95 48L239 192M60 83L204 227" stroke="#147ca4" stroke-width="4"/>
+        <path d="M95 48L118 25M239 192L262 169" stroke="#b4c3ce" stroke-width="1.2"/>
+        <path d="M113 30L257 174" stroke="#617180" stroke-width="1.5" marker-start="url(#cni-dimension-arrow)" marker-end="url(#cni-dimension-arrow)"/>
+        <text x="198" y="97" fill="#617180" transform="rotate(45 198 97)">Length</text>
+        <path d="M167 120L132 155" stroke="#617180" stroke-width="1.5" marker-start="url(#cni-dimension-arrow)" marker-end="url(#cni-dimension-arrow)"/>
+        <path d="M143 138H47V162" fill="none" stroke="#617180" stroke-width="1.2"/>
+        <text x="23" y="184" fill="#617180">Spacing</text>
+        <path d="M159 112L151 120L159 128" fill="none" stroke="#617180" stroke-width="1.2"/>
+      </svg>
+      <p><strong>Mean spacing</strong> is the average perpendicular distance between adjacent joints in a set. <strong>Mean length</strong> describes their average extent along the fractures. Enter both in metres.</p>
+    </div>
+  </div>
+</figure>

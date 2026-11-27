@@ -26,7 +26,7 @@ next_case_title: "Case 3b: Groundwater with a Toe Anchor"
 
 <section class="os-tutorials-hero" markdown="0">
 <div class="kicker">Case 3a</div>
-<div class="os-tutorials-hero-title">Add Groundwater to a Layered Slope</div>
+<h1 id="{{ page.id }}" class="os-tutorials-hero-title no_toc">Add Groundwater to a Layered Slope</h1>
 <p>Assign an imported piezometric line, define the rock layers, and optimise the slope with a fixed crest.</p>
 </section>
 

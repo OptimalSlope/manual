@@ -7,6 +7,7 @@ layout: post
 nav_order: 60
 nav_parent: Project Management
 nav_position: bottom
+title_in_card: true
 ---
 
 <style>
@@ -68,6 +69,8 @@ nav_position: bottom
 }
 
 .os-controls-hero .hero-title {
+  padding: 0;
+  border: 0;
   margin: 8px 0 10px;
   color: white;
   font-size: clamp(38px, 5vw, 58px);
@@ -264,7 +267,7 @@ nav_position: bottom
 
 <section class="os-controls-hero">
 <div class="kicker">Interface guide</div>
-<div class="hero-title">Visualisation Controls</div>
+<h1 id="{{ page.id }}" class="hero-title no_toc">Visualisation Controls</h1>
 <p>Use the visualisation controls to navigate the model, change the viewing direction, adjust object display styles, and manage selected slices or 3D models in the project.</p>
 </section>
 

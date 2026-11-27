@@ -15,6 +15,7 @@ nav_sections:
     anchor: simulation-start
   - title: Results or Exports Do Not Look Correct
     anchor: results-fetch
+title_in_card: true
 ---
 
 
@@ -293,7 +294,7 @@ nav_sections:
 
 <section class="os-guide-hero" markdown="0">
 <div class="kicker">Help and Solutions</div>
-<h1 class="no_toc">Common issues and checks</h1>
+<h1 id="{{ page.id }}" class="no_toc">Common issues and checks</h1>
 <p>Use this page when a simulation warning appears, results are not available, or exported data does not behave as expected in downstream software.</p>
 </section>
 
@@ -446,6 +447,16 @@ Select **Overwrite and start** only if you intend to replace the existing run wi
 
 Fetching an existing cloud run requires its original account to be configured on this computer. Starting a new run with your account does not grant access to another account's cloud results.
 
+#### CNI or ALM2 inputs are incomplete
+
+- For **CNI**, complete the fracture and intact-rock strengths, RQD and every joint-set row. Lengths and spacings must be greater than zero. Enter the section geographic azimuth or choose **Calculate from 3D slice** with a valid model +Y bearing.
+- For **ALM2**, complete both strength envelopes and the bedding orientation. Each transition pair must satisfy **0 ≤ A < B ≤ 90°**. The transition graph only needs valid A1, B1, A2 and B2; it can appear before the remaining inputs are complete.
+- An ALM2 warning about rock-mass strength being below bedding strength is **advisory**. It does not prevent Apply or export when the required inputs are valid.
+- A shared 3D ALM2 material requires **true dip and dip direction**. If vertical bedding gives an undefined apparent dip, check that the section intersects the bedding plane.
+- For an inherited section layer, choose **Edit section inputs** to make a local change, or **Use 3D source settings** to restore inheritance.
+
+See the [CNI setup guide]({{ '/pages/properties/6-properties/' | relative_url }}#cni-strength-model) and [ALM2 setup guide]({{ '/pages/properties/6-properties/' | relative_url }}#alm2-strength-model) for the input definitions and previews.
+
 <a class="os-link-card" href="{{ '/pages/Tutorials/Workflow/#running-simulations' | relative_url }}">
 <strong>Related workflow section</strong>
 <span>Review the full simulation setup workflow.</span>
@@ -487,14 +498,19 @@ For RS2 workflows, use the `Rocscience` export option. It prepares the section a
 
 Check that:
 
-- **3D (X, Y, Z)** export has associated 3D stratigraphy; for a section without it, use **2D (X, Z)**;
+- **3D block model** export has a defined area: closed rock layers, a separate ground envelope, or a plan boundary with an elevation range. A 3D geological model is not required for the plan-boundary option;
+- selected sectors have the intended section assignments and current optimisation results;
 - block dimensions are appropriate for the model scale;
-- the grid origin and **Block coordinates** option match the downstream model;
+- the grid origin and coordinate system match the downstream model;
 - exported coordinates are treated as block centres, not block corners;
 - exported fields are mapped correctly in downstream software;
 - slope-angle fields are imported as numeric attributes where required.
 
-Grey preview blocks have blank slope-angle values. The exported grid is rectangular and is not clipped to material boundaries.
+Grey preview blocks have blank slope-angle values. Review **Angle coverage** to distinguish optimised angles, values below the toe, the above-crest fallback and missing results. A blank angle is not 0°.
+
+A **3D block model** includes blocks whose centres lie inside the selected volume and sectors. A **plan boundary** uses the XY outline and elevation range, so air blocks may be included. A standalone **2D section grid** is rectangular and has blank angles outside the optimised profile's elevation range.
+
+Open **Export > Block model** on the main toolbar for 3D export. For one section, use **Simulation > Optimisation results > Export 2D section grid**. Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the current workflow.
 
 <div class="os-link-grid" markdown="0">
 <a class="os-link-card" href="{{ '/pages/Tutorials/Workflow/#exporting-output-profile-to-dxf' | relative_url }}"><strong>Export DXF</strong><span>Review export options and coordinate systems.</span></a>
