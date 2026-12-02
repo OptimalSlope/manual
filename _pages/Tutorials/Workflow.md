@@ -832,27 +832,29 @@ Expand a topic for more information.
 <summary id="d-origin-and-ground-model-coordinates">3D origin and coordinates</summary>
 <div class="os-reference-body" markdown="1">
 
+Under **Grid**, click **Edit** beside **Origin and coordinates** to open these settings and the **First exported block centre** readout. Click **Done** to return to the export window.
+
 The block-model origin is the corner with the lowest X, Y and Z coordinates. **Automatic** uses the limits of the volume selected for export; **Custom position** lets you enter another origin. Changing the origin changes the block positions and may exclude part of the model if the origin lies inside it. The original model geometry stays in place, and only blocks within the selected export volume are included.
 
 - **Automatic origin:** the lowest X, Y and Z coordinates of the volume selected for export. When using a plan boundary, Z uses the lower elevation you entered.
-- **Custom origin:** enter X, Y and Z in the Ground Model coordinate system.
-- **Local coordinates:** the shared grid origin is treated as (0, 0, 0).
+- **Custom origin:** enter X, Y and Z in the model coordinate system.
+- **Local grid coordinates:** the shared grid origin is treated as (0, 0, 0).
 - **Model coordinates:** block centres retain their coordinates in the model coordinate system.
 
-The diagrams below use “Ground Model coordinates” for this model coordinate system.
+The first included block may be farther from the origin than half a block if volume clipping excludes earlier cells. Check the readout for the actual export.
 
 <figure>
   <a href="{{ '/assets/docs_images/block-model-origin-3d.png' | relative_url }}">
-    <img src="{{ '/assets/docs_images/block-model-origin-3d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m." loading="lazy"/>
+    <img src="{{ '/assets/docs_images/block-model-origin-3d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m." loading="lazy"/>
   </a>
-  <figcaption>With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.</figcaption>
+  <figcaption>The origin is a corner. With 20 m blocks, the centre is 10 m along each axis from that corner. Select the image to view it at full size.</figcaption>
 </figure>
 
 <figure>
   <a href="{{ '/assets/docs_images/block-model-coordinate-systems-3d.png' | relative_url }}">
-    <img src="{{ '/assets/docs_images/block-model-coordinate-systems-3d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m." loading="lazy"/>
+    <img src="{{ '/assets/docs_images/block-model-coordinate-systems-3d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m." loading="lazy"/>
   </a>
-  <figcaption>With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.</figcaption>
+  <figcaption>Both coordinate systems use metres and describe the same physical grid. Changing the coordinate system changes the exported coordinates without moving the grid.</figcaption>
 </figure>
 
 </div>
@@ -862,9 +864,11 @@ The diagrams below use “Ground Model coordinates” for this model coordinate 
 <summary id="d-origin-and-cross-section-coordinates">2D origin and coordinates</summary>
 <div class="os-reference-body" markdown="1">
 
+Open **Origin and coordinates → Edit** under **Grid** to change these settings and check the first exported block centre.
+
 - **Automatic origin:** the cross-section’s lowest X and Z coordinates.
 - **Custom origin:** enter X and Z in the cross-section coordinate system.
-- **Block Model coordinates (local):** the grid origin is treated as (0, 0).
+- **Local grid coordinates:** the grid origin is treated as (0, 0).
 - **Cross-section coordinates:** block centres retain their coordinates in the cross-section coordinate system.
 
 For a rotated section, its X and Z coordinates are not global 3D coordinates.
@@ -873,14 +877,14 @@ For a rotated section, its X and Z coordinates are not global 3D coordinates.
   <a href="{{ '/assets/docs_images/block-model-origin-2d.png' | relative_url }}">
     <img src="{{ '/assets/docs_images/block-model-origin-2d.png' | relative_url }}" width="1400" height="900" style="max-width:100%;height:auto" alt="2D grid: origin (100, 50) m and first block centre (110, 60) m in cross-section coordinates. Local origin (0, 0) m and centre (10, 10) m." loading="lazy"/>
   </a>
-  <figcaption>With 20 m blocks, the first centre is (10, 10) m locally, or (110, 60) m in cross-section coordinates. Select the image to view it at full size.</figcaption>
+  <figcaption>The 2D origin is a corner. With 20 m blocks, the first centre is 10 m along X and Z from that corner.</figcaption>
 </figure>
 
 <figure>
   <a href="{{ '/assets/docs_images/block-model-coordinate-systems-2d.png' | relative_url }}">
     <img src="{{ '/assets/docs_images/block-model-coordinate-systems-2d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="2D grid: origin (100, 50) m and first block centre (110, 60) m in cross-section coordinates. Local origin (0, 0) m and centre (10, 10) m." loading="lazy"/>
   </a>
-  <figcaption>With 20 m blocks, the first centre is (10, 10) m locally, or (110, 60) m in cross-section coordinates. Select the image to view it at full size.</figcaption>
+  <figcaption>The same 2D grid expressed in local grid coordinates and cross-section coordinates. Its blocks stay in the same positions.</figcaption>
 </figure>
 
 <div class="os-callout os-callout--important" markdown="1">
@@ -891,10 +895,41 @@ The origin is a block corner; exported coordinates are block centres. When impor
 </details>
 
 <details class="os-reference">
+<summary>Draw a model boundary and use the grid</summary>
+<div class="os-reference-body" markdown="1">
+
+In **Model setup**, choose **Plan boundary (no 3D ground model)**. The toolbar above the preview separates **Import DXF** from the **Draw** tools. Use one of these methods, or enter **Boundary vertices** and click **Update plan**:
+
+- **Point by point:** click successive vertices. Hold **Shift** for horizontal or vertical segments; the pointer readout shows the angle. Use **Undo** to remove a vertex, **Finish** to close the outline, or **Cancel** to restore the previous outline.
+- **Rectangle:** click two opposite corners. The moving preview shows width and height in metres; the second click finishes the rectangle.
+- **Import DXF:** use a closed XY outline in the same model coordinates as the sections. Source Z values are projected away and do not define topography.
+
+{% include expandable-image.html
+   src="/assets/block-model-export/screenshots/point-drawing-current.png"
+   title="Point-by-point Boundary Drawing"
+   alt="Drawing toolbar above the plan with Undo, Finish and Cancel, section traces and boundary vertices"
+   width="1426" height="963" preview_width="760"
+   caption="Drawing actions stay above the plan while you place vertices."
+%}
+
+Open **Grid** beside **Fit view**. **Show grid** is initially on, **Snap to grid** is initially off, and **Auto** uses **100 m** spacing. Choose **Manual** for another positive spacing in metres. The grid is anchored to model X/Y coordinates. Snapping affects new drawn points and does not move existing vertices or set the exported block dimensions.
+
+Automatic fitting, **Fit view**, wheel zoom and middle/right drag remain available. Place the outer boundary and sector divisions so that each assigned section at least intersects its sector in plan.
+
+</div>
+</details>
+
+<details class="os-reference">
 <summary>Edit sector boundaries</summary>
 <div class="os-reference-body" markdown="1">
 
 Select a drawn dividing boundary to move it, rotate it using its end handles, or open **Boundary equation…**. The equation **A × X + B × Y + C = 0** uses model X/Y coordinates in metres and describes a vertical plane at every elevation. Click **Update boundary** to apply edited coefficients. Detected boundaries from imported sectors have read-only equations.
+
+Sector drawing controls stay above the plan; **Import dividing lines DXF** remains in the left settings panel. For a plan boundary without a 3D model, the fixed **Boundary method** selector is hidden.
+
+When you split an assigned sector, its name and section assignment stay with the child intersecting its section trace. The new child starts unassigned. Review both after a split.
+
+An assigned section whose finite XY trace lies entirely outside its sector shows **Warning: section outside sector**. Partial intersections and boundary contact are accepted. This warning does not block export: if you retain the assignment, that section’s angles are still used in the sector. Review the boundary or choose the intended section before continuing.
 
 {% include expandable-image.html
    src="/assets/docs_images/block-model-boundary-equation.png"
@@ -926,7 +961,7 @@ X,Y,Z,dX,dY,dZ,Sector,SlopeAng,AngSrc
 | **0** | User-specified slope angle, assigned above the crest. |
 | **3** | No valid, up-to-date optimisation results; `SlopeAng` is blank. |
 
-The standalone **2D section grid** retains the columns `X,Z,dX,dZ,slope_angle`. A blank angle in either format means missing angle data; do not interpret it as 0°.
+**Export 2D block model** retains the columns `X,Z,dX,dZ,slope_angle`. A blank angle in either format means missing angle data; do not interpret it as 0°.
 
 </div>
 </details>
@@ -935,7 +970,7 @@ The standalone **2D section grid** retains the columns `X,Z,dX,dZ,slope_angle`. 
 <summary>DXF files and Excel report</summary>
 <div class="os-reference-body" markdown="1">
 
-The optional files for a 3D block model export are:
+Under **Output**, expand **Additional files**. This group starts collapsed and shows the number selected. The options are:
 
 - **Outer plan boundary (.dxf):** the outer XY outline, in model coordinates at Z = 0. Reimport it using **Plan boundary (no 3D ground model)**. This outline is not a closed 3D model, and its Z values do not define a ground surface.
 - **Sector dividing lines (.dxf):** internal dividing segments in model X/Y coordinates at Z = 0. Use the same outer boundary when reimporting; section assignments are not included in this file.
@@ -944,15 +979,11 @@ The optional files for a 3D block model export are:
 </div>
 </details>
 
-<details class="os-reference">
+<details class="os-reference" id="block-export-overview" open>
 <summary>Export area and common issues</summary>
 <div class="os-reference-body" markdown="1">
 
-The 3D export includes blocks whose centres lie inside the selected volume and sector boundaries. With a plan boundary, blocks are included within the outline and specified elevation range; blocks above ground level may be included because no 3D ground surface is supplied. A 2D section grid remains rectangular.
-
-Switching exported coordinate systems changes how positions are expressed; it does not move the physical grid or change its block sizes or slope angles. Axis colours in 3D are X red, Y green and Z blue. Fine grid lines may be hidden at larger scales.
-
-If export is unavailable, follow the explanation in the window and check the model boundaries, section assignments, results and input values. Reduce the export extent or increase block dimensions if the grid exceeds the export limit.
+{% include block-model-export-overview.html %}
 
 </div>
 </details>
@@ -1003,7 +1034,7 @@ Specify the block model parameters:
 - **Block Size** — enter the X, Y, and Z block dimensions.
 - **Number of Blocks** — enter the number of blocks in X, Y, and Z.
 
-Use the same dimensions and coordinate system as the export. With **Model coordinates**, use the grid origin in model coordinates. With **Local coordinates**, the shared grid origin is zero on each axis. Earlier screenshots call these **Ground Model coordinates** and **Block Model coordinates (local)**. The **First block centre** is not the model origin.
+Use the same dimensions and coordinate system as the export. With **Model coordinates**, use the grid origin in model coordinates. With **Local grid coordinates**, the shared grid origin is zero on each axis. The **First block centre** is not the model origin.
 
 <p align="center">
   <img width="562" height="268" src="{{ '/assets/datamine-import/datamine-import-step-03.png' | relative_url }}" alt="Datamine specify model parameters dialog">

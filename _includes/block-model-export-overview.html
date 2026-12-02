@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="{{ '/assets/block-model-export/overview.css' | relative_url }}">
+
+<section id="block-export-visual-overview" class="beo" aria-label="Visual guide to block model export">
+  <section class="beo-topic" aria-labelledby="beo-sector-title">
+    <h4 id="beo-sector-title">Does the section belong to this sector?</h4>
+    <p class="beo-legend"><span class="beo-sector-key" aria-hidden="true"></span>Sector <span class="beo-trace-key" aria-hidden="true"></span>Section trace in plan (XY)</p>
+    <div class="beo-pair">
+      <figure>
+        {% include block-model-export-diagram.html kind='intersects' %}
+        <figcaption><strong><i class="fa fa-check-circle" aria-hidden="true"></i> Intersects</strong><span>A partial intersection is enough.</span></figcaption>
+      </figure>
+      <figure>
+        {% include block-model-export-diagram.html kind='outside' %}
+        <figcaption><strong class="beo-warning-label"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Outside sector</strong><span>Review the section or boundary.</span></figcaption>
+      </figure>
+    </div>
+    <p class="beo-note">Choose a representative section. Keeping an outside assignment still uses its angles.</p>
+  </section>
+
+  <section class="beo-topic" aria-labelledby="beo-questions-title">
+    <h4 id="beo-questions-title">Quick answers</h4>
+    <details class="beo-question" id="block-export-large-warning">
+      <summary>
+        {% include block-model-export-diagram.html kind='large-export' %}
+        <span class="beo-question-copy"><strong>More than 10 million blocks?</strong><span>Confirm the size before exporting.</span></span>
+      </summary>
+      <div class="beo-answer">
+        <p>Choose <strong>Cancel</strong> to reduce the grid or <strong>Continue export</strong> to proceed, before choosing the output location. Allow more disk space and time.</p>
+        <p>Ten million is a warning threshold. Grids beyond the application’s supported capacity can still be rejected.</p>
+        <figure class="beo-warning-figure">
+          <a href="{{ '/assets/block-model-export/screenshots/large-export-warning-current.png' | relative_url }}" target="_blank" rel="noopener" aria-label="Enlarge the large-export warning screenshot (opens in a new tab)">
+            <img src="{{ '/assets/block-model-export/screenshots/large-export-warning-current.png' | relative_url }}" width="616" height="257" loading="lazy" alt="Actual application warning for 11 million blocks, with Cancel and Continue export buttons">
+          </a>
+          <figcaption>Select the screenshot to enlarge it.</figcaption>
+        </figure>
+      </div>
+    </details>
+    <details class="beo-question" id="block-export-preview-paused">
+      <summary>
+        {% include block-model-export-diagram.html kind='preview-csv' %}
+        <span class="beo-question-copy"><strong>Preview paused?</strong><span>The CSV keeps full resolution.</span></span>
+      </summary>
+      <div class="beo-answer">
+        <p>A large grid may pause automatic preview to keep editing responsive. Preparation runs in the background and can be cancelled.</p>
+        <p>The preview opens in <strong>3D</strong>. Grey axes labelled <strong>X</strong>, <strong>Y</strong> and <strong>Z</strong> show directions; the colour scale shows slope angles. Fine block lines may be omitted at larger scales.</p>
+      </div>
+    </details>
+    <details class="beo-question" id="block-export-unavailable">
+      <summary>
+        {% include block-model-export-diagram.html kind='export-message' %}
+        <span class="beo-question-copy"><strong>Export unavailable?</strong><span>Read the message beside Export CSV.</span></span>
+      </summary>
+      <div class="beo-answer"><p>Check the export area, section assignments and results, and positive block dimensions. Warnings and the export button stay visible below the scrolling settings.</p></div>
+    </details>
+    <details class="beo-question" id="block-export-reset">
+      <summary>
+        {% include block-model-export-diagram.html kind='reset-keeps' %}
+        <span class="beo-question-copy"><strong>What does Reset export clear?</strong><span>Clears setup; keeps geometry and results.</span></span>
+      </summary>
+      <div class="beo-answer"><p>After confirmation: export area, sector divisions, assignments and grid settings. The export window returns to its initial state: <strong>Define sectors</strong> opens the guide for a new setup; <strong>Edit sectors</strong> opens an existing setup directly.</p></div>
+    </details>
+  </section>
+</section>

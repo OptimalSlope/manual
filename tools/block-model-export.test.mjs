@@ -42,61 +42,60 @@ test('full-window view preserves the complete original screenshot', () => {
   for (const image of Object.values(images)) assert.deepEqual(focusFrame(image, [10, 10, 20, 20], false), { x: 0, y: 0, width: image.width, height: image.height });
 });
 
-test('2D uses an actual 2D capture, explicitly labelled as an earlier layout', () => {
-  assert.match(images.section.note, /earlier layout/);
-  assert.ok(getSteps('2d').every(step => step.controls.every(control => control.image === 'section')));
+test('2D guide uses the current export and separate coordinate editor', () => {
+  const steps = getSteps('2d');
+  assert.match(steps[0].intro, /Export 2D block model/);
+  assert.equal(images.section.note, undefined);
+  assert.ok(steps.find(s => s.label === 'Coordinates').controls.every(c => c.image === 'sectionCoordinates'));
+  assert.ok(steps.find(s => s.label === 'Block size').controls.some(c => /Edit/.test(c.label)));
 });
 
-test('plan-boundary route shows elevation controls and the coverage view explains missing angles', () => {
-  const plan = getSteps('3d', 'plan');
-  const grid = plan.find(step => step.label === 'Block size');
+test('plan route explains drawing, grid spacing, matching elevations and missing angles', () => {
+  const steps = getSteps('3d', 'plan');
+  const area = steps.find(s => s.label === 'Export area');
+  assert.ok(area.controls.some(c => /100 m/.test(c.description)));
+  assert.ok(area.controls.some(c => c.image === 'rectangleDrawing' && /opposite corner/.test(c.description)));
+  assert.ok(area.controls.some(c => c.image === 'drawingGridManual' && /does not move/.test(c.description)));
+  const grid = steps.find(s => s.label === 'Block size');
   assert.equal(grid.controls[0].label, 'Lower and upper elevations');
-  assert.ok(grid.controls.every(control => control.image === 'planExport'));
-  const coverage = plan.find(step => step.label === 'Slope angles');
-  assert.ok(coverage.controls.some(control => /No angle count/.test(control.description)));
+  assert.ok(grid.controls.some(c => c.image === 'coordinates'));
+  assert.ok(steps.find(s => s.label === 'Slope angles').controls.some(c => /same grid and elevation/.test(c.description)));
+  assert.ok(steps.find(s => s.label === 'Sectors').controls.some(c => /S04 is deliberately unassigned/.test(c.description)));
 });
 
-test('sections-only route uses the current plan workflow and distinguishes its elevation examples', () => {
-  const plan = getSteps('3d', 'plan');
-  assert.ok(plan[0].controls.some(control => control.image === 'planWorkflow'));
-  assert.ok(plan.find(step => step.label === 'Export area').controls.every(control => control.image === 'plan'));
-  assert.ok(plan.find(step => step.label === 'Sectors').controls.every(control => control.image === 'planSectors'));
-  const preview = plan.find(step => step.label === 'Slope angles');
-  assert.deepEqual([...new Set(preview.controls.map(control => control.image))], ['planPreview', 'planExport']);
-  assert.match(images.planPreview.note, /600.*1000.*counts/);
-  assert.ok(!preview.controls.some(control => /S01 with no section/.test(control.description)));
+test('rock-layer route preserves the supplied example and explains its real warning', () => {
+  const steps = getSteps('3d', 'rocks');
+  assert.ok(steps.find(s => s.label === 'Export area').controls.every(c => c.image === 'rocks'));
+  assert.ok(steps.find(s => s.label === 'Sectors').controls.every(c => c.image === 'rockSectors'));
+  assert.ok(steps.find(s => s.label === 'Sectors').controls.some(c => /S03.*outside sector/.test(c.description)));
+  assert.ok(steps[0].controls.some(c => c.image === 'rockWorkflow'));
+  assert.ok(steps.find(s => s.label === 'Export').controls.some(c => c.image === 'rockFiles'));
 });
 
-test('rock-layer route keeps the supplied model consistent from setup to export', () => {
-  const rocks = getSteps('3d', 'rocks');
-  const area = rocks.find(step => step.label === 'Export area');
-  assert.ok(area.controls.every(control => control.image === 'rocks'));
-  const sectors = rocks.find(step => step.label === 'Sectors');
-  assert.ok(sectors.controls.every(control => control.image === 'rockSectors'));
-  for (const label of ['Block size', 'Slope angles', 'Export']) {
-    assert.ok(rocks.find(step => step.label === label).controls.every(control => control.image === 'rockExport'));
+test('envelope route uses imported divisions and its own matching export captures', () => {
+  const steps = getSteps('3d', 'envelope');
+  assert.ok(steps.find(s => s.label === 'Export area').controls.every(c => c.image === 'envelope'));
+  const sectors = steps.find(s => s.label === 'Sectors');
+  assert.ok(sectors.controls.every(c => c.image === 'importedSectors'));
+  assert.ok(sectors.controls.some(c => c.label === 'Use imported sectors'));
+  assert.ok(!sectors.controls.some(c => /Draw boundary|Import dividing/.test(c.label)));
+  assert.ok(steps.find(s => s.label === 'Slope angles').controls.some(c => c.image === 'importedPlan'));
+});
+
+test('all 3D routes cover new setup, grouped settings and large-export confirmation', () => {
+  for (const route of ['rocks', 'envelope', 'plan']) {
+    const steps = getSteps('3d', route);
+    assert.match(steps[0].controls[0].description, /guide.*Edit sectors/s);
+    assert.match(steps.find(s => s.label === 'Block size').intro, /Sectors, Grid and Output/);
+    const output = steps.find(s => s.label === 'Export');
+    assert.ok(output.controls.some(c => c.label === 'Additional files' && /starts collapsed/.test(c.description)));
+    assert.ok(output.controls.some(c => c.image === 'largeWarning' && /Continue export/.test(c.description)));
+    assert.match(output.check, /not a hard export limit/);
   }
-  assert.ok(rocks[0].controls.some(control => control.image === 'rockWorkflow'));
-  const coverage = rocks.find(step => step.label === 'Slope angles');
-  assert.ok(coverage.controls.some(control => control.label === 'Colour by'));
-  assert.ok(!coverage.controls.some(control => /S01 with no section/.test(control.description)));
 });
 
-test('missing-results branch explains both actual warning buttons without simulating export', () => {
-  assert.ok(warningStep.controls.some(control => control.label === 'Cancel'));
-  assert.ok(warningStep.controls.some(control => control.label === 'Export with blank angles' && /SlopeAng empty/.test(control.description)));
+test('missing-results branch explains both warning choices without simulating export', () => {
+  assert.ok(warningStep.controls.some(c => c.label === 'Cancel'));
+  assert.ok(warningStep.controls.some(c => c.label === 'Export with blank angles' && /SlopeAng empty/.test(c.description)));
   assert.match(warningStep.check, /does not fill/);
-});
-
-test('existing sector volumes use automatic divisions and their matching current previews', () => {
-  const envelope = getSteps('3d', 'envelope');
-  const area = envelope.find(step => step.label === 'Export area');
-  assert.ok(area.controls.every(control => control.image === 'envelope'));
-  const sectors = envelope.find(step => step.label === 'Sectors');
-  assert.ok(sectors.controls.every(control => control.image === 'importedSectors'));
-  assert.ok(sectors.controls.some(control => control.label === 'Use imported sectors'));
-  assert.ok(!sectors.controls.some(control => /Draw boundary|Import dividing/.test(control.label)));
-  const preview = envelope.find(step => step.label === 'Slope angles');
-  assert.deepEqual([...new Set(preview.controls.map(control => control.image))], ['importedPlan', 'imported3d']);
-  assert.ok(envelope[0].controls.some(control => control.image === 'envelopeWorkflow'));
 });

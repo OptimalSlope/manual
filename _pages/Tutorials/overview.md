@@ -257,7 +257,7 @@ Compare the achieved Factor of Safety, slope height, bench geometry, and prescri
 Each online case ends with instructions for exporting a DXF and creating a project section from the output. Choose **Rocscience** when exporting for a Rocscience workflow; this option automatically generates the closed external boundary. The same shared instructions are on workbook pages 37-38.
 
 - [Export the output profile to DXF]({{ '/pages/Tutorials/Workflow/#exporting-output-profile-to-dxf' | relative_url }}).
-- [Export a 3D block model or 2D section grid]({{ '/pages/Tutorials/Workflow/#exporting-the-section-block-model' | relative_url }}) as a CSV with optimised slope angles.
+- [Export a 3D or 2D block model]({{ '/pages/Tutorials/Workflow/#exporting-the-section-block-model' | relative_url }}) as a CSV with optimised slope angles.
 - [Import the output into Rocscience RS2]({{ '/pages/Tutorials/Workflow/#importing-output-into-rockscience-rs2' | relative_url }}).
 - [Help and Solutions]({{ '/pages/troubleshooting/' | relative_url }}) for geometry warnings, simulation checks, or export issues.
 - [Glossary]({{ '/pages/glossary/' | relative_url }}) for definitions of the terms used in the exercises.

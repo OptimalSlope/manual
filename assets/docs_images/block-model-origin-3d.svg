@@ -27,15 +27,15 @@
 <polyline points="180,390 370,390" fill="none" stroke="#4F8DA8" stroke-width="2"/>
 <polyline points="370,390 470,310" fill="none" stroke="#4F8DA8" stroke-width="2"/>
 <polyline points="370,390 370,580" fill="none" stroke="#4F8DA8" stroke-width="2"/>
-<polyline points="180,580 427,580" fill="none" stroke="#D74632" stroke-width="3"/>
-<polygon points="427,580 417,576 417,584" fill="#D74632"/>
-<text x="432.0" y="546" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#D74632">X</text>
-<polyline points="180,580 280,500" fill="none" stroke="#14864C" stroke-width="3"/>
-<polygon points="280,500 269.693,503.123 274.69,509.37" fill="#14864C"/>
-<text x="290" y="492" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#14864C">Y</text>
-<polyline points="180,580 180,323.5" fill="none" stroke="#2861D8" stroke-width="3"/>
-<polygon points="180,323.5 176,333.5 184,333.5" fill="#2861D8"/>
-<text x="171" y="289.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#2861D8">Z</text>
+<polyline points="180,580 427,580" fill="none" stroke="#5D6A75" stroke-width="3"/>
+<polygon points="427,580 417,576 417,584" fill="#5D6A75"/>
+<text x="432.0" y="546" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#5D6A75">X</text>
+<polyline points="180,580 280,500" fill="none" stroke="#5D6A75" stroke-width="3"/>
+<polygon points="280,500 269.693,503.123 274.69,509.37" fill="#5D6A75"/>
+<text x="290" y="492" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#5D6A75">Y</text>
+<polyline points="180,580 180,323.5" fill="none" stroke="#5D6A75" stroke-width="3"/>
+<polygon points="180,323.5 176,333.5 184,333.5" fill="#5D6A75"/>
+<text x="171" y="289.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#5D6A75">Z</text>
 <circle cx="180" cy="580" r="9" fill="#E76122" stroke="white" stroke-width="1.5"/>
 <circle cx="325.0" cy="445.0" r="8" fill="#006AB8" stroke="white" stroke-width="1.5"/>
 <polyline points="230,445 420,445" fill="none" stroke="#006AB8" stroke-width="1" stroke-dasharray="6 6"/>
@@ -98,15 +98,15 @@
 <polyline points="955,467 920,495" fill="none" stroke="#006AB8" stroke-width="2"/>
 <polyline points="955,467 955,537" fill="none" stroke="#006AB8" stroke-width="2"/>
 <polyline points="955,537 920,565" fill="none" stroke="#006AB8" stroke-width="2"/>
-<polyline points="850,565 941,565" fill="none" stroke="#D74632" stroke-width="3"/>
-<polygon points="941,565 931,561 931,569" fill="#D74632"/>
-<text x="946.0" y="531" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#D74632">X</text>
-<polyline points="850,565 955,481" fill="none" stroke="#14864C" stroke-width="3"/>
-<polygon points="955,481 944.693,484.123 949.69,490.37" fill="#14864C"/>
-<text x="965" y="473" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#14864C">Y</text>
-<polyline points="850,565 850,376" fill="none" stroke="#2861D8" stroke-width="3"/>
-<polygon points="850,376 846,386 854,386" fill="#2861D8"/>
-<text x="841" y="342.0" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#2861D8">Z</text>
+<polyline points="850,565 941,565" fill="none" stroke="#5D6A75" stroke-width="3"/>
+<polygon points="941,565 931,561 931,569" fill="#5D6A75"/>
+<text x="946.0" y="531" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#5D6A75">X</text>
+<polyline points="850,565 955,481" fill="none" stroke="#5D6A75" stroke-width="3"/>
+<polygon points="955,481 944.693,484.123 949.69,490.37" fill="#5D6A75"/>
+<text x="965" y="473" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#5D6A75">Y</text>
+<polyline points="850,565 850,376" fill="none" stroke="#5D6A75" stroke-width="3"/>
+<polygon points="850,376 846,386 854,386" fill="#5D6A75"/>
+<text x="841" y="342.0" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#5D6A75">Z</text>
 <circle cx="850" cy="565" r="9" fill="#E76122" stroke="white" stroke-width="1.5"/>
 <circle cx="902.5" cy="516.0" r="8" fill="#006AB8" stroke="white" stroke-width="1.5"/>
 <text x="970" y="275" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#006AB8">First block centre</text>
@@ -115,7 +115,7 @@
 <text x="850" y="626" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#006AB8">Blue outline: first block</text>
 <rect x="740" y="696" width="810" height="100" rx="12" fill="#EDF4F7" stroke="#D4E3EA"/>
 <text x="765" y="712" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#E76122">Block model origin: (100, 200, 50) m</text>
-<text x="765" y="751" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#163D50">Coordinates here use the Ground Model system.</text>
+<text x="765" y="751" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#163D50">Coordinates here use the model coordinate system.</text>
 <rect x="30" y="842" width="1540" height="134" rx="14" fill="#E8EFF3" stroke="#D4E3EA"/>
 <text x="60" y="860" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700" fill="#163D50">The first block centre is 10 m from the origin along X, Y and Z.</text>
 <text x="60" y="905" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#163D50">Origin (100, 200, 50) m + half a block (10, 10, 10) m = first centre (110, 210, 60) m.</text>

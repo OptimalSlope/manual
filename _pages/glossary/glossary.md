@@ -680,6 +680,8 @@ A grid of blocks used to represent material, geometry, or result attributes such
 <div class="os-glossary-term" markdown="1">
 <h3 id="export-sector">Sector (block model export)</h3>
 A part of the block model area represented by one optimised cross-section. The section provides slope angles at each elevation within that sector. All selected sectors use the same block dimensions and origin. See [sector setup]({{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-sectors).
+
+The assigned section should at least intersect its sector in XY plan. A completely outside trace gives a warning; retaining the assignment still uses that section’s angles. Splitting an assigned sector keeps its assignment with the child intersecting the trace and leaves the new child unassigned.
 </div>
 
 <div class="os-glossary-term" markdown="1">

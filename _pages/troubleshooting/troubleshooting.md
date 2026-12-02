@@ -500,6 +500,7 @@ Check that:
 
 - **3D block model** export has a defined area: closed rock layers, a separate ground envelope, or a plan boundary with an elevation range. A 3D geological model is not required for the plan-boundary option;
 - selected sectors have the intended section assignments and current optimisation results;
+- assigned section traces at least intersect their sectors in XY plan; an **outside sector** warning does not prevent that profile being used if you retain the assignment;
 - block dimensions are appropriate for the model scale;
 - the grid origin and coordinate system match the downstream model;
 - exported coordinates are treated as block centres, not block corners;
@@ -510,7 +511,11 @@ Grey preview blocks have blank slope-angle values. Review **Angle coverage** to 
 
 A **3D block model** includes blocks whose centres lie inside the selected volume and sectors. A **plan boundary** uses the XY outline and elevation range, so air blocks may be included. A standalone **2D section grid** is rectangular and has blank angles outside the optimised profile's elevation range.
 
-Open **Export > Block model** on the main toolbar for 3D export. For one section, use **Simulation > Optimisation results > Export 2D section grid**. Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the current workflow.
+Open **Export > Block model** on the main toolbar for 3D export. For one section, use **Simulation > Optimisation results > Export 2D block model**. Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the current workflow.
+
+**Cannot find origin or coordinate settings?** Under **Grid**, click **Edit** beside **Origin and coordinates**. The first exported block centre is shown in that editor. Optional DXF and Excel outputs are under **Output → Additional files**.
+
+**Very large export or paused preview?** Exports over 10 million included blocks are allowed after the size warning. Choose **Continue export** if the file size and writing time are acceptable, or **Cancel** to increase block dimensions or reduce the extent. Automatic preview may pause for very large grids; the CSV still uses the full chosen resolution. Preparation runs in the background and can be cancelled.
 
 <div class="os-link-grid" markdown="0">
 <a class="os-link-card" href="{{ '/pages/Tutorials/Workflow/#exporting-output-profile-to-dxf' | relative_url }}"><strong>Export DXF</strong><span>Review export options and coordinate systems.</span></a>

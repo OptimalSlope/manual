@@ -1,4 +1,6 @@
 """Generate the numbered 2D coordinate comparison in SVG and PNG format."""
+import sys
+sys.dont_write_bytecode = True
 from generate_block_model_3d_diagrams import Canvas, headings, INK, MUTED, X, Z, ORIGIN, CENTRE
 
 
@@ -9,7 +11,7 @@ def main():
              'Changing the export coordinate system does not move the grid or its origin, or resize its blocks.')
     for shift, local in [(0, True), (785, False)]:
         c.box(30+shift, 150, 755, 670)
-        c.text(60+shift, 174, 'Block Model coordinates (local)' if local else 'Cross-section coordinates', 30, bold=True)
+        c.text(60+shift, 174, 'Local grid coordinates' if local else 'Cross-section coordinates', 30, bold=True)
         c.text(60+shift, 220, 'Measured from the block model origin.' if local else 'Measured in the cross-section coordinate system.', 24, MUTED)
         ox, oz = (0, 0) if local else (100, 50)
         left, bottom, step = 155+shift, 600, 90

@@ -12,7 +12,7 @@
 
   <div class="beg-mode" id="choose-the-export-mode" role="group" aria-label="Choose the export type">
     <button type="button" id="export-3d-sector-model" data-mode="3d" aria-pressed="true"><strong>3D Block Model</strong><span>Assign a section to each sector.</span></button>
-    <button type="button" id="export-2d-section-grid" data-mode="2d" aria-pressed="false"><strong>2D Section Grid</strong><span>Export one section in X/Z coordinates.</span></button>
+    <button type="button" id="export-2d-section-grid" data-mode="2d" aria-pressed="false"><strong>2D Block Model</strong><span>Export one section in X/Z coordinates.</span></button>
   </div>
   <div class="beg-legacy-anchors" aria-hidden="true">
     <span id="block-model-sectors"></span>
@@ -55,16 +55,17 @@
 
   <noscript>
     <div class="beg-check">
-      <p><strong>3D block model:</strong> open Export → Block model on the main toolbar, then Define sectors. Use selected rock layers, a separate closed ground envelope, or a plan boundary without a 3D model.</p>
+      <p><strong>3D block model:</strong> open Export → Block model on the main toolbar. For a new setup, Define sectors opens the Sector setup guide; Edit sectors opens an existing setup directly. Choose 3D layers, Define the Block Model envelope, or 2D sections only.</p>
       <ol>
-        <li>Choose the export area. For a plan boundary, import a closed DXF outline, draw it, or enter X/Y vertices.</li>
+        <li>Choose the export area. For a plan boundary, import a closed DXF, draw point by point or draw a rectangle using two opposite corners. Without a 3D ground volume, the grid may include air blocks above topography. Grid offers a 100 m default, manual metre spacing and optional snapping. Boundary vertices can also be edited directly.</li>
         <li>Draw or import dividing lines. If your imported volumes already represent sectors, assign the Sector boundary role and use Use imported sectors.</li>
-        <li>Assign an optimised section with current results to each sector and click Apply sectors.</li>
-        <li>Set block dimensions, origin and coordinates. With a plan boundary, also enter lower and upper elevations; the grid may include air blocks.</li>
-        <li>Check the selected sectors, section traces, angle coverage and first block centre. Choose Combined CSV or CSV per sector, any optional files, then Export CSV.</li>
+        <li>Assign an optimised section to each sector that needs angles. Check the finite XY trace intersects its sector and review outside-sector warnings. Click Apply sectors.</li>
+        <li>Review Sectors, Grid and Output. Set block dimensions and, for a plan boundary, check the suggested elevations. Open Origin and coordinates → Edit for the origin, coordinate system and first exported block centre.</li>
+        <li>Review the 3D preview, section traces and angle coverage. Choose Combined CSV or CSV per sector. Expand Additional files for optional DXF and Excel outputs, then Export CSV. Warnings and the export action remain visible below the settings.</li>
       </ol>
-      <p><strong>2D section grid:</strong> select your section, fetch its results and open Simulation → Optimisation results → Export 2D section grid. Enter X/Z block dimensions, choose the origin and coordinate system, review the grid and Export CSV. This exports one rectangular X/Z grid without sectors.</p>
+      <p><strong>2D block model:</strong> select your section, fetch its results and open Simulation → Optimisation results → Export 2D block model. Enter X/Z block dimensions, use Origin and coordinates → Edit, review the rectangular grid and Export CSV. No sectors are required.</p>
       <p>Exported positions are block centres. Blank slope angles mean missing data, not 0°. Cancel a missing-results warning to correct assignments or results, or choose Export with blank angles to keep those blocks with empty angles.</p>
+      <p>Exports over 10 million included blocks show a size warning. You can cancel or continue. Automatic preview may pause for very large grids; the export still uses the full chosen resolution.</p>
       <a href="{{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-grid-reference">Read the export details →</a>
     </div>
   </noscript>

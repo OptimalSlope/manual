@@ -1,18 +1,19 @@
 """Generate the editable 3D help diagrams and matching app/manual PNGs.
 
-Requires Pillow. Run from any directory; the neighbouring frontend receives
-the same PNGs when present. Coordinates are projected from one 20 m grid.
+Requires Pillow. Run from any directory. Use --manual-only to leave the
+neighbouring frontend untouched. Coordinates are projected from one 20 m grid.
 """
 from pathlib import Path
 from html import escape
 import math
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/docs_images'
 APP = ROOT.parent / 'OptimalSlope_Frontend/CAD GUI/WPF_WinForms/res/block-model-help'
 INK, MUTED = '#163D50', '#546B78'
-X, Y, Z = '#D74632', '#14864C', '#2861D8'
+X = Y = Z = '#5D6A75'
 ORIGIN, CENTRE = '#E76122', '#006AB8'
 SIZE = 20
 COUNTS = (5, 3, 2)
@@ -73,7 +74,7 @@ class Canvas:
         (OUT/f'{name}.svg').write_text('\n'.join(self.svg+['</svg>'])+'\n', encoding='utf-8')
         path=OUT/f'{name}.png'
         self.im.resize((1600,1000),Image.Resampling.LANCZOS).save(path)
-        if APP.is_dir():
+        if '--manual-only' not in sys.argv and APP.is_dir():
             (APP/path.name).write_bytes(path.read_bytes())
         print(path)
 
@@ -96,7 +97,7 @@ def grid(c, origin, counts=COUNTS, unit=70, depth=(35,-28), highlight=True):
     if highlight:
         for a,b in [((0,0,0),(1,0,0)),((1,0,0),(1,0,1)),((1,0,1),(0,0,1)),((0,0,1),(0,0,0)),((0,0,1),(0,1,1)),((0,1,1),(1,1,1)),((1,1,1),(1,0,1)),((1,1,1),(1,1,0)),((1,1,0),(1,0,0))]:
             c.line([p(*a),p(*b)],CENTRE,2)
-    # Colour matches the app: X red, Y green, Z blue.
+    # Neutral axes match the labelled app axes, separate from the angle scale.
     for endpoint,label,color,offset in [(p(1.3,0,0),'X',X,(5,-34)),(p(0,ny,0),'Y',Y,(10,-8)),(p(0,0,nz+(.35 if unit > 100 else .7)),'Z',Z,(-9,-34))]:
         c.arrow(origin,endpoint,color,3)
         c.text(endpoint[0]+offset[0],endpoint[1]+offset[1],label,26,color,True)
@@ -111,12 +112,12 @@ def headings(c,title,subtitle):
 
 
 def coordinate_diagram():
-    c=Canvas('3D block model coordinate systems','The same 5 by 3 by 2 grid of 20 m blocks expressed in local and Ground Model coordinates. Z is vertical. The grid does not move.')
+    c=Canvas('3D block model coordinate systems','The same 5 by 3 by 2 grid of 20 m blocks expressed in local and Model coordinates. Z is vertical. The grid does not move.')
     headings(c,'3D: one block model, two coordinate systems','Changing the export coordinate system does not move the grid or its origin, or resize its blocks.')
     for shift,local in [(0,True),(785,False)]:
         c.box(30+shift,150,755,670)
-        c.text(60+shift,174,'Block Model coordinates (local)' if local else 'Ground Model coordinates',30,bold=True)
-        c.text(60+shift,220,'Positions measured from the block model origin.' if local else 'Positions in the Ground Model coordinate system.',24,color=MUTED)
+        c.text(60+shift,174,'Local grid coordinates' if local else 'Model coordinates',30,bold=True)
+        c.text(60+shift,220,'Positions measured from the block model origin.' if local else 'Positions in the model coordinate system.',24,color=MUTED)
         p,centre=grid(c,(140+shift,565))
         c.text(150+shift,577,'(0, 0, 0) m' if local else '(100, 200, 50) m',22,ORIGIN,True)
         c.text(250+shift,275,'First block centre',24,CENTRE,True)
@@ -126,20 +127,20 @@ def coordinate_diagram():
         c.line([p(0,0,0),(140+shift,615)],'#92A8B3',1,dashed=True)
         c.line([p(5,0,0),(490+shift,615)],'#92A8B3',1,dashed=True)
         c.arrow((140+shift,610),(490+shift,610),both=True)
-        c.text(315+shift,626,'X: 5 blocks' if local else 'X: 100 m',24,bold=True,anchor='middle')
+        c.text(315+shift,626,'X: 100 m',24,bold=True,anchor='middle')
         c.arrow((525+shift,590),(630+shift,506),both=True)
-        c.text(630+shift,557,'Y: 3 blocks' if local else 'Y: 60 m',22,anchor='middle')
+        c.text(630+shift,557,'Y: 60 m',22,anchor='middle')
         c.line([p(5,3,0),(650+shift,481)],'#92A8B3',1,dashed=True)
         c.line([p(5,3,2),(650+shift,341)],'#92A8B3',1,dashed=True)
         c.arrow((645+shift,481),(645+shift,341),both=True)
-        c.text(662+shift,386,'Z: 2' if local else 'Z: 40',22,bold=True)
-        c.text(662+shift,418,'blocks' if local else 'm',22)
+        c.text(662+shift,386,'Z: 40',22,bold=True)
+        c.text(662+shift,418,'m',22)
         c.box(50+shift,682,715,116,'#EDF4F7',radius=12)
         c.text(72+shift,699,'Grid origin: '+('(0, 0, 0) m' if local else '(100, 200, 50) m'),26,ORIGIN,True)
         c.text(72+shift,738,'Extent (m): '+('X 0–100   Y 0–60   Z 0–40' if local else 'X 100–200   Y 200–260   Z 50–90'),24)
     c.box(30,842,1540,134,'#E8EFF3',radius=14)
-    c.text(60,860,'Example: 20 × 20 × 20 m blocks. The blue outline marks the first block.',26,bold=True)
-    c.text(60,900,'Add the block model origin in Ground Model coordinates to each local block centre:',26)
+    c.text(60,860,'Example: 5 × 3 × 2 blocks, each 20 × 20 × 20 m. Blue outline: first block.',26,bold=True)
+    c.text(60,900,'Add the block model origin in Model coordinates to each local block centre:',26)
     c.text(60,939,'(110, 210, 60) m = (100, 200, 50) m + (10, 10, 10) m. Both panels show the same physical grid.',24,color=MUTED)
     c.save('block-model-coordinate-systems-3d')
 
@@ -175,7 +176,7 @@ def origin_diagram():
     c.text(850,626,'Blue outline: first block',25,CENTRE,True)
     c.box(740,696,810,100,'#EDF4F7',radius=12)
     c.text(765,712,'Block model origin: (100, 200, 50) m',26,ORIGIN,True)
-    c.text(765,751,'Coordinates here use the Ground Model system.',24)
+    c.text(765,751,'Coordinates here use the model coordinate system.',24)
     c.box(30,842,1540,134,'#E8EFF3',radius=14)
     c.text(60,860,'The first block centre is 10 m from the origin along X, Y and Z.',28,bold=True)
     c.text(60,905,'Origin (100, 200, 50) m + half a block (10, 10, 10) m = first centre (110, 210, 60) m.',26)
