@@ -1044,17 +1044,6 @@ These methods represent fault geometry with straight segments for analysis.
 
 {% include expandable-image.html src="/assets/docs_images/faults/fixed-vs-adaptive.svg" title="Fixed spacing versus Adaptive" alt="The same illustrative fault segmented with a 20 metre maximum length: Fixed spacing uses 7 segments and cuts across a bend, with maximum deviation 3.911 metres; Adaptive uses 22 segments to follow the bend, with maximum deviation 0.016 metres at a 0.10 metre tolerance" width="2184" height="1554" preview_width="950" caption="Illustrative sampler example at the default 20 m maximum length. Grey is the original fault polyline; the coloured lines and points show the segmented representation. The red line marks the deviation." %}
 
-**Maximum deviation** is the largest separation between the original fault and its segmented representation, measured in metres. In Adaptive, tolerance sets the allowed maximum; the actual deviation can be smaller.
-
-Tolerance indirectly controls segment count:
-
-- **Smaller tolerance:** closer fit to curves, usually more segments.
-- **Larger tolerance:** allows more deviation, potentially fewer segments.
-
-<div class="os-callout os-callout--important" markdown="1">
-Changing tolerance may leave the segment count unchanged for faults made entirely of straight edges, because Adaptive preserves original corners. Geometry tolerance is separate from the **FoS tolerance** in Optimiser Settings.
-</div>
-
 <h4 id="fault-settings" class="os-subtitle">Fault settings</h4>
 
 Select the cross-section, then expand **Optional Properties > Faults**. These settings are saved for that section.
@@ -1085,6 +1074,13 @@ Select the cross-section, then expand **Optional Properties > Faults**. These se
 </tr>
 </tbody>
 </table>
+
+**Maximum deviation** is the largest separation between the original fault and its segmented representation, measured in metres. In Adaptive, tolerance sets the allowed maximum; the actual deviation can be smaller.
+
+Tolerance indirectly controls segment count:
+
+- **Smaller tolerance:** closer fit to curves, usually more segments.
+- **Larger tolerance:** allows more deviation, potentially fewer segments.
 
 For a single **105 m** straight edge, a **20 m** length setting gives five 20 m segments and one 5 m remainder.
 

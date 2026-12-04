@@ -4,6 +4,11 @@ The guide in Simulation Workflow uses `guide-data.mjs`, `capture-map.mjs`,
 `guide.js`, `guide.css` and `_includes/block-model-export-guide.html`.
 Legacy section anchors and the four-step 2D / six-step 3D navigation are retained.
 
+Each stage pairs up to two consecutive instructions with a crop of their matching
+screenshot. Numbering follows the original control order, including when a later
+group returns to an earlier screenshot. Only that group's numbered highlights
+appear in its crop. The enlargement dialog retains the full-window view.
+
 Expandable help is attached to the relevant workflow step through `helpTopics`
 in `guide-data.mjs`. `block-model-export-help.html` holds shared explanations;
 the controller moves those same elements into the active step, retaining their

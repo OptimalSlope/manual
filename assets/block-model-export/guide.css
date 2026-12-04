@@ -51,6 +51,16 @@
 .beg .beg-instruction-list li::marker { font-weight: 800; color: var(--orange); }
 .beg .beg-instruction-list strong { color: var(--blue); }
 .beg .beg-instruction-list p { margin: 3px 0 0; font-size: 15px; }
+.beg .beg-step-pairs { container-type: inline-size; }
+.beg .beg-step-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); }
+.beg .beg-step-pair > * { min-width: 0; }
+.beg .beg-step-pair .beg-instruction-list { margin: 0; }
+.beg .beg-step-pair .beg-instruction-list li:last-child { margin-bottom: 0; }
+.beg .beg-step-pair .beg-screen-card { margin: 0; align-self: start; }
+@container (min-width: 640px) {
+  .beg .beg-step-pair { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+  .beg .beg-step-pair .beg-instruction-list { position: sticky; top: 60px; }
+}
 .beg .beg-visual { margin-top: 20px; }
 .beg .beg-step-help, .beg .beg-help-library { margin-top: 20px; }
 .beg .beg-help-topic { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: 0; margin: 0; }

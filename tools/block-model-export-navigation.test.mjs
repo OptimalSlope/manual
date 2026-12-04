@@ -12,6 +12,61 @@ function session(hash = '', hasGuide = true) {
   return createGuideSession({ markup, controller, data, rootId: 'block-export-guide', hash, hasGuide });
 }
 
+test('every instruction stays beside its matching screenshot in its original order', () => {
+  for (const source of ['rocks', 'envelope', 'plan', null]) {
+    const app = session();
+    if (source) app.click(`[data-source="${source}"]`);
+    else app.click('[data-mode="2d"]');
+    const steps = data.getSteps(source ? '3d' : '2d', source);
+    steps.forEach((step, stepIndex) => {
+      app.click(`[data-step="${stepIndex}"]`);
+      let next = 0;
+      for (const pair of app.document.root.querySelector('#beg-step-pairs').children) {
+        const [instructions, figure] = pair.children;
+        assert.equal(Number(instructions.attributes.start), next + 1);
+        assert.ok(instructions.children.length >= 1 && instructions.children.length <= 2);
+        const imageKey = step.controls[next].image;
+        assert.ok(figure.querySelector('img').src.endsWith(data.images[imageKey].file));
+        const markers = figure.querySelectorAll('.beg-marker').map(marker => Number(marker.textContent));
+        for (const item of instructions.children) {
+          assert.equal(Number(item.dataset.instruction), next);
+          assert.equal(item.children[0].textContent, step.controls[next].label);
+          assert.equal(step.controls[next].image, imageKey);
+          assert.ok(markers.includes(next + 1), `${source}: ${step.title}, control ${next + 1}`);
+          next++;
+        }
+        assert.equal(markers.length, instructions.children.length);
+      }
+      assert.equal(next, step.controls.length, step.title);
+    });
+  }
+});
+
+test('later crops enlarge the correct numbered control and retain the full-window option', () => {
+  const app = session();
+  app.click('[data-source="plan"]'); app.click('[data-step="1"]');
+  const step = data.getSteps('3d', 'plan')[1];
+  for (const index of [2, 4, 6, 7]) {
+    app.click(`[data-enlarge="${index}"]`);
+    assert.equal(app.document.root.querySelector('#beg-image-dialog').open, true);
+    assert.equal(app.document.root.querySelector('#beg-zoom-title').textContent, `${index + 1}. ${step.controls[index].label}`);
+    app.click('[data-view="full"]');
+    const image = data.images[step.controls[index].image];
+    assert.equal(app.document.root.querySelector('#beg-zoom-stage').style.aspectRatio, `${image.width} / ${image.height}`);
+    app.click('#beg-close-image');
+  }
+});
+
+test('missing-results choices keep their screenshot and open the warning explanation', () => {
+  const app = session();
+  app.click('[data-source="plan"]'); app.click('[data-step="5"]');
+  const pairs = app.document.root.querySelector('#beg-warning-pairs');
+  assert.equal(pairs.querySelectorAll('[data-instruction]').length, data.warningStep.controls.length);
+  const trigger = pairs.querySelector('[data-enlarge="1"]');
+  app.document.root.emit('click', { target: trigger });
+  assert.equal(app.document.root.querySelector('#beg-zoom-title').textContent, `2. ${data.warningStep.controls[1].label}`);
+});
+
 test('manual guide starts at the cards and each selected workflow ends with its matching result', () => {
   const app = session();
   assert.equal(app.document.root.querySelector('#beg-step-content').hidden, true);

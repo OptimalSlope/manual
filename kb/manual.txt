@@ -658,8 +658,6 @@ Export a 3D block model with slope angles assigned by sector and elevation, or e
 
 Read the numbered instructions, make the changes in the app, then continue to the next stage. Enlarge a screenshot only if you need a closer look.
 
-In the App
-
 If a sector has no results
 The app asks whether to include those blocks with empty slope-angle values.
 
@@ -3309,16 +3307,6 @@ Fixed spacing versus Adaptive
 
 Illustrative sampler example at the default 20 m maximum length. Grey is the original fault polyline; the coloured lines and points show the segmented representation. The red line marks the deviation.
 
-Maximum deviation is the largest separation between the original fault and its segmented representation, measured in metres. In Adaptive, tolerance sets the allowed maximum; the actual deviation can be smaller.
-
-Tolerance indirectly controls segment count:
-
-Smaller tolerance: closer fit to curves, usually more segments.
-
-Larger tolerance: allows more deviation, potentially fewer segments.
-
-Changing tolerance may leave the segment count unchanged for faults made entirely of straight edges, because Adaptive preserves original corners. Geometry tolerance is separate from the FoS tolerance in Optimiser Settings.
-
 Fault settings
 
 Select the cross-section, then expand Optional Properties > Faults. These settings are saved for that section.
@@ -3330,6 +3318,14 @@ Select the cross-section, then expand Optional Properties > Faults. These settin
 | Maximum fault segment length | m | Used by both methods. Range: 10–100 m; default: 20 m.
 
 | Fault geometry tolerance | m | Shown for Adaptive only. Default: 0.10 m; range: 0.001–5 m.
+
+Maximum deviation is the largest separation between the original fault and its segmented representation, measured in metres. In Adaptive, tolerance sets the allowed maximum; the actual deviation can be smaller.
+
+Tolerance indirectly controls segment count:
+
+Smaller tolerance: closer fit to curves, usually more segments.
+
+Larger tolerance: allows more deviation, potentially fewer segments.
 
 For a single 105 m straight edge, a 20 m length setting gives five 20 m segments and one 5 m remainder.
 

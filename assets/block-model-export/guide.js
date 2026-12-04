@@ -90,10 +90,18 @@ function renderSourceChoices(container) {
   container.append(heading, hint, cards);
 }
 
-function renderStage(stage, step, imageKey, zoom = false, warning = false) {
+function renderStage(stage, step, imageKey, zoom = false, warning = false, indices = null) {
   const active = zoom ? step.controls[state.control] : null;
   const image = images[imageKey];
-  const frame = focusFrame(image, active?.rect || [0, 0, image.width, image.height], zoom && state.focused);
+  let rect = active?.rect || [0, 0, image.width, image.height];
+  if (indices) {
+    const rects = indices.map(index => step.controls[index].rect);
+    const left = Math.min(...rects.map(rect => rect[0]));
+    const top = Math.min(...rects.map(rect => rect[1]));
+    rect = [left, top, Math.max(...rects.map(rect => rect[0] + rect[2])) - left,
+      Math.max(...rects.map(rect => rect[1] + rect[3])) - top];
+  }
+  const frame = focusFrame(image, rect, indices !== null || (zoom && state.focused));
   stage.replaceChildren();
   stage.style.aspectRatio = `${frame.width} / ${frame.height}`;
   const picture = document.createElement('img');
@@ -109,6 +117,7 @@ function renderStage(stage, step, imageKey, zoom = false, warning = false) {
   });
   stage.append(picture);
   step.controls.forEach((control, index) => {
+    if (indices && !indices.includes(index)) return;
     if (control.image !== imageKey) return;
     const [x, y, width, height] = control.rect;
     if (x + width < frame.x || y + height < frame.y || x > frame.x + frame.width || y > frame.y + frame.height) return;
@@ -139,25 +148,32 @@ function renderStage(stage, step, imageKey, zoom = false, warning = false) {
   });
 }
 
-function renderInstructions(container, step) {
+function renderPairs(container, step, warning = false) {
   container.replaceChildren();
-  step.controls.forEach(entry => {
-    const item = document.createElement('li');
-    const title = document.createElement('strong'); title.textContent = entry.label;
-    const description = document.createElement('p'); renderCopy(description, entry.description);
-    item.append(title, description); container.append(item);
+  const groups = [];
+  step.controls.forEach((control, index) => {
+    const last = groups[groups.length - 1];
+    if (last?.image === control.image && last.indices.length < 2) last.indices.push(index);
+    else groups.push({ image: control.image, indices: [index] });
   });
-}
-
-function renderScreenshots(container, step, warning = false) {
-  container.replaceChildren();
-  for (const imageKey of new Set(step.controls.map(control => control.image))) {
+  for (const group of groups) {
+    const imageKey = group.image;
     const image = images[imageKey];
+    const pair = document.createElement('section'); pair.className = 'beg-step-pair';
+    const instructions = document.createElement('ol'); instructions.className = 'beg-instruction-list';
+    instructions.setAttribute('start', group.indices[0] + 1);
+    for (const index of group.indices) {
+      const control = step.controls[index];
+      const item = document.createElement('li'); item.dataset.instruction = index;
+      const title = document.createElement('strong'); title.textContent = control.label;
+      const description = document.createElement('p'); renderCopy(description, control.description);
+      item.append(title, description); instructions.append(item);
+    }
     const figure = document.createElement('figure'); figure.className = 'beg-screen-card';
     const heading = document.createElement('figcaption'); heading.className = 'beg-shot-caption';
     const caption = document.createElement('span'); caption.textContent = image.caption;
     const enlarge = document.createElement('button'); enlarge.type = 'button';
-    enlarge.textContent = 'Enlarge ↗'; enlarge.dataset.enlarge = step.controls.findIndex(control => control.image === imageKey);
+    enlarge.textContent = 'Enlarge ↗'; enlarge.dataset.enlarge = group.indices[0];
     enlarge.dataset.context = warning ? 'warning' : 'step';
     heading.append(caption, enlarge); figure.append(heading);
     if (image.note) {
@@ -165,8 +181,8 @@ function renderScreenshots(container, step, warning = false) {
     }
     const stage = document.createElement('div'); stage.className = 'beg-stage';
     stage.setAttribute('role', 'group'); stage.setAttribute('aria-label', image.caption);
-    renderStage(stage, step, imageKey, false, warning);
-    figure.append(stage); container.append(figure);
+    renderStage(stage, step, imageKey, false, warning, group.indices);
+    figure.append(stage); pair.append(instructions, figure); container.append(pair);
   }
 }
 
@@ -207,18 +223,16 @@ function render() {
   $('#beg-step-number').textContent = `Step ${state.step + 1} of ${list.length}`;
   $('#beg-step-title').textContent = step.title;
   renderCopy($('#beg-instructions'), step.intro);
-  renderInstructions($('#beg-controls'), step);
-  renderScreenshots($('#beg-screenshots'), step);
+  renderPairs($('#beg-step-pairs'), step);
   renderHelp(step);
   $('#beg-check').replaceChildren();
   const checkTitle = document.createElement('strong'); checkTitle.textContent = 'Before continuing: ';
   $('#beg-check').append(checkTitle, document.createTextNode(step.check));
   const warning = $('#beg-warning-details'); warning.hidden = !step.showWarning; warning.open = false;
   if (step.showWarning) {
-    renderInstructions($('#beg-warning-instructions'), warningStep);
-    renderScreenshots($('#beg-warning-screenshots'), warningStep, true);
+    renderPairs($('#beg-warning-pairs'), warningStep, true);
   } else {
-    $('#beg-warning-instructions').replaceChildren(); $('#beg-warning-screenshots').replaceChildren();
+    $('#beg-warning-pairs').replaceChildren();
   }
   renderExportExample($('#beg-export-example'), step.example);
   $('#beg-back').disabled = state.step === 0;
