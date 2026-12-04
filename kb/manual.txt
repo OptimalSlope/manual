@@ -3268,8 +3268,6 @@ URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#faults
 
 Faults represent discontinuities or fractures that can influence rock mass behaviour, stability, and stress distribution.
 
-Faults represent discontinuities or fractures within the geological model that can influence rock mass behaviour, stability, and stress distribution.
-
 In the Slope Optimiser, faults are defined as open polylines and can be added to a section in two different ways.
 
 [figure: A fault or joint drawn as an open polyline crossing the rock layers of a cross-section, shown alongside the water table.]
@@ -3296,18 +3294,44 @@ Click Add to import the fault DXF file.
 
 Assign the fault properties in the fault layer properties.
 
-### Properties > Fault settings
-URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-settings
+### Properties > Discretization Methods
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-discretization-methods
+
+These methods represent fault geometry with straight segments for analysis.
+
+Fixed spacing
+Samples the original fault at regular distances and joins the sampled points with straight segments. Segments that span bends can cut across the original geometry.
+
+Adaptive
+Preserves original polyline corners and subdivides curved portions to meet the geometry tolerance. More curved faults may require more segments.
+
+Fixed spacing versus Adaptive
+
+Illustrative sampler example at the default 20 m maximum length. Grey is the original fault polyline; the coloured lines and points show the segmented representation. The red line marks the deviation.
+
+Maximum deviation is the largest separation between the original fault and its segmented representation, measured in metres. In Adaptive, tolerance sets the allowed maximum; the actual deviation can be smaller.
+
+Tolerance indirectly controls segment count:
+
+Smaller tolerance: closer fit to curves, usually more segments.
+
+Larger tolerance: allows more deviation, potentially fewer segments.
+
+Changing tolerance may leave the segment count unchanged for faults made entirely of straight edges, because Adaptive preserves original corners. Geometry tolerance is separate from the FoS tolerance in Optimiser Settings.
+
+Fault settings
 
 Select the cross-section, then expand Optional Properties > Faults. These settings are saved for that section.
 
 | Name | Measurement type | Description
 
-| Discretization | Choice | Fixed spacing (default) or Adaptive. The method determines how the original fault geometry is represented by straight segments for analysis.
+| Discretization | Choice | Fixed spacing (default) or Adaptive.
 
-| Maximum fault segment length | m | Available for both methods. Range: 10–100 m; default: 20 m. Fixed spacing uses this interval along the fault. Adaptive may create shorter segments to follow bends.
+| Maximum fault segment length | m | Used by both methods. Range: 10–100 m; default: 20 m.
 
-| Fault geometry tolerance | m | Shown when Adaptive is selected. Limits the geometric deviation when approximating curved fault geometry. Default: 0.10 m; range: 0.001–5 m. Smaller values can create more segments.
+| Fault geometry tolerance | m | Shown for Adaptive only. Default: 0.10 m; range: 0.001–5 m.
+
+For a single 105 m straight edge, a 20 m length setting gives five 20 m segments and one 5 m remainder.
 
 Fixed spacing settings
 
@@ -3321,34 +3345,10 @@ Adaptive settings
 
 Selecting Adaptive reveals the geometry tolerance.
 
-The screenshots use 100 m to make the comparison easier to see. The default maximum length remains 20 m. The ⓘ preview button is beside Discretization, inside the expanded Faults settings.
+The screenshots show a 100 m maximum segment length.
 
-### Properties > Fixed spacing and Adaptive
-URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-discretization-methods
-
-Fixed spacing
-Samples the original fault at regular distances and joins the sampled points with straight segments. The final interval may be shorter. A segment that spans a bend can cut across the original geometry.
-
-Adaptive
-Keeps the original polyline corners and uses the same maximum-length limit. Curved portions are subdivided further until they meet the geometry tolerance. Straight portions retain length-based spacing. More curved faults may require more segments.
-
-On a single straight edge 105 m long, a 20 m length setting gives five 20 m segments and one 5 m remainder. Around bends, the two methods can produce different points and segment counts.
-
-Fixed spacing versus Adaptive
-
-Illustrative sampler example at the default 20 m maximum length. Grey is the original fault polyline; the coloured lines and points show the segmented representation. The red line marks the deviation.
-
-Maximum deviation is the largest separation between the original and segmented geometry, measured in metres. In the illustration, it falls from 3.911 m to 0.016 m. A tolerance of 0.10 m is an allowed maximum; the resulting deviation can be smaller.
-
-Tolerance indirectly controls segment count:
-
-Smaller tolerance: closer fit to curves, usually more segments.
-
-Larger tolerance: allows more deviation, potentially fewer segments.
-
-Adaptive preserves existing polyline corners. If a fault consists entirely of straight edges, changing the geometry tolerance may leave the segment count unchanged. The tolerance controls extra refinement of curved geometry; increasing it does not remove original corners. Geometry tolerance is separate from the FoS tolerance in Optimiser Settings.
-
-Fault Layer Properties
+### Properties > Fault Layer Properties
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-layer-properties
 
 The following properties are assigned to the imported fault or joint polyline layer.
 
@@ -3383,12 +3383,10 @@ Adaptive preview at 100 m
 
 The same Test section and view with Adaptive selected: 164 segments at a 100 m maximum length and 0.10 m tolerance. Counts depend on the input geometry and settings.
 
-Preview method changes affect the preview only. To use the chosen method for a simulation, close the preview and select it under Discretization in the Faults settings. Maximum length and tolerance are captured when the preview opens: to compare different values, close the window, change those settings, and reopen it.
-
 ### Properties > Segment count and computation time
 URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-segment-count
 
-A smaller length limit or tighter Adaptive tolerance can increase the segment count. Adaptive can retain more segments even at a large length limit because it preserves original corners. More faults and segments can increase computation time; compare the geometry and counts in the preview before running a detailed model.
+More faults and segments can increase computation time. Compare the geometry and counts in the preview before running a detailed model.
 
 The app shows a computation-time warning at 50 or more total fault segments. This is a warning, not a segment-count limit. The 100 m maximum in the length field is a distance limit, not a limit on the number of segments.
 
