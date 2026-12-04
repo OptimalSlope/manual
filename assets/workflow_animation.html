@@ -1159,20 +1159,18 @@
       title: 'Faults',
       body: `
         <div class="strength-heading">Faults Optional Properties</div>
-        <p>The <b>Maximum Fault Segment Length</b> parameter is defined under <b>Optional Properties &gt; Faults</b>.</p>
+        <p>Expand <b>Optional Properties &gt; Faults</b> for the selected cross-section.</p>
         <table>
-          <thead>
-            <tr><th>Name</th><th>Measurement type</th><th>Description</th></tr>
-          </thead>
+          <thead><tr><th>Name</th><th>Measurement type</th><th>Description</th></tr></thead>
           <tbody>
-            <tr>
-              <td>Maximum Fault Segment Length</td>
-              <td>m</td>
-              <td>Controls how imported fault polylines are segmented for analysis. Higher values create fewer segments and faster computation, while lower values create more segments and provide a more detailed representation of the fault geometry. Default value is <code>20 m</code>.</td>
-            </tr>
+            <tr><td>Discretization</td><td>Choice</td><td><b>Fixed spacing</b> (default) samples at regular distances and can cut across bends. <b>Adaptive</b> preserves original corners and refines curved geometry to meet the geometry tolerance.</td></tr>
+            <tr><td>Maximum fault segment length</td><td>m</td><td>Used by both methods. Range <code>10–100 m</code>; default <code>20 m</code>. Adaptive may add shorter segments.</td></tr>
+            <tr><td>Fault geometry tolerance</td><td>m</td><td>Shown for Adaptive. Default <code>0.10 m</code>; range <code>0.001–5 m</code>. More curved faults or a smaller tolerance may require more segments.</td></tr>
           </tbody>
         </table>
-
+        <p>Click <b>ⓘ</b> beside <b>Discretization</b> inside the expanded settings to open the 2D preview. Compare Fixed spacing and Adaptive in the same window, choose all faults or one fault, toggle the original polyline, segmented geometry and vertices, and inspect segment counts with zoom, pan and Fit.</p>
+        <p><b>Preview method changes affect the preview only.</b> Choose the simulation method in the section settings. Reopen the preview after changing the length or tolerance.</p>
+        <p><a href="/manual/pages/properties/6-properties/#fault-discretization-methods">See method illustrations</a> · <a href="/manual/pages/properties/6-properties/#fault-segmentation-preview">Preview guide and screenshots</a></p>
         <div class="strength-heading">Fault Layer Properties</div>
         <p>The following properties are assigned to the imported fault or joint polyline layer.</p>
         <table>

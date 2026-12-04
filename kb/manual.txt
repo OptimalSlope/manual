@@ -174,7 +174,7 @@ export the optimised slope profile to DXF if it is needed for external workflows
 
 create a new project cross-section from the optimised output when required;
 
-export a 2D section grid from Simulation > Optimisation results, or open Export > Block model on the main toolbar for a 3D block model using rock layers, a separate ground envelope, or a plan boundary and elevation range;
+use Export 2D block model under Simulation > Optimisation results for one section, or Export > 3D Block model on the main toolbar for a 3D block model. Define sectors opens the setup guide; Edit sectors opens an existing setup. Use closed rock/soil layers, a separate envelope, or a plan boundary and elevation range;
 
 use downstream import steps for RS2 or Datamine where relevant.
 
@@ -663,43 +663,59 @@ In the App
 If a sector has no results
 The app asks whether to include those blocks with empty slope-angle values.
 
-App Screenshot
+Rock/soil layer or Sector boundary?
 
-See the export details below for origin and coordinate settings, CSV columns and optional files. Continue to Import Block Model into Datamine to use the exported CSV in Datamine.
+In Model setup, the Object type column describes what each imported volume represents:
 
-### Simulation Workflow > Export Details
-URL: https://optimalslope.github.io/manual/pages/Tutorials/Workflow/#block-model-grid-reference
+Rock/soil layer: a geological material volume. A sector can contain several layers; their material contacts do not automatically divide sectors.
 
-Expand a topic for more information.
-3D origin and coordinates
+Sector boundary: a volume that already represents a mine sector. Choose Use imported sectors to use those divisions. This type is the default for objects inside a new guided envelope setup.
+
+Use: includes the object in the combined ground volume. Ignore excludes it from this setup.
+
+Open Type examples… in the app for these illustrations. To change workflows, use Back on Model setup to return to the Sector setup guide. Object types, Use selections and the chosen envelope are retained. On Sectors and sections, Back returns to Model setup; Cancel closes the editor without applying changes.
+
+Object Types
+
+Use Object type to distinguish geological materials from existing sector volumes.
+
+More about 3D origin and coordinates
+
+Under Grid, click Edit beside Origin and coordinates to open these settings and the First exported block centre readout. Click Done to return to the export window.
+
+The app’s Origin and coordinates guide contains two illustrated tabs: Origin and block size and Coordinate systems. All diagram dimensions and coordinates use metres.
 
 The block-model origin is the corner with the lowest X, Y and Z coordinates. Automatic uses the limits of the volume selected for export; Custom position lets you enter another origin. Changing the origin changes the block positions and may exclude part of the model if the origin lies inside it. The original model geometry stays in place, and only blocks within the selected export volume are included.
 
 Automatic origin: the lowest X, Y and Z coordinates of the volume selected for export. When using a plan boundary, Z uses the lower elevation you entered.
 
-Custom origin: enter X, Y and Z in the Ground Model coordinate system.
+Custom origin: enter X, Y and Z in the model coordinate system.
 
-Local coordinates: the shared grid origin is treated as (0, 0, 0).
+Local grid coordinates: the shared grid origin is treated as (0, 0, 0).
 
 Model coordinates: block centres retain their coordinates in the model coordinate system.
 
-The diagrams below use “Ground Model coordinates” for this model coordinate system.
+The first included block may be farther from the origin than half a block if volume clipping excludes earlier cells. Check the readout for the actual export.
 
-[figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
+[figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
 
-With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.
+The origin is a corner. With 20 m blocks, the centre is 10 m along each axis from that corner. Select the image to view it at full size.
 
-[figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in Ground Model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
+[figure: 3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m.]
 
-With 20 m blocks, the first centre is (10, 10, 10) m locally, or (110, 210, 60) m in Ground Model coordinates. Select the image to view it at full size.
+Both panels use metres: the same grid is 100 m in X, 60 m in Y and 40 m in Z. Changing the coordinate system changes the exported coordinates without moving the grid.
 
-2D origin and coordinates
+More about 2D origin and coordinates
+
+Open Origin and coordinates → Edit under Grid to change these settings and check the first exported block centre.
+
+Open Origin and coordinates guide for the Origin and block size and Coordinate systems illustrations. Both local and cross-section axes use metres.
 
 Automatic origin: the cross-section’s lowest X and Z coordinates.
 
 Custom origin: enter X and Z in the cross-section coordinate system.
 
-Block Model coordinates (local): the grid origin is treated as (0, 0).
+Local grid coordinates: the grid origin is treated as (0, 0).
 
 Cross-section coordinates: block centres retain their coordinates in the cross-section coordinate system.
 
@@ -707,23 +723,47 @@ For a rotated section, its X and Z coordinates are not global 3D coordinates.
 
 [figure: 2D grid: origin (100, 50) m and first block centre (110, 60) m in cross-section coordinates. Local origin (0, 0) m and centre (10, 10) m.]
 
-With 20 m blocks, the first centre is (10, 10) m locally, or (110, 60) m in cross-section coordinates. Select the image to view it at full size.
+The 2D origin is a corner. With 20 m blocks, the first centre is 10 m along X and Z from that corner.
 
 [figure: 2D grid: origin (100, 50) m and first block centre (110, 60) m in cross-section coordinates. Local origin (0, 0) m and centre (10, 10) m.]
 
-With 20 m blocks, the first centre is (10, 10) m locally, or (110, 60) m in cross-section coordinates. Select the image to view it at full size.
+The same 2D grid expressed in local grid coordinates and cross-section coordinates. Its blocks stay in the same positions.
 
 The origin is a block corner; exported coordinates are block centres. When importing or combining models, match the coordinate system, origin and block dimensions.
 
-Edit sector boundaries
+More about drawing the boundary and grid
+
+Choose 2D sections only in the Sector setup guide, then define the outline on Model setup. The toolbar above the preview separates Import DXF from the Draw tools. Use one of these methods, or enter Boundary vertices and click Update plan:
+
+Point by point: click successive vertices. Hold Shift for horizontal or vertical segments; the pointer readout shows the angle. Use Undo to remove a vertex, Finish to close the outline, or Cancel to restore the previous outline.
+
+Rectangle: click two opposite corners. The moving preview shows width and height in metres; the second click finishes the rectangle.
+
+Import DXF: use a closed XY outline in the same model coordinates as the sections. Source Z values are projected away and do not define topography.
+
+Point-by-point Boundary Drawing
+
+Drawing actions stay above the plan while you place vertices.
+
+Open Grid beside Fit view. Show grid is initially on, Snap to grid is initially off, and Auto uses 100 m spacing. Choose Manual for another positive spacing in metres. The grid is anchored to model X/Y coordinates. Snapping affects new drawn points and does not move existing vertices or set the exported block dimensions.
+
+Automatic fitting, Fit view, wheel zoom and middle/right drag remain available. Place the outer boundary and sector divisions so that each assigned section at least intersects its sector in plan.
+
+More about editing sector boundaries
 
 Select a drawn dividing boundary to move it, rotate it using its end handles, or open Boundary equation…. The equation A × X + B × Y + C = 0 uses model X/Y coordinates in metres and describes a vertical plane at every elevation. Click Update boundary to apply edited coefficients. Detected boundaries from imported sectors have read-only equations.
+
+Sector drawing controls stay above the plan; Import dividing lines DXF remains in the left settings panel. For a plan boundary without a 3D model, the fixed Boundary method selector is hidden.
+
+When you split an assigned sector, its name and section assignment stay with the child intersecting its section trace. The new child starts unassigned. Review both after a split.
+
+An assigned section whose finite XY trace lies entirely outside its sector shows Warning: section outside sector. Partial intersections and boundary contact are accepted. This warning does not block export: if you retain the assignment, that section’s angles are still used in the sector. Review the boundary or choose the intended section before continuing.
 
 Boundary Equation
 
 Edit a drawn boundary numerically using its equation in model coordinates.
 
-3D CSV columns
+More about 3D CSV columns
 
 The 3D block model CSV columns are:
 
@@ -741,25 +781,64 @@ X, Y, Z are block-centre coordinates; dX, dY, dZ are block dimensions in metres.
 
 | 3 | No valid, up-to-date optimisation results; SlopeAng is blank.
 
-The standalone 2D section grid retains the columns X,Z,dX,dZ,slope_angle. A blank angle in either format means missing angle data; do not interpret it as 0°.
+A blank SlopeAng means missing angle data; do not interpret it as 0°.
 
-DXF files and Excel report
+More about DXF files and the Excel report
 
-The optional files for a 3D block model export are:
+Under Output, expand Additional files. This group starts collapsed and shows the number selected. The options are:
 
-Outer plan boundary (.dxf): the outer XY outline, in model coordinates at Z = 0. Reimport it using Plan boundary (no 3D ground model). This outline is not a closed 3D model, and its Z values do not define a ground surface.
+Outer plan boundary (.dxf): the outer XY outline, in model coordinates at Z = 0. To reimport it, choose 2D sections only in the Sector setup guide, then Import DXF. This outline is not a closed 3D model, and its Z values do not define a ground surface.
 
 Sector dividing lines (.dxf): internal dividing segments in model X/Y coordinates at Z = 0. Use the same outer boundary when reimporting; section assignments are not included in this file.
 
 Excel sector report (.xlsx): sector plan, boundary information, profile angles, CSV angle bands and sector vertices for review.
 
-Export area and common issues
+Does the section belong to this sector?
 
-The 3D export includes blocks whose centres lie inside the selected volume and sector boundaries. With a plan boundary, blocks are included within the outline and specified elevation range; blocks above ground level may be included because no 3D ground surface is supplied. A 2D section grid remains rectangular.
+Sector Section trace in plan (XY)
 
-Switching exported coordinate systems changes how positions are expressed; it does not move the physical grid or change its block sizes or slope angles. Axis colours in 3D are X red, Y green and Z blue. Fine grid lines may be hidden at larger scales.
+IntersectsA partial intersection is enough.
 
-If export is unavailable, follow the explanation in the window and check the model boundaries, section assignments, results and input values. Reduce the export extent or increase block dimensions if the grid exceeds the export limit.
+Outside sectorReview the section or boundary.
+
+Choose a representative section. Keeping an outside assignment still uses its angles.
+
+More about 2D CSV columns
+
+The 2D CSV columns are X,Z,dX,dZ,slope_angle. X and Z are block-centre coordinates, dX and dZ are block dimensions in metres, and slope_angle is the slope angle in degrees.
+
+A blank angle means missing angle data; do not interpret it as 0°. There are no sector or AngSrc columns in this export.
+
+App Screenshot
+
+Help for the current step is available in its expandable topics. Continue to Import Block Model into Datamine to use the exported CSV in Datamine.
+
+### Simulation Workflow > Common questions
+URL: https://optimalslope.github.io/manual/pages/Tutorials/Workflow/#block-export-questions-title
+
+More than 10 million blocks?Confirm the size before exporting.
+
+Choose Cancel to reduce the grid or Continue export to proceed, before choosing the output location. Allow more disk space and time.
+
+Ten million is a warning threshold. Grids beyond the application’s supported capacity can still be rejected.
+
+[figure: Actual application warning for 11 million blocks, with Cancel and Continue export buttons]
+
+Select the screenshot to enlarge it.
+
+Preview paused?The CSV keeps full resolution.
+
+A large grid may pause automatic preview to keep editing responsive. Preparation runs in the background and can be cancelled.
+
+The preview opens in 3D. Grey axes labelled X, Y and Z show directions; the colour scale shows slope angles. Fine block lines may be omitted at larger scales.
+
+Export unavailable?Read the message beside Export CSV.
+
+Check the export area, section assignments and results, and positive block dimensions. Warnings and the export button stay visible below the scrolling settings.
+
+What does Reset export clear?Clears setup; keeps geometry and results.
+
+After confirmation: export area, sector divisions, assignments and grid settings. The export window returns to its initial state: Define sectors opens the guide for a new setup; Edit sectors opens an existing setup directly.
 
 Step 7
 
@@ -802,7 +881,7 @@ Block Size — enter the X, Y, and Z block dimensions.
 
 Number of Blocks — enter the number of blocks in X, Y, and Z.
 
-Use the same dimensions and coordinate system as the export. With Model coordinates, use the grid origin in model coordinates. With Local coordinates, the shared grid origin is zero on each axis. Earlier screenshots call these Ground Model coordinates and Block Model coordinates (local). The First block centre is not the model origin.
+Use the same dimensions and coordinate system as the export. With Model coordinates, use the grid origin in model coordinates. With Local grid coordinates, the shared grid origin is zero on each axis. The First block centre is not the model origin.
 
 [figure: Datamine specify model parameters dialog]
 
@@ -1189,7 +1268,7 @@ Each online case ends with instructions for exporting a DXF and creating a proje
 
 Export the output profile to DXF.
 
-Export a 3D block model or 2D section grid as a CSV with optimised slope angles.
+Export a 3D or 2D block model as a CSV with optimised slope angles.
 
 Import the output into Rocscience RS2.
 
@@ -1387,7 +1466,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Viewing the Output Section
 
@@ -1555,7 +1634,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 1a: Homogeneous Slope with Mohr-Coulomb Next Case 2: Layered Slope
 
@@ -1715,7 +1794,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 1b: Homogeneous Slope with Hoek-Brown Next Case 3a: Groundwater with a Crest Anchor
 
@@ -1896,7 +1975,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 2: Layered Slope Next Case 3b: Groundwater with a Toe Anchor
 
@@ -2057,7 +2136,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 3a: Groundwater with a Crest Anchor Next Case 4: Groundwater and Faults
 
@@ -2186,6 +2265,15 @@ Case 4 uses the same crest and slope-height settings as Case 3a.
 
 The full-bench arrangement is 22 × 15 m = 330 m. Check the green OSA search region, the water line, and the fault assignments after setting the geometry. If a geometry change removes the water table, restore it before starting the simulation.
 
+### Case 4: Groundwater and Faults > Preview Fault Segmentation
+URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/#preview-fault-segmentation
+
+Before running, select the cross-section and expand Optional Properties > Faults. Review Discretization (Fixed spacing or Adaptive) and Maximum fault segment length (10–100 m; default 20 m). Adaptive also shows Fault geometry tolerance, with a default of 0.10 m.
+
+Click ⓘ beside Discretization to compare the original fault polylines with the segments. Use Preview method to switch methods in the same window and select F32, F42, or All faults to inspect the counts. Preview switching affects only the preview: choose the intended simulation method in the Faults settings after closing it.
+
+For the illustrated differences and all preview controls, see Fault discretization methods and Fault segmentation preview.
+
 ### Case 4: Groundwater and Faults > Save and Run the Simulation
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/#save-and-run-the-simulation
 
@@ -2253,7 +2341,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 ### Case 4: Groundwater and Faults > Continue with Your Own Scenarios
 URL: https://optimalslope.github.io/manual/pages/tutorials/case-4/#continue-with-your-own-scenarios
@@ -2511,7 +2599,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 4: Groundwater and Faults Next Case 6: Anisotropic Slope Optimisation with ALM2
 
@@ -2725,7 +2813,7 @@ In the current app, use Optimisation results > Create project section. View the 
 
 For a Rocscience RS2 workflow, follow Importing Output into Rocscience RS2 and check the imported boundary assignments.
 
-For a 3D block model, open Export > Block model on the main toolbar. For a 2D section grid, use Optimisation results > Export 2D section grid. Follow Exporting the Block Model for the full workflow.
+For a 3D block model, open Export > 3D Block model on the main toolbar. For one cross-section, use Optimisation results > Export 2D block model. Follow Exporting the Block Model for the full workflow.
 
 Previous Case 5: Anisotropic Slope Optimisation with CNI Return to Tutorials Overview
 
@@ -3161,7 +3249,7 @@ The animation below shows properties being transferred from an existing section 
 
 Transferring properties between sections
 
-Section settings — target FoS, bench and strength-model definitions, water-pressure option, and maximum fault segment length.
+Section settings — target FoS, bench and strength-model definitions, water-pressure option, and fault discretization method, maximum segment length, and geometry tolerance.
 
 Entity types — rock material, fault/joint, or piezometric-line classification.
 
@@ -3208,13 +3296,57 @@ Click Add to import the fault DXF file.
 
 Assign the fault properties in the fault layer properties.
 
-Fault Settings
+### Properties > Fault settings
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-settings
 
-The Maximum Fault Segment Length parameter is defined under Optional Properties > Faults.
+Select the cross-section, then expand Optional Properties > Faults. These settings are saved for that section.
 
 | Name | Measurement type | Description
 
-| Maximum Fault Segment Length | m | Controls how imported fault polylines are segmented for analysis. Higher values create fewer segments and allow faster computation, while lower values create more segments and provide a more detailed representation of the fault geometry. The default value is 20 m.
+| Discretization | Choice | Fixed spacing (default) or Adaptive. The method determines how the original fault geometry is represented by straight segments for analysis.
+
+| Maximum fault segment length | m | Available for both methods. Range: 10–100 m; default: 20 m. Fixed spacing uses this interval along the fault. Adaptive may create shorter segments to follow bends.
+
+| Fault geometry tolerance | m | Shown when Adaptive is selected. Limits the geometric deviation when approximating curved fault geometry. Default: 0.10 m; range: 0.001–5 m. Smaller values can create more segments.
+
+Fixed spacing settings
+
+Fixed spacing settings
+
+Fixed spacing shows the maximum-length field.
+
+Adaptive settings
+
+Adaptive settings
+
+Selecting Adaptive reveals the geometry tolerance.
+
+The screenshots use 100 m to make the comparison easier to see. The default maximum length remains 20 m. The ⓘ preview button is beside Discretization, inside the expanded Faults settings.
+
+### Properties > Fixed spacing and Adaptive
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-discretization-methods
+
+Fixed spacing
+Samples the original fault at regular distances and joins the sampled points with straight segments. The final interval may be shorter. A segment that spans a bend can cut across the original geometry.
+
+Adaptive
+Keeps the original polyline corners and uses the same maximum-length limit. Curved portions are subdivided further until they meet the geometry tolerance. Straight portions retain length-based spacing. More curved faults may require more segments.
+
+On a single straight edge 105 m long, a 20 m length setting gives five 20 m segments and one 5 m remainder. Around bends, the two methods can produce different points and segment counts.
+
+Fixed spacing versus Adaptive
+
+Illustrative sampler example at the default 20 m maximum length. Grey is the original fault polyline; the coloured lines and points show the segmented representation. The red line marks the deviation.
+
+Maximum deviation is the largest separation between the original and segmented geometry, measured in metres. In the illustration, it falls from 3.911 m to 0.016 m. A tolerance of 0.10 m is an allowed maximum; the resulting deviation can be smaller.
+
+Tolerance indirectly controls segment count:
+
+Smaller tolerance: closer fit to curves, usually more segments.
+
+Larger tolerance: allows more deviation, potentially fewer segments.
+
+Adaptive preserves existing polyline corners. If a fault consists entirely of straight edges, changing the geometry tolerance may leave the segment count unchanged. The tolerance controls extra refinement of curved geometry; increasing it does not remove original corners. Geometry tolerance is separate from the FoS tolerance in Optimiser Settings.
 
 Fault Layer Properties
 
@@ -3226,17 +3358,39 @@ The following properties are assigned to the imported fault or joint polyline la
 
 | Cohesion | kPa | The cohesive strength of the fault material, measured in kilopascals.
 
-Fault Segment Length
+### Properties > Preview the original and segmented faults
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-segmentation-preview
 
-The Maximum fault segment length parameter controls how imported fault polylines are divided into smaller segments for analysis.
+Select the section and expand Optional Properties > Faults.
 
-Higher value
-Creates fewer fault segments, which can reduce computation time and make the simulation faster. The fault geometry may be represented in a simplified form.
+Set Discretization and Maximum fault segment length. For Adaptive, also set Fault geometry tolerance.
 
-Lower value
-Creates more fault segments, providing a more detailed fault representation. This increases computational effort and may make the simulation slower.
+Click ⓘ beside Discretization to open the resizable Fault segmentation preview window.
 
-Use a segment length that is appropriate for the scale and complexity of the fault geometry. For simple or long faults, the default value of 20 m is usually a good starting point. For highly curved, short, or complex fault geometries, a smaller value may be useful.
+Choose All faults or an individual fault in the Fault selector. The footer reports the segment count for that selection.
+
+Switch Preview method between Fixed spacing and Adaptive to compare them without closing the window. The plot, legend, and counts update while preserving the selected fault, zoom, and visibility settings.
+
+Use Original, Segmented, and Vertices to control the overlays and point markers. Scroll to zoom, left-drag to pan, or use −, +, and Fit.
+
+The grey legend entry is Original fault polyline. Fixed spacing segments are orange; Adaptive segments are teal.
+
+Fixed spacing preview at 100 m
+
+Test section, zoomed around fault bends: Fixed spacing produces 65 segments across five faults at a 100 m maximum length.
+
+Adaptive preview at 100 m
+
+The same Test section and view with Adaptive selected: 164 segments at a 100 m maximum length and 0.10 m tolerance. Counts depend on the input geometry and settings.
+
+Preview method changes affect the preview only. To use the chosen method for a simulation, close the preview and select it under Discretization in the Faults settings. Maximum length and tolerance are captured when the preview opens: to compare different values, close the window, change those settings, and reopen it.
+
+### Properties > Segment count and computation time
+URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-segment-count
+
+A smaller length limit or tighter Adaptive tolerance can increase the segment count. Adaptive can retain more segments even at a large length limit because it preserves original corners. More faults and segments can increase computation time; compare the geometry and counts in the preview before running a detailed model.
+
+The app shows a computation-time warning at 50 or more total fault segments. This is a warning, not a segment-count limit. The 100 m maximum in the length field is a distance limit, not a limit on the number of segments.
 
 Faults should be defined where they are expected to have a meaningful influence on the slope, such as where a fault crosses the slope face, slope toe, or potential failure region.
 
@@ -3558,17 +3712,17 @@ Shape export formats
 
 Exporting block models
 
-Export a 3D block model as CSV, with slope angles assigned from optimised section results by sector and elevation. Open Export > Block model on the main toolbar; you do not need to select a section first.
+Export a 3D block model as CSV, with slope angles assigned from optimised section results by sector and elevation. Open Export > 3D Block model on the main toolbar; you do not need to select a section first.
 
-Open Define sectors and choose the export area: selected closed 3D rock layers, a separate model envelope, or a plan boundary with an elevation range.
+Click Define sectors to open the Sector setup guide for a new setup, or Edit sectors to edit an existing one. Choose 3D layers, Define the Block Model envelope, or 2D sections only. To change workflows, click Back on Model setup to return to the guide. Set imported volumes to the appropriate Object type: Rock/soil layer or Sector boundary.
 
-Define the sector boundaries and assign an optimised section to each sector. Use current, fetched results for the sections supplying slope angles.
+Define sector boundaries and assign the sections supplying slope angles. Check that each assigned section intersects its sector in XY plan and review any outside-sector warnings. Click Apply sectors.
 
-Select the sectors to export and enter the X, Y and Z block dimensions, grid origin and coordinate system.
+Under Sectors, tick the sectors to include. Under Grid, set block dimensions and review the elevations if using a plan boundary. Open Origin and coordinates → Edit to choose coordinates and check the first exported block centre.
 
-Review the Plan or 3D preview and Angle coverage. Choose Combined CSV or CSV per sector and any optional files.
+Review the default 3D preview, Plan view and Angle coverage. Under Output, choose Combined CSV or CSV per sector; expand Additional files for optional DXF and Excel outputs.
 
-Click Export CSV and choose the output location.
+Review the warnings beside Export CSV, then export. More than 10 million included blocks triggers a size warning with Cancel and Continue export options.
 
 Block Model Export
 
@@ -3576,11 +3730,11 @@ Review the block model and slope-angle coverage before exporting.
 
 The CSV contains block-centre coordinates, block dimensions, sector identifiers, slope angles and their sources. Optional DXF files contain the outer plan boundary and sector dividing lines; the Excel sector report (.xlsx) provides sector and angle information for review.
 
-For one cross-section, use Simulation > Optimisation results > Export 2D section grid. Set the X and Z block dimensions, origin and coordinate system, review the rectangular grid, then export its CSV.
+For one cross-section, use Simulation > Optimisation results > Export 2D block model. Set the X and Z block dimensions, open Origin and coordinates → Edit, review the rectangular grid, then export its CSV.
 
 Blocks without valid section results have blank slope angles, not 0°. Check angle coverage before export. When importing the CSV into mine-planning software, match its coordinate system, grid origin and block dimensions.
 
-Follow the block-model export guide for the illustrated workflow, or see export details for CSV columns, coordinates and optional files.
+Follow the block-model export guide. Each step includes expandable help for its coordinate settings, boundaries or output files.
 
 Exporting cross-section data
 
@@ -3993,6 +4147,8 @@ Check that:
 
 selected sectors have the intended section assignments and current optimisation results;
 
+assigned section traces at least intersect their sectors in XY plan; an outside sector warning does not prevent that profile being used if you retain the assignment;
+
 block dimensions are appropriate for the model scale;
 
 the grid origin and coordinate system match the downstream model;
@@ -4007,7 +4163,11 @@ Grey preview blocks have blank slope-angle values. Review Angle coverage to dist
 
 A 3D block model includes blocks whose centres lie inside the selected volume and sectors. A plan boundary uses the XY outline and elevation range, so air blocks may be included. A standalone 2D section grid is rectangular and has blank angles outside the optimised profile’s elevation range.
 
-Open Export > Block model on the main toolbar for 3D export. For one section, use Simulation > Optimisation results > Export 2D section grid. Follow the block-model export guide for the current workflow.
+Open Export > 3D Block model on the main toolbar for 3D export. For one section, use Simulation > Optimisation results > Export 2D block model. Follow the block-model export guide for the current workflow.
+
+Cannot find origin or coordinate settings? Under Grid, click Edit beside Origin and coordinates. The first exported block centre is shown in that editor. Optional DXF and Excel outputs are under Output → Additional files.
+
+Very large export or paused preview? Exports over 10 million included blocks are allowed after the size warning. Choose Continue export if the file size and writing time are acceptable, or Cancel to increase block dimensions or reduce the extent. Automatic preview may pause for very large grids; the CSV still uses the full chosen resolution. Preparation runs in the background and can be cancelled.
 
 ### Data Preparation
 URL: https://optimalslope.github.io/manual/pages/Data Suitability/7-data/
@@ -4545,6 +4705,8 @@ A grid of blocks used to represent material, geometry, or result attributes such
 URL: https://optimalslope.github.io/manual/pages/glossary/#export-sector
 
 A part of the block model area represented by one optimised cross-section. The section provides slope angles at each elevation within that sector. All selected sectors use the same block dimensions and origin. See sector setup.
+
+The assigned section should at least intersect its sector in XY plan. A completely outside trace gives a warning; retaining the assignment still uses that section’s angles. Splitting an assigned sector keeps its assignment with the child intersecting the trace and leaves the new child unassigned.
 
 ### Glossary > Angle source (AngSrc)
 URL: https://optimalslope.github.io/manual/pages/glossary/

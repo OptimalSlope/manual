@@ -2,7 +2,7 @@
 title: "Case 4: Groundwater and Faults"
 author: Dainius Jenkus
 date: 2026-10-09
-last_updated: 9 October 2026
+last_updated: 4 December 2026
 layout: post
 category: Tutorials
 permalink: /pages/tutorials/case-4/
@@ -115,6 +115,14 @@ Select **Case4_GroundModel1** and enter:
 {% include tutorial-image.html file="case3a-preview.png" title="Case 4 Crest Settings" alt="Crest anchor with a horizontal position of 1150 metres" caption="Case 4 uses the same crest and slope-height settings as Case 3a." %}
 
 The full-bench arrangement is **22 × 15 m = 330 m**. Check the green OSA search region, the water line, and the fault assignments after setting the geometry. If a geometry change removes the water table, restore it before starting the simulation.
+
+## Preview Fault Segmentation
+
+Before running, select the cross-section and expand **Optional Properties > Faults**. Review **Discretization** (**Fixed spacing** or **Adaptive**) and **Maximum fault segment length** (10–100 m; default 20 m). Adaptive also shows **Fault geometry tolerance**, with a default of 0.10 m.
+
+Click **ⓘ** beside **Discretization** to compare the original fault polylines with the segments. Use **Preview method** to switch methods in the same window and select **F32**, **F42**, or **All faults** to inspect the counts. Preview switching affects only the preview: choose the intended simulation method in the Faults settings after closing it.
+
+For the illustrated differences and all preview controls, see [Fault discretization methods]({{ '/pages/properties/6-properties/#fault-discretization-methods' | relative_url }}) and [Fault segmentation preview]({{ '/pages/properties/6-properties/#fault-segmentation-preview' | relative_url }}).
 
 {% include tutorial-case-run.html %}
 

@@ -2,6 +2,7 @@
 title: Properties
 author: Dainius Jenkus
 date: 2010-06-30
+last_updated: 4 December 2026
 category: Properties
 layout: post
 nav_order: 40
@@ -975,7 +976,7 @@ The animation below shows properties being transferred from an existing section 
    alt="Selecting a receiving section, reviewing layer mappings, transferring section properties, and confirming that the receiving geometry remains unchanged"
 %}
 
-- **Section settings** — target FoS, bench and strength-model definitions, water-pressure option, and maximum fault segment length.
+- **Section settings** — target FoS, bench and strength-model definitions, water-pressure option, and fault discretization method, maximum segment length, and geometry tolerance.
 - **Entity types** — rock material, fault/joint, or piezometric-line classification.
 - **Layer properties** — defined material, strength, and bench-property values.
 
@@ -1028,9 +1029,9 @@ In the Slope Optimiser, faults are defined as **open polylines** and can be adde
 </div>
 </div>
 
-<div class="os-subtitle">Fault Settings</div>
+<h3 id="fault-settings" class="os-subtitle">Fault settings</h3>
 
-The **Maximum Fault Segment Length** parameter is defined under **Optional Properties > Faults**.
+Select the cross-section, then expand **Optional Properties > Faults**. These settings are saved for that section.
 
 <table class="os-props-table">
 <thead>
@@ -1042,12 +1043,65 @@ The **Maximum Fault Segment Length** parameter is defined under **Optional Prope
 </thead>
 <tbody>
 <tr>
-<td>Maximum Fault Segment Length</td>
+<td>Discretization</td>
+<td>Choice</td>
+<td><strong>Fixed spacing</strong> (default) or <strong>Adaptive</strong>. The method determines how the original fault geometry is represented by straight segments for analysis.</td>
+</tr>
+<tr>
+<td>Maximum fault segment length</td>
 <td>m</td>
-<td>Controls how imported fault polylines are segmented for analysis. Higher values create fewer segments and allow faster computation, while lower values create more segments and provide a more detailed representation of the fault geometry. The default value is <code>20 m</code>.</td>
+<td>Available for both methods. Range: <code>10–100 m</code>; default: <code>20 m</code>. Fixed spacing uses this interval along the fault. Adaptive may create shorter segments to follow bends.</td>
+</tr>
+<tr>
+<td>Fault geometry tolerance</td>
+<td>m</td>
+<td>Shown when <strong>Adaptive</strong> is selected. Limits the geometric deviation when approximating curved fault geometry. Default: <code>0.10 m</code>; range: <code>0.001–5 m</code>. Smaller values can create more segments.</td>
 </tr>
 </tbody>
 </table>
+
+<div class="os-card-grid" markdown="1">
+<div class="os-card" markdown="1">
+<strong>Fixed spacing settings</strong>
+
+{% include expandable-image.html src="/assets/docs_images/faults/settings-fixed-spacing.png" title="Fixed spacing settings" alt="Expanded Faults panel with Discretization set to Fixed spacing, its preview info button, and maximum fault segment length set to 100 metres" width="990" height="501" preview_width="350" caption="Fixed spacing shows the maximum-length field." %}
+</div>
+<div class="os-card" markdown="1">
+<strong>Adaptive settings</strong>
+
+{% include expandable-image.html src="/assets/docs_images/faults/settings-adaptive.png" title="Adaptive settings" alt="Expanded Faults panel with Adaptive selected, maximum fault segment length 100 metres, geometry tolerance 0.1 metres, and the note that more curved faults may require more segments" width="990" height="702" preview_width="350" caption="Selecting Adaptive reveals the geometry tolerance." %}
+</div>
+</div>
+
+The screenshots use **100 m** to make the comparison easier to see. The default maximum length remains **20 m**. The **ⓘ** preview button is beside **Discretization**, inside the expanded Faults settings.
+
+<h3 id="fault-discretization-methods" class="os-subtitle">Fixed spacing and Adaptive</h3>
+
+<div class="os-card-grid" markdown="0">
+<div class="os-card">
+<strong>Fixed spacing</strong>
+<p>Samples the original fault at regular distances and joins the sampled points with straight segments. The final interval may be shorter. A segment that spans a bend can cut across the original geometry.</p>
+</div>
+<div class="os-card">
+<strong>Adaptive</strong>
+<p>Keeps the original polyline corners and uses the same maximum-length limit. Curved portions are subdivided further until they meet the geometry tolerance. Straight portions retain length-based spacing. More curved faults may require more segments.</p>
+</div>
+</div>
+
+On a single straight edge **105 m** long, a **20 m** length setting gives five 20 m segments and one 5 m remainder. Around bends, the two methods can produce different points and segment counts.
+
+{% include expandable-image.html src="/assets/docs_images/faults/fixed-vs-adaptive.svg" title="Fixed spacing versus Adaptive" alt="The same illustrative fault segmented with a 20 metre maximum length: Fixed spacing uses 7 segments and cuts across a bend, with maximum deviation 3.911 metres; Adaptive uses 22 segments to follow the bend, with maximum deviation 0.016 metres at a 0.10 metre tolerance" width="2184" height="1554" preview_width="950" caption="Illustrative sampler example at the default 20 m maximum length. Grey is the original fault polyline; the coloured lines and points show the segmented representation. The red line marks the deviation." %}
+
+**Maximum deviation** is the largest separation between the original and segmented geometry, measured in metres. In the illustration, it falls from **3.911 m** to **0.016 m**. A tolerance of **0.10 m** is an allowed maximum; the resulting deviation can be smaller.
+
+Tolerance indirectly controls segment count:
+
+- **Smaller tolerance:** closer fit to curves, usually more segments.
+- **Larger tolerance:** allows more deviation, potentially fewer segments.
+
+<div class="os-callout os-callout--important" markdown="1">
+Adaptive preserves existing polyline corners. If a fault consists entirely of straight edges, changing the geometry tolerance may leave the segment count unchanged. The tolerance controls extra refinement of curved geometry; increasing it does not remove original corners. Geometry tolerance is separate from the **FoS tolerance** in Optimiser Settings.
+</div>
 
 <div class="os-subtitle">Fault Layer Properties</div>
 
@@ -1075,23 +1129,30 @@ The following properties are assigned to the imported fault or joint polyline la
 </tbody>
 </table>
 
-<div class="os-subtitle">Fault Segment Length</div>
+<h3 id="fault-segmentation-preview" class="os-subtitle">Preview the original and segmented faults</h3>
 
-The **Maximum fault segment length** parameter controls how imported fault polylines are divided into smaller segments for analysis.
+1. Select the section and expand **Optional Properties > Faults**.
+2. Set **Discretization** and **Maximum fault segment length**. For **Adaptive**, also set **Fault geometry tolerance**.
+3. Click **ⓘ** beside **Discretization** to open the resizable **Fault segmentation preview** window.
+4. Choose **All faults** or an individual fault in the **Fault** selector. The footer reports the segment count for that selection.
+5. Switch **Preview method** between **Fixed spacing** and **Adaptive** to compare them without closing the window. The plot, legend, and counts update while preserving the selected fault, zoom, and visibility settings.
+6. Use **Original**, **Segmented**, and **Vertices** to control the overlays and point markers. Scroll to zoom, left-drag to pan, or use **−**, **+**, and **Fit**.
 
-<div class="os-card-grid" markdown="0">
-<div class="os-card">
-<strong>Higher value</strong>
-<p>Creates fewer fault segments, which can reduce computation time and make the simulation faster. The fault geometry may be represented in a simplified form.</p>
+The grey legend entry is **Original fault polyline**. Fixed spacing segments are orange; Adaptive segments are teal.
+
+{% include expandable-image.html src="/assets/docs_images/faults/preview-fixed-spacing.png" title="Fixed spacing preview at 100 m" alt="Fault segmentation preview for the Test section with Fixed spacing selected and a 100 metre maximum length, showing orange segments cutting across some bends in the grey original fault polylines; the footer reports 5 faults and 65 segments" width="3180" height="2220" preview_width="950" caption="Test section, zoomed around fault bends: Fixed spacing produces 65 segments across five faults at a 100 m maximum length." %}
+
+{% include expandable-image.html src="/assets/docs_images/faults/preview-adaptive.png" title="Adaptive preview at 100 m" alt="The same area of the Test section preview after switching to Adaptive, using a 100 metre maximum length and 0.1 metre tolerance; teal segments follow the original bends and the footer reports 5 faults and 164 segments" width="3180" height="2220" preview_width="950" caption="The same Test section and view with Adaptive selected: 164 segments at a 100 m maximum length and 0.10 m tolerance. Counts depend on the input geometry and settings." %}
+
+<div class="os-callout os-callout--important" markdown="1">
+**Preview method changes affect the preview only.** To use the chosen method for a simulation, close the preview and select it under **Discretization** in the Faults settings. Maximum length and tolerance are captured when the preview opens: to compare different values, close the window, change those settings, and reopen it.
 </div>
 
-<div class="os-card">
-<strong>Lower value</strong>
-<p>Creates more fault segments, providing a more detailed fault representation. This increases computational effort and may make the simulation slower.</p>
-</div>
-</div>
+<h3 id="fault-segment-count" class="os-subtitle">Segment count and computation time</h3>
 
-Use a segment length that is appropriate for the scale and complexity of the fault geometry. For simple or long faults, the default value of **20 m** is usually a good starting point. For highly curved, short, or complex fault geometries, a smaller value may be useful.
+A smaller length limit or tighter Adaptive tolerance can increase the segment count. Adaptive can retain more segments even at a large length limit because it preserves original corners. More faults and segments can increase computation time; compare the geometry and counts in the preview before running a detailed model.
+
+The app shows a computation-time warning at **50 or more total fault segments**. This is a warning, not a segment-count limit. The **100 m** maximum in the length field is a distance limit, not a limit on the number of segments.
 
 <div class="os-callout os-callout--recommendation" markdown="1">
 
