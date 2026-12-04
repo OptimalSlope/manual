@@ -52,7 +52,7 @@ test('2D guide uses the current export and separate coordinate editor', () => {
 
 test('plan route explains drawing, grid spacing, matching elevations and missing angles', () => {
   const steps = getSteps('3d', 'plan');
-  const area = steps.find(s => s.label === 'Export area');
+  const area = steps.find(s => s.label === 'Model setup');
   assert.ok(area.controls.some(c => /100 m/.test(c.description)));
   assert.ok(area.controls.some(c => c.image === 'rectangleDrawing' && /opposite corner/.test(c.description)));
   assert.ok(area.controls.some(c => c.image === 'drawingGridManual' && /does not move/.test(c.description)));
@@ -65,7 +65,7 @@ test('plan route explains drawing, grid spacing, matching elevations and missing
 
 test('rock-layer route preserves the supplied example and explains its real warning', () => {
   const steps = getSteps('3d', 'rocks');
-  assert.ok(steps.find(s => s.label === 'Export area').controls.every(c => c.image === 'rocks'));
+  assert.ok(steps.find(s => s.label === 'Model setup').controls.every(c => c.image === 'rocks'));
   assert.ok(steps.find(s => s.label === 'Sectors').controls.every(c => c.image === 'rockSectors'));
   assert.ok(steps.find(s => s.label === 'Sectors').controls.some(c => /S03.*outside sector/.test(c.description)));
   assert.ok(steps[0].controls.some(c => c.image === 'rockWorkflow'));
@@ -74,7 +74,7 @@ test('rock-layer route preserves the supplied example and explains its real warn
 
 test('envelope route uses imported divisions and its own matching export captures', () => {
   const steps = getSteps('3d', 'envelope');
-  assert.ok(steps.find(s => s.label === 'Export area').controls.every(c => c.image === 'envelope'));
+  assert.ok(steps.find(s => s.label === 'Model setup').controls.every(c => c.image === 'envelope'));
   const sectors = steps.find(s => s.label === 'Sectors');
   assert.ok(sectors.controls.every(c => c.image === 'importedSectors'));
   assert.ok(sectors.controls.some(c => c.label === 'Use imported sectors'));
@@ -85,7 +85,10 @@ test('envelope route uses imported divisions and its own matching export capture
 test('all 3D routes cover new setup, grouped settings and large-export confirmation', () => {
   for (const route of ['rocks', 'envelope', 'plan']) {
     const steps = getSteps('3d', route);
-    assert.match(steps[0].controls[0].description, /guide.*Edit sectors/s);
+    assert.match(steps[0].controls.find(c => c.label === 'Define sectors').description, /guide.*Edit sectors/s);
+    assert.ok(steps[0].controls.some(c => c.image === 'toolbar' && c.label === '3D Block model'));
+    assert.ok(steps.find(s => s.label === 'Model setup').controls.some(c => c.label === 'Back — change workflow'));
+    assert.ok(!JSON.stringify(steps).includes('dropdown'));
     assert.match(steps.find(s => s.label === 'Block size').intro, /Sectors, Grid and Output/);
     const output = steps.find(s => s.label === 'Export');
     assert.ok(output.controls.some(c => c.label === 'Additional files' && /starts collapsed/.test(c.description)));

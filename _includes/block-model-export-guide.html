@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="{{ '/assets/block-model-export/guide.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/block-model-export/overview.css' | relative_url }}">
 
 <div id="block-export-guide" class="beg" data-doc-images="{{ '/assets/docs_images/' | relative_url }}" data-tour-images="{{ '/assets/block-model-export/screenshots/' | relative_url }}">
   {% if include.standalone %}
@@ -15,6 +16,7 @@
     <button type="button" id="export-2d-section-grid" data-mode="2d" aria-pressed="false"><strong>2D Block Model</strong><span>Export one section in X/Z coordinates.</span></button>
   </div>
   <div class="beg-legacy-anchors" aria-hidden="true">
+    <span id="block-model-grid-reference"></span>
     <span id="block-model-sectors"></span>
     <span id="block-grid-settings"></span>
     <span id="review-the-preview-and-angle-coverage"></span>
@@ -38,6 +40,7 @@
     </section>
   </div>
 
+  <section id="beg-step-help" class="beg-step-help" aria-label="More about this step" hidden></section>
   <div class="beg-check" id="beg-check" role="note"></div>
   <details id="beg-warning-details" class="beg-warning-details" hidden>
     <summary>If a sector has no results</summary>
@@ -55,20 +58,23 @@
 
   <noscript>
     <div class="beg-check">
-      <p><strong>3D block model:</strong> open Export → Block model on the main toolbar. For a new setup, Define sectors opens the Sector setup guide; Edit sectors opens an existing setup directly. Choose 3D layers, Define the Block Model envelope, or 2D sections only.</p>
+      <p><strong>3D block model:</strong> open <strong>Export → 3D Block model</strong> on the main toolbar. For a new setup, <strong>Define sectors</strong> opens the <strong>Sector setup guide</strong>; <strong>Edit sectors</strong> opens an existing setup directly. Choose <strong>3D layers</strong>, <strong>Define the Block Model envelope</strong>, or <strong>2D sections only</strong>. To change workflows, click <strong>Back</strong> on <strong>Model setup</strong> to return to the guide.</p>
       <ol>
         <li>Choose the export area. For a plan boundary, import a closed DXF, draw point by point or draw a rectangle using two opposite corners. Without a 3D ground volume, the grid may include air blocks above topography. Grid offers a 100 m default, manual metre spacing and optional snapping. Boundary vertices can also be edited directly.</li>
-        <li>Draw or import dividing lines. If your imported volumes already represent sectors, assign the Sector boundary role and use Use imported sectors.</li>
-        <li>Assign an optimised section to each sector that needs angles. Check the finite XY trace intersects its sector and review outside-sector warnings. Click Apply sectors.</li>
+        <li>Draw or import dividing lines. If your imported volumes already represent sectors, set <strong>Object type</strong> to <strong>Sector boundary</strong> and choose <strong>Use imported sectors</strong>. Geological volumes use <strong>Rock/soil layer</strong>.</li>
+        <li>For each sector that needs angles, select a representative cross-section with an optimised slope. Check the finite XY trace intersects its sector and review outside-sector warnings. Click <strong>Apply sectors</strong>.</li>
         <li>Review Sectors, Grid and Output. Set block dimensions and, for a plan boundary, check the suggested elevations. Open Origin and coordinates → Edit for the origin, coordinate system and first exported block centre.</li>
         <li>Review the 3D preview, section traces and angle coverage. Choose Combined CSV or CSV per sector. Expand Additional files for optional DXF and Excel outputs, then Export CSV. Warnings and the export action remain visible below the settings.</li>
       </ol>
       <p><strong>2D block model:</strong> select your section, fetch its results and open Simulation → Optimisation results → Export 2D block model. Enter X/Z block dimensions, use Origin and coordinates → Edit, review the rectangular grid and Export CSV. No sectors are required.</p>
       <p>Exported positions are block centres. Blank slope angles mean missing data, not 0°. Cancel a missing-results warning to correct assignments or results, or choose Export with blank angles to keep those blocks with empty angles.</p>
       <p>Exports over 10 million included blocks show a size warning. You can cancel or continue. Automatic preview may pause for very large grids; the export still uses the full chosen resolution.</p>
-      <a href="{{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-grid-reference">Read the export details →</a>
+      <p>Expand the help topics for coordinate examples, boundary drawing, CSV columns and optional files.</p>
     </div>
   </noscript>
+
+  {% capture block_export_help %}{% include block-model-export-help.html %}{% endcapture %}
+  {{ block_export_help | markdownify }}
 
   <dialog id="beg-image-dialog" aria-labelledby="beg-zoom-title">
     <div class="beg-dialog-head"><h4 id="beg-zoom-title">App Screenshot</h4><button type="button" id="beg-close-image">Close ✕</button></div>

@@ -511,7 +511,7 @@ Grey preview blocks have blank slope-angle values. Review **Angle coverage** to 
 
 A **3D block model** includes blocks whose centres lie inside the selected volume and sectors. A **plan boundary** uses the XY outline and elevation range, so air blocks may be included. A standalone **2D section grid** is rectangular and has blank angles outside the optimised profile's elevation range.
 
-Open **Export > Block model** on the main toolbar for 3D export. For one section, use **Simulation > Optimisation results > Export 2D block model**. Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the current workflow.
+Open **Export > 3D Block model** on the main toolbar for 3D export. For one section, use **Simulation > Optimisation results > Export 2D block model**. Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the current workflow.
 
 **Cannot find origin or coordinate settings?** Under **Grid**, click **Edit** beside **Origin and coordinates**. The first exported block centre is shown in that editor. Optional DXF and Excel outputs are under **Output → Additional files**.
 

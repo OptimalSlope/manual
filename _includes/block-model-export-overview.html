@@ -1,24 +1,4 @@
-<link rel="stylesheet" href="{{ '/assets/block-model-export/overview.css' | relative_url }}">
-
-<section id="block-export-visual-overview" class="beo" aria-label="Visual guide to block model export">
-  <section class="beo-topic" aria-labelledby="beo-sector-title">
-    <h4 id="beo-sector-title">Does the section belong to this sector?</h4>
-    <p class="beo-legend"><span class="beo-sector-key" aria-hidden="true"></span>Sector <span class="beo-trace-key" aria-hidden="true"></span>Section trace in plan (XY)</p>
-    <div class="beo-pair">
-      <figure>
-        {% include block-model-export-diagram.html kind='intersects' %}
-        <figcaption><strong><i class="fa fa-check-circle" aria-hidden="true"></i> Intersects</strong><span>A partial intersection is enough.</span></figcaption>
-      </figure>
-      <figure>
-        {% include block-model-export-diagram.html kind='outside' %}
-        <figcaption><strong class="beo-warning-label"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Outside sector</strong><span>Review the section or boundary.</span></figcaption>
-      </figure>
-    </div>
-    <p class="beo-note">Choose a representative section. Keeping an outside assignment still uses its angles.</p>
-  </section>
-
-  <section class="beo-topic" aria-labelledby="beo-questions-title">
-    <h4 id="beo-questions-title">Quick answers</h4>
+<section id="block-export-visual-overview" class="beo-visual" aria-label="Common questions about block model export">
     <details class="beo-question" id="block-export-large-warning">
       <summary>
         {% include block-model-export-diagram.html kind='large-export' %}
@@ -59,5 +39,4 @@
       </summary>
       <div class="beo-answer"><p>After confirmation: export area, sector divisions, assignments and grid settings. The export window returns to its initial state: <strong>Define sectors</strong> opens the guide for a new setup; <strong>Edit sectors</strong> opens an existing setup directly.</p></div>
     </details>
-  </section>
 </section>

@@ -6,7 +6,13 @@ class Element {
     this.tagName = tagName; this.children = []; this.dataset = {}; this.style = {};
     this.attributes = {}; this.listeners = {}; this.hidden = false; this.className = '';
   }
-  append(...nodes) { for (const node of nodes) { node.parent = this; this.children.push(node); } }
+  append(...nodes) {
+    for (const node of nodes) {
+      const previousIndex = node.parent?.children.indexOf(node) ?? -1;
+      if (previousIndex >= 0) node.parent.children.splice(previousIndex, 1);
+      node.parent = this; this.children.push(node);
+    }
+  }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   before(node) {
     node.parent.children.splice(node.parent.children.indexOf(node), 1);

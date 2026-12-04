@@ -18,7 +18,7 @@ function rect(image, keys) {
   return [x, y, Math.min(images[image].width, Math.max(...items.map(r => r[0] + r[2]))) - x,
     Math.min(images[image].height, Math.max(...items.map(r => r[1] + r[3]))) - y];
 }
-const c = (image, keys, label, description) => ({ image, rect: rect(image, keys), label, description });
+const c = (image, keys, label, description, markerSide) => ({ image, rect: rect(image, keys), label, description, ...(markerSide ? { markerSide } : {}) });
 
 export const sourceChoices = [
   { source: 'rocks', title: '3D layers', description: 'Closed rock/soil layers define the export volume. Draw or import sector divisions.', image: 'rockLayersCard', rect: [0, 0, 1112, 771] },
@@ -33,25 +33,27 @@ const exportExamples = {
 
 export function modelSetup(source) {
   if (source === 'plan') return [
-    c('plan', 'domainMethod', 'Export area', 'Keep Plan boundary (no 3D ground model), or change the dropdown if your workflow changes. A closed XY outline defines the horizontal extent; imported Z values do not define topography.'),
     c('plan', 'importOuterBoundary', 'Import DXF', 'Import a closed outline in metres and the same model coordinates as the sections. This is an alternative to drawing.'),
     c('plan', ['drawOuterBoundary', 'drawRectangle'], 'Draw: Point by point or Rectangle', 'Use Point by point for a custom outline, or Rectangle for two opposite corners. Use section traces as references and position the outline to intersect the sections you intend to use.'),
     c('rectangleDrawing', ['plan', 'coordinates'], 'Live rectangle dimensions', 'Click the first corner and move the pointer to preview width and height in metres. Click the opposite corner to finish. Undo removes the first corner; Cancel restores the previous outline.'),
     c('plan', 'boundaryGridButton', 'Grid', 'Open Grid beside Fit view. Show grid starts on; Auto uses 100 m spacing. Snap to grid is optional and starts off. Use Fit view, wheel zoom and middle/right drag to adjust the view.'),
     c('drawingGridManual', ['boundaryGridMode', 'boundaryGridSpacing'], 'Manual grid spacing', 'Choose Manual and enter a positive spacing in metres. Snapping affects new drawn points; it does not move existing vertices or change block dimensions.'),
     c('plan', 'boundaryVertices', 'Boundary vertices', 'Alternatively, enter or edit X, Y pairs directly, then click Update plan and review the closed outline.'),
-    c('plan', 'next', 'Next: define sectors', 'Validate the outline and continue. Review suggested lower and upper elevations in the export window after applying sectors.')
+    c('plan', 'back', 'Back — change workflow', 'To use another workflow, click **Back** to return to the **Sector setup guide**. Choose your starting data again; object types, Use selections and the chosen envelope are retained.'),
+    c('plan', 'next', 'Next: define sectors', 'Validate the outline and continue. Review suggested lower and upper elevations in the export window after applying sectors.', 'right')
   ];
   if (source === 'envelope') return [
-    c('envelope', 'domainMethod', 'Export area', 'Choose Define the Block Model envelope. The dropdown remains available if your data changes.'),
     c('envelope', 'ground', 'Model envelope — closed 3D volume', 'Select the enclosing model, including its top, sides and base. Here SUPERFICIE_DENSIDAD_GT0 defines the total volume.'),
-    c('envelope', 'sources', 'Imported objects and roles', 'Include the imported sector volumes with the Sector boundary role. This is the default for a new guided envelope setup; saved choices are retained. Geological units use Rock/soil layer instead, and their contacts are not automatically sector divisions.'),
-    c('envelope', 'next', 'Next: define sectors', 'Review the detected sectors and assign sections. Existing sector volumes supply the divisions in this example.')
+    c('envelope', 'sources', 'Imported objects and Object type', 'Include the imported sector volumes with **Object type** set to **Sector boundary**. This is the default for a new guided envelope setup; saved choices are retained. Geological units use **Rock/soil layer** instead, and their contacts are not automatically sector divisions.'),
+    c('envelope', 'roleHelp', 'Type examples', 'Open the illustrated explanation of **Rock/soil layer**, **Sector boundary**, **Use** and **Ignore**.'),
+    c('envelope', 'back', 'Back — change workflow', 'To use another workflow, click **Back** to return to the **Sector setup guide**. Object types, Use selections and the chosen envelope are retained.'),
+    c('envelope', 'next', 'Next: define sectors', 'Review the detected sectors and assign sections. Existing sector volumes supply the divisions in this example.', 'right')
   ];
   return [
-    c('rocks', 'domainMethod', 'Export area', 'Choose Use selected 3D layers. Their closed volumes together define the total export volume and outer boundary; no separate envelope is required.'),
-    c('rocks', 'sources', 'Included rock/soil layers', 'Include Fresh, Transitional and Kaolinised with the Rock/soil layer role. Use closed volumes in the same model coordinate system as the sections. A sector may contain several layers.'),
-    c('rocks', 'next', 'Next: define sectors', 'Review the combined outline, then draw sector divisions or import dividing lines from DXF.')
+    c('rocks', 'sources', 'Included rock/soil layers and Object type', 'Include Fresh, Transitional and Kaolinised with **Object type** set to **Rock/soil layer**. Their closed volumes together define the export volume. Use the same model coordinates as the sections. A sector may contain several layers.'),
+    c('rocks', 'roleHelp', 'Type examples', 'Open the illustrated explanation of **Rock/soil layer**, **Sector boundary**, **Use** and **Ignore**.'),
+    c('rocks', 'back', 'Back — change workflow', 'To use another workflow, click **Back** to return to the **Sector setup guide**. Object types, Use selections and the chosen envelope are retained.'),
+    c('rocks', 'next', 'Next: define sectors', 'Review the combined outline, then draw sector divisions or import dividing lines from DXF.', 'right')
   ];
 }
 
@@ -75,13 +77,13 @@ export function getSteps(mode = '3d', source = 'rocks') {
       c('section', ['DxTextBox', 'DzTextBox'], 'Block dimensions', 'Set the width in X and height in Z. There is no Y dimension for this export.'),
       c('section', 'EditBlockCoordinatesButton', 'Origin and coordinates — Edit', 'Open the editor to choose the origin and exported positions. The summary remains visible under Grid.')
     ] },
-    { label: 'Coordinates', title: 'Choose the Origin and Coordinates', intro: 'Detailed settings open separately from the main panel.', check: 'The origin is a block corner; exported positions are block centres. A rotated section’s X/Z coordinates are not global 3D positions.', controls: [
+    { label: 'Coordinates', title: 'Choose the Origin and Coordinates', intro: 'Detailed settings open separately from the main panel.', check: 'The origin is a block corner; exported positions are block centres. A rotated section’s X/Z coordinates are not global 3D positions.', helpTopics: ['origin-2d'], controls: [
       c('sectionCoordinates', ['AutomaticBlockOriginRadio', 'CustomBlockOriginRadio'], 'Automatic or Custom position', 'Automatic uses the cross-section bounds. Custom position lets you enter another origin.'),
       c('sectionCoordinates', ['BlockStartXTextBox', 'BlockStartZTextBox'], 'Origin coordinates', 'Check the calculated X/Z origin or enter finite coordinates after choosing Custom position.'),
       c('sectionCoordinates', ['BlockModelAxesRadio', 'GroundModelAxesRadio'], 'Local grid or Cross-section coordinates', 'Local grid coordinates treats the origin as zero. Cross-section coordinates retains positions in the section’s X/Z frame.'),
-      c('sectionCoordinates', 'BlockFirstCellText', 'First exported block centre', 'Check the readout against the downstream model, then click Done.')
+      c('sectionCoordinates', 'BlockFirstCellText', 'First exported block centre', 'Check the readout against the downstream model, then click **Done**. **Origin and coordinates guide** opens the two illustrated tabs: **Origin and block size** and **Coordinate systems**.')
     ] },
-    { label: 'Check and export', title: 'Review and Export the 2D Grid', intro: 'Inspect the grid, then save the CSV.', check: 'Preserve blank slope_angle values as missing data.', controls: [
+    { label: 'Check and export', title: 'Review and Export the 2D Grid', intro: 'Inspect the grid, then save the CSV.', check: 'Preserve blank slope_angle values as missing data.', helpTopics: ['csv-2d'], controls: [
       c('section', 'BlockPreviewFitButton', 'Fit view', 'Restore the full grid view. Zoom in to inspect cell boundaries and angle bands.'),
       c('section', 'CreateBlockModel_Btn', 'Export CSV', 'Choose a name and location. The columns are X, Z, dX, dZ and slope_angle.')
     ] }
@@ -93,15 +95,16 @@ export function getSteps(mode = '3d', source = 'rocks') {
   const planImage = envelope ? 'importedPlan' : plan ? 'planPreview' : 'rockPlan';
   const filesImage = envelope ? 'importedFiles' : plan ? 'planFiles' : 'rockFiles';
   return [
-    { label: 'Start', title: 'Open Block Model Export', intro: 'Open Export → Block model on the main toolbar. A section does not need to be selected.', check: 'Fetch results for sections that will supply slope angles. Setup can also be prepared before results are available.', controls: [
+    { label: 'Start', title: 'Open Block Model Export', intro: 'Open **Export → 3D Block model** on the main toolbar. A section does not need to be selected.', check: 'Fetch results for sections that will supply slope angles. Setup can also be prepared before results are available.', controls: [
+      c('toolbar', 'ExportProjectBlockModelButton', '3D Block model', 'Open **3D Block model** in the main toolbar’s **Export** group.'),
       c('start', 'Define sectors', 'Define sectors', 'For a new setup this opens the Sector setup guide. For an existing setup, Edit sectors opens the editor directly.'),
       c(workflow, `choices.${envelope ? 1 : plan ? 2 : 0}`, sourceChoices.find(s => s.source === source).title, 'Choose the option matching your available data. The guide shows its workflow.'),
-      c(workflow, 'start', 'Continue to Model setup', 'Use the highlighted action at the bottom of the guide. The Export area dropdown remains available in the editor.')
+      c(workflow, 'start', 'Continue to Model setup', 'Use the highlighted action at the bottom of the guide. To choose another workflow later, click **Back** on **Model setup** to return here.')
     ] },
-    { label: 'Export area', title: 'Define the Export Area', intro: envelope ? 'Use one enclosing volume and review the roles of the objects inside it.' : plan ? 'Define an XY outline to create a 3D block model from section results. Without a 3D ground volume, the grid may include air blocks above topography.' : 'The selected rock/soil layers define the outer boundary and vertical extent.', check: 'Use metres and the same model coordinates and elevation datum for geometry and sections.', controls: modelSetup(source) },
-    { label: 'Sectors', title: 'Define Sectors and Assign Sections', intro: envelope ? 'Review divisions detected from the imported sector volumes.' : 'Draw or import dividing boundaries, then assign the section supplying slope angles to each sector. One sector can cover the whole area.', check: 'An assigned section should at least intersect its sector in XY plan. The check uses the finite trace; it does not require full enclosure or matching Z elevations.', controls: [
+    { label: 'Model setup', title: 'Review the Model Setup', intro: envelope ? 'Use one enclosing volume and review the Object type of the objects inside it.' : plan ? 'Define an XY outline to create a 3D block model from section results. Without a 3D ground volume, the grid may include air blocks above topography.' : 'The selected rock/soil layers define the outer boundary and vertical extent.', check: 'Use metres and the same model coordinates and elevation datum for geometry and sections.', helpTopics: plan ? ['drawing'] : ['object-types'], controls: modelSetup(source) },
+    { label: 'Sectors', title: 'Define Sectors and Assign Sections', intro: envelope ? 'Review divisions detected from the imported sector volumes.' : 'Draw or import dividing boundaries, then assign the section supplying slope angles to each sector. One sector can cover the whole area.', check: 'An assigned section should at least intersect its sector in XY plan. The check uses the finite trace; it does not require full enclosure or matching Z elevations.', helpTopics: ['suitability','boundaries'], controls: [
       ...(envelope ? [
-        c(editor, 'method', 'Use imported sectors', 'Keep Use imported sectors to derive the divisions from volumes with the Sector boundary role.'),
+        c(editor, 'method', 'Use imported sectors', 'Keep **Use imported sectors** to derive the divisions from volumes with **Object type** set to **Sector boundary**.'),
         c(editor, 'extend', 'Extend boundaries to ground volume', 'Decide whether to extend the detected divisions to the enclosing volume. Click Update boundaries after changing this setting.')
       ] : [
         c(editor, ['draw', 'undo', 'redo', 'restart'], 'Drawing controls above the plan', 'Draw boundary splits sectors; Undo, Redo and Reset edit the divisions. On splitting an assigned sector, its ID and assignment stay with the child intersecting its trace; the new sector starts unassigned.'),
@@ -111,13 +114,13 @@ export function getSteps(mode = '3d', source = 'rocks') {
       c(editor, 'plan', 'Check the section traces', 'Compare each assigned trace with its actual sector. Partial intersections and boundary contact are accepted. An entirely outside trace gives a nonblocking warning; its angles are still used if you keep the assignment.'),
       c(editor, 'save', 'Apply sectors', 'Return to the export window. Save the project normally to keep this setup in the CBF.')
     ] },
-    { label: 'Block size', title: 'Set the Grid and Coordinates', intro: 'The panel groups the essentials under Sectors, Grid and Output. Detailed origin settings open through Edit.', check: 'Selected sectors share one origin and block size. Changing coordinate display does not move the physical grid.', controls: [
+    { label: 'Block size', title: 'Set the Grid and Coordinates', intro: 'The panel groups the essentials under Sectors, Grid and Output. Detailed origin settings open through Edit.', check: 'Selected sectors share one origin and block size. Changing coordinate display does not move the physical grid.', helpTopics: ['origin-3d'], controls: [
       ...(plan ? [c(exportImage, 'BlockExportElevationFields', 'Lower and upper elevations', 'Review the suggested limits or enter your own. This example uses −295 to 265 m.')] : []),
       c(exportImage, ['DxTextBox', 'DyTextBox', 'DzTextBox'], 'Block dimensions', 'Enter positive X, Y and Z sizes in metres. Smaller blocks increase file size and export time.'),
       c(exportImage, 'EditBlockCoordinatesButton', 'Origin and coordinates — Edit', 'Open the live editor. Its settings update the grid and the summary in the export panel.'),
       c('coordinates', ['AutomaticBlockOriginRadio', 'CustomBlockOriginRadio'], 'Automatic or Custom position', 'Automatic uses the minimum model corner, or the plan boundary and lower elevation. Choose Custom position to enter another origin.'),
       c('coordinates', ['BlockModelAxesRadio', 'GroundModelAxesRadio'], 'Export coordinate system', 'Local grid coordinates treats the shared origin as (0, 0, 0). Model coordinates keeps the original model positions.'),
-      c('coordinates', 'BlockFirstCellText', 'First exported block centre', 'Check the actual first included centre here, then click Done. Model clipping may exclude the first possible cell of the bounding grid.')
+      c('coordinates', 'BlockFirstCellText', 'First exported block centre', 'Check the actual first included centre here, then click **Done**. Model clipping may exclude the first possible cell of the bounding grid. **Origin and coordinates guide** opens the two illustrated tabs: **Origin and block size** and **Coordinate systems**.')
     ] },
     { label: 'Slope angles', title: 'Review the Preview and Angle Coverage', intro: 'The preview opens in 3D. Use Plan to check assignments and 3D to inspect the exported volume.', check: 'Review counts as well as colours. Grey blocks have no angle; grey X/Y/Z axes identify model directions.', controls: [
       c(exportImage, 'BlockSectorChecklist', 'Sectors to export', 'Tick the sectors to include and check assignments and warnings. Unassigned sectors can be included with blank angles or unticked.'),
@@ -127,7 +130,7 @@ export function getSteps(mode = '3d', source = 'rocks') {
       c(exportImage, 'BlockSectorAngleOptions', 'Above-crest angle', 'Expand Angle coverage under Grid to change the above-crest fallback. It does not replace a missing optimised profile.'),
       c(exportImage, 'BlockPreviewFitButton', 'Fit view', 'Restore the model view. Drag to rotate and use the mouse wheel to zoom.')
     ] },
-    { label: 'Export', title: 'Choose Output Files and Export', intro: 'Choose the output and check the warnings beside Export CSV.', check: 'More than 10 million blocks is a warning, not a hard export limit. Check disk space and expected file size before continuing.', showWarning: true, example: exportExamples[source], controls: [
+    { label: 'Export', title: 'Choose Output Files and Export', intro: 'Choose the output and check the warnings beside Export CSV.', check: 'More than 10 million blocks is a warning, not a hard export limit. Check disk space and expected file size before continuing.', helpTopics: ['csv-3d','files'], showWarning: true, example: exportExamples[source], controls: [
       c(exportImage, 'BlockCsvLayoutOptions', 'Combined CSV / CSV per sector', 'Export one combined file or a separate file for each selected sector, retaining the shared origin.'),
       c(filesImage, 'BlockOptionalFilesExpander', 'Additional files', 'Expand to select the outer boundary DXF, dividing-line DXF or Excel sector report. The group starts collapsed and shows the number selected.'),
       c(exportImage, 'BlockExportFooter', 'Warnings and export actions', 'Any warnings remain visible here while the settings scroll. Use Edit sectors to correct assignments. Reset export clears the current setup and export choices after confirmation.'),

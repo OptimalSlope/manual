@@ -6,10 +6,12 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(process.argv[2] || '../OptimalSlope_Frontend/tests/artifacts/manual-export-20261202');
 const specs = [
+  ['toolbar','rocks','main-toolbar','block-model-toolbar-current.png','Export toolbar · 3D Block model'],
   ['start','rocks','export-start','export-start-current.png','Export block model before sector setup'],
   ['rockWorkflow','rocks','rock-workflow','rock-workflow-current.png','Sector setup guide · 3D layers'],
   ['envelopeWorkflow','rocks','envelope-workflow','envelope-workflow-current.png','Sector setup guide · Block Model envelope'],
   ['planWorkflow','rocks','plan-workflow','plan-workflow-current.png','Sector setup guide · 2D sections only'],
+  ['objectTypes','rocks','object-types','object-types-current.png','Object types · Rock/soil layer, Sector boundary, Use and Ignore'],
   ['rocks','rocks','rock-setup','rock-layer-setup-current.png','Model setup · Fresh, Transitional and Kaolinised'],
   ['rockSectors','rocks','rock-sectors','rock-sectors-current.png','Four sectors and their saved section assignments'],
   ['rockExport','rocks','rock-export','rock-export-current.png','Sectors, Grid and Output · combined rock/soil layers'],
@@ -35,7 +37,7 @@ const specs = [
   ['section','section','export-2d','export-2d.png','Export 2D block model · saved New_Slice_4_RS result'],
   ['sectionCoordinates','section','section-coordinates','section-coordinates-current.png','2D origin and coordinates · X/Z settings']
 ];
-const keep = /^(Block[A-Z0-9]|DxTextBox|DyTextBox|DzTextBox|CreateBlockModel_Btn|EditBlockCoordinatesButton|GroundModelAxesRadio|AutomaticBlockOriginRadio|CustomBlockOriginRadio|domainMethod|ground$|sources$|sectors$|plan$|boundaryVertices$|next$|save$|draw$|undo$|redo$|restart$|importDividingLines$|boundaryGrid|showBoundaryGrid|snapBoundaryGrid|drawOuterBoundary$|drawRectangle$|importOuterBoundary$|outerDrawing|finishOuterBoundary$|undoOuterVertex$|cancelOuterBoundary$|colourBy$|showSections$|extend$|choices\.|start$|coordinates$|Done$|Cancel$|Continue export$|Export with blank angles$|Define sectors$|Edit sectors$|Update plan$)/;
+const keep = /^(Block[A-Z0-9]|ExportProjectBlockModelButton$|DxTextBox|DyTextBox|DzTextBox|CreateBlockModel_Btn|EditBlockCoordinatesButton|GroundModelAxesRadio|AutomaticBlockOriginRadio|CustomBlockOriginRadio|ground$|sources$|sourceActions$|bulkRole$|roleHelp$|sectors$|plan$|boundaryVertices$|back$|next$|save$|draw$|undo$|redo$|restart$|importDividingLines$|boundaryGrid|showBoundaryGrid|snapBoundaryGrid|drawOuterBoundary$|drawRectangle$|importOuterBoundary$|outerDrawing|finishOuterBoundary$|undoOuterVertex$|cancelOuterBoundary$|colourBy$|showSections$|extend$|choices\.|start$|coordinates$|Done$|Cancel$|Continue export$|Export with blank angles$|Define sectors$|Edit sectors$|Update plan$)/;
 const maps = {};
 for (const mode of ['rocks','envelope','section']) maps[mode] = JSON.parse(readFileSync(resolve(source,mode,'capture-map.json')));
 const images = {};
@@ -44,6 +46,7 @@ for (const [key,mode,name,file,caption] of specs) {
   if (!capture) throw new Error(`Missing capture ${mode}/${name}`);
   copyFileSync(resolve(source,mode,`${name}.png`),resolve(root,'assets/block-model-export/screenshots',file));
   images[key] = { base:'tour', file, width:capture.width, height:capture.height, caption,
+    ...(capture.pixelRatio ? { pixelRatio:capture.pixelRatio } : {}),
     controls:Object.fromEntries(Object.entries(capture.controls).filter(([key])=>keep.test(key) || key === 'method')) };
 }
 writeFileSync(resolve(root,'assets/block-model-export/capture-map.mjs'), '// Generated from actual WPF Release controls. See tools/refresh_block_export_captures.mjs.\nexport const captureImages = '+JSON.stringify(images,null,2)+';\n');

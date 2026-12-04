@@ -720,9 +720,9 @@ Selected shapes in the visualiser can be exported by clicking **Export** in the 
 
 <div class="os-subtitle" id="exporting-block-models">Exporting block models</div>
 
-Export a **3D block model** as CSV, with slope angles assigned from optimised section results by sector and elevation. Open **Export > Block model** on the main toolbar; you do not need to select a section first.
+Export a **3D block model** as CSV, with slope angles assigned from optimised section results by sector and elevation. Open **Export > 3D Block model** on the main toolbar; you do not need to select a section first.
 
-1. Click **Define sectors** to open the **Sector setup guide** for a new setup, or **Edit sectors** to edit an existing one. Choose **3D layers**, **Define the Block Model envelope**, or **2D sections only**; the Export area dropdown remains available in the editor.
+1. Click **Define sectors** to open the **Sector setup guide** for a new setup, or **Edit sectors** to edit an existing one. Choose **3D layers**, **Define the Block Model envelope**, or **2D sections only**. To change workflows, click **Back** on **Model setup** to return to the guide. Set imported volumes to the appropriate **Object type**: **Rock/soil layer** or **Sector boundary**.
 2. Define sector boundaries and assign the sections supplying slope angles. Check that each assigned section intersects its sector in XY plan and review any outside-sector warnings. Click **Apply sectors**.
 3. Under **Sectors**, tick the sectors to include. Under **Grid**, set block dimensions and review the elevations if using a plan boundary. Open **Origin and coordinates → Edit** to choose coordinates and check the first exported block centre.
 4. Review the default **3D** preview, **Plan** view and **Angle coverage**. Under **Output**, choose **Combined CSV** or **CSV per sector**; expand **Additional files** for optional DXF and Excel outputs.
@@ -744,7 +744,7 @@ For one cross-section, use **Simulation > Optimisation results > Export 2D block
 Blocks without valid section results have **blank slope angles**, not 0°. Check angle coverage before export. When importing the CSV into mine-planning software, match its coordinate system, grid origin and block dimensions.
 </div>
 
-Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model) for the illustrated workflow, or see [export details]({{ '/pages/Tutorials/Workflow/' | relative_url }}#block-model-grid-reference) for CSV columns, coordinates and optional files.
+Follow the [block-model export guide]({{ '/pages/Tutorials/Workflow/' | relative_url }}#exporting-the-section-block-model). Each step includes expandable help for its coordinate settings, boundaries or output files.
 
 <div class="os-subtitle">Exporting cross-section data</div>
 

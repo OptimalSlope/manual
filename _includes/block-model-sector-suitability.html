@@ -1,0 +1,14 @@
+<section id="block-export-sector-suitability" class="beo-visual beo-scope" aria-label="Section suitability in plan">
+    <p class="beo-legend"><span class="beo-sector-key" aria-hidden="true"></span>Sector <span class="beo-trace-key" aria-hidden="true"></span>Section trace in plan (XY)</p>
+    <div class="beo-pair">
+      <figure>
+        {% include block-model-export-diagram.html kind='intersects' %}
+        <figcaption><strong><i class="fa fa-check-circle" aria-hidden="true"></i> Intersects</strong><span>A partial intersection is enough.</span></figcaption>
+      </figure>
+      <figure>
+        {% include block-model-export-diagram.html kind='outside' %}
+        <figcaption><strong class="beo-warning-label"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Outside sector</strong><span>Review the section or boundary.</span></figcaption>
+      </figure>
+    </div>
+    <p class="beo-note">Choose a representative section. Keeping an outside assignment still uses its angles.</p>
+  </section>

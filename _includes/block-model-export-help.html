@@ -1,0 +1,189 @@
+<div id="beg-help-library" class="beg-help-library" markdown="1">
+<details class="beg-help-topic" id="block-model-object-types" data-help-topic="object-types">
+<summary>Rock/soil layer or Sector boundary?</summary>
+<div class="beg-help-body" markdown="1">
+
+In **Model setup**, the **Object type** column describes what each imported volume represents:
+
+- **Rock/soil layer:** a geological material volume. A sector can contain several layers; their material contacts do not automatically divide sectors.
+- **Sector boundary:** a volume that already represents a mine sector. Choose **Use imported sectors** to use those divisions. This type is the default for objects inside a new guided envelope setup.
+- **Use:** includes the object in the combined ground volume. **Ignore** excludes it from this setup.
+
+Open **Type examples…** in the app for these illustrations. To change workflows, use **Back** on **Model setup** to return to the **Sector setup guide**. Object types, **Use** selections and the chosen envelope are retained. On **Sectors and sections**, **Back** returns to **Model setup**; **Cancel** closes the editor without applying changes.
+
+{% include expandable-image.html
+   src="/assets/block-model-export/screenshots/object-types-current.png"
+   title="Object Types"
+   alt="Object type examples illustrating Rock/soil layer and Sector boundary, with the control names emphasized in the explanation"
+   width="856" height="643" preview_width="760"
+   caption="Use Object type to distinguish geological materials from existing sector volumes."
+%}
+
+</div>
+</details>
+<details class="beg-help-topic" id="d-origin-and-ground-model-coordinates" data-help-topic="origin-3d">
+<summary>More about 3D origin and coordinates</summary>
+<div class="beg-help-body" markdown="1">
+
+Under **Grid**, click **Edit** beside **Origin and coordinates** to open these settings and the **First exported block centre** readout. Click **Done** to return to the export window.
+
+The app's **Origin and coordinates guide** contains two illustrated tabs: **Origin and block size** and **Coordinate systems**. All diagram dimensions and coordinates use metres.
+
+The block-model origin is the corner with the lowest X, Y and Z coordinates. **Automatic** uses the limits of the volume selected for export; **Custom position** lets you enter another origin. Changing the origin changes the block positions and may exclude part of the model if the origin lies inside it. The original model geometry stays in place, and only blocks within the selected export volume are included.
+
+- **Automatic origin:** the lowest X, Y and Z coordinates of the volume selected for export. When using a plan boundary, Z uses the lower elevation you entered.
+- **Custom origin:** enter X, Y and Z in the model coordinate system.
+- **Local grid coordinates:** the shared grid origin is treated as (0, 0, 0).
+- **Model coordinates:** block centres retain their coordinates in the model coordinate system.
+
+The first included block may be farther from the origin than half a block if volume clipping excludes earlier cells. Check the readout for the actual export.
+
+<figure>
+  <a href="{{ '/assets/docs_images/block-model-origin-3d.png' | relative_url }}">
+    <img src="{{ '/assets/docs_images/block-model-origin-3d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m." loading="lazy"/>
+  </a>
+  <figcaption>The origin is a corner. With 20 m blocks, the centre is 10 m along each axis from that corner. Select the image to view it at full size.</figcaption>
+</figure>
+
+<figure>
+  <a href="{{ '/assets/docs_images/block-model-coordinate-systems-3d.png' | relative_url }}">
+    <img src="{{ '/assets/docs_images/block-model-coordinate-systems-3d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="3D grid: origin (100, 200, 50) m and first block centre (110, 210, 60) m in model coordinates. Local origin (0, 0, 0) m and centre (10, 10, 10) m." loading="lazy"/>
+  </a>
+  <figcaption>Both panels use metres: the same grid is 100 m in X, 60 m in Y and 40 m in Z. Changing the coordinate system changes the exported coordinates without moving the grid.</figcaption>
+</figure>
+
+</div>
+</details>
+<details class="beg-help-topic" id="d-origin-and-cross-section-coordinates" data-help-topic="origin-2d">
+<summary>More about 2D origin and coordinates</summary>
+<div class="beg-help-body" markdown="1">
+
+Open **Origin and coordinates → Edit** under **Grid** to change these settings and check the first exported block centre.
+
+Open **Origin and coordinates guide** for the **Origin and block size** and **Coordinate systems** illustrations. Both local and cross-section axes use metres.
+
+- **Automatic origin:** the cross-section’s lowest X and Z coordinates.
+- **Custom origin:** enter X and Z in the cross-section coordinate system.
+- **Local grid coordinates:** the grid origin is treated as (0, 0).
+- **Cross-section coordinates:** block centres retain their coordinates in the cross-section coordinate system.
+
+For a rotated section, its X and Z coordinates are not global 3D coordinates.
+
+<figure>
+  <a href="{{ '/assets/docs_images/block-model-origin-2d.png' | relative_url }}">
+    <img src="{{ '/assets/docs_images/block-model-origin-2d.png' | relative_url }}" width="1400" height="900" style="max-width:100%;height:auto" alt="2D grid: origin (100, 50) m and first block centre (110, 60) m in cross-section coordinates. Local origin (0, 0) m and centre (10, 10) m." loading="lazy"/>
+  </a>
+  <figcaption>The 2D origin is a corner. With 20 m blocks, the first centre is 10 m along X and Z from that corner.</figcaption>
+</figure>
+
+<figure>
+  <a href="{{ '/assets/docs_images/block-model-coordinate-systems-2d.png' | relative_url }}">
+    <img src="{{ '/assets/docs_images/block-model-coordinate-systems-2d.png' | relative_url }}" width="1600" height="1000" style="max-width:100%;height:auto" alt="2D grid: origin (100, 50) m and first block centre (110, 60) m in cross-section coordinates. Local origin (0, 0) m and centre (10, 10) m." loading="lazy"/>
+  </a>
+  <figcaption>The same 2D grid expressed in local grid coordinates and cross-section coordinates. Its blocks stay in the same positions.</figcaption>
+</figure>
+
+<div class="os-callout os-callout--important" markdown="1">
+The origin is a block corner; exported coordinates are block centres. When importing or combining models, match the coordinate system, origin and block dimensions.
+</div>
+
+</div>
+</details>
+<details class="beg-help-topic" id="block-model-boundary-drawing" data-help-topic="drawing">
+<summary>More about drawing the boundary and grid</summary>
+<div class="beg-help-body" markdown="1">
+
+Choose **2D sections only** in the **Sector setup guide**, then define the outline on **Model setup**. The toolbar above the preview separates **Import DXF** from the **Draw** tools. Use one of these methods, or enter **Boundary vertices** and click **Update plan**:
+
+- **Point by point:** click successive vertices. Hold **Shift** for horizontal or vertical segments; the pointer readout shows the angle. Use **Undo** to remove a vertex, **Finish** to close the outline, or **Cancel** to restore the previous outline.
+- **Rectangle:** click two opposite corners. The moving preview shows width and height in metres; the second click finishes the rectangle.
+- **Import DXF:** use a closed XY outline in the same model coordinates as the sections. Source Z values are projected away and do not define topography.
+
+{% include expandable-image.html
+   src="/assets/block-model-export/screenshots/point-drawing-current.png"
+   title="Point-by-point Boundary Drawing"
+   alt="Drawing toolbar above the plan with Undo, Finish and Cancel, section traces and boundary vertices"
+   width="1426" height="963" preview_width="760"
+   caption="Drawing actions stay above the plan while you place vertices."
+%}
+
+Open **Grid** beside **Fit view**. **Show grid** is initially on, **Snap to grid** is initially off, and **Auto** uses **100 m** spacing. Choose **Manual** for another positive spacing in metres. The grid is anchored to model X/Y coordinates. Snapping affects new drawn points and does not move existing vertices or set the exported block dimensions.
+
+Automatic fitting, **Fit view**, wheel zoom and middle/right drag remain available. Place the outer boundary and sector divisions so that each assigned section at least intersects its sector in plan.
+
+</div>
+</details>
+<details class="beg-help-topic" id="block-model-sector-boundaries" data-help-topic="boundaries">
+<summary>More about editing sector boundaries</summary>
+<div class="beg-help-body" markdown="1">
+
+Select a drawn dividing boundary to move it, rotate it using its end handles, or open **Boundary equation…**. The equation **A × X + B × Y + C = 0** uses model X/Y coordinates in metres and describes a vertical plane at every elevation. Click **Update boundary** to apply edited coefficients. Detected boundaries from imported sectors have read-only equations.
+
+Sector drawing controls stay above the plan; **Import dividing lines DXF** remains in the left settings panel. For a plan boundary without a 3D model, the fixed **Boundary method** selector is hidden.
+
+When you split an assigned sector, its name and section assignment stay with the child intersecting its section trace. The new child starts unassigned. Review both after a split.
+
+An assigned section whose finite XY trace lies entirely outside its sector shows **Warning: section outside sector**. Partial intersections and boundary contact are accepted. This warning does not block export: if you retain the assignment, that section’s angles are still used in the sector. Review the boundary or choose the intended section before continuing.
+
+{% include expandable-image.html
+   src="/assets/docs_images/block-model-boundary-equation.png"
+   title="Boundary Equation"
+   alt="Boundary equation editor with A, B and C coefficients for a vertical sector-dividing plane"
+   width="682" height="482" preview_width="540"
+   caption="Edit a drawn boundary numerically using its equation in model coordinates."
+%}
+
+</div>
+</details>
+<details class="beg-help-topic" id="block-model-csv-columns-3d" data-help-topic="csv-3d">
+<summary>More about 3D CSV columns</summary>
+<div class="beg-help-body" markdown="1">
+
+The 3D block model CSV columns are:
+
+```text
+X,Y,Z,dX,dY,dZ,Sector,SlopeAng,AngSrc
+```
+
+`X`, `Y`, `Z` are block-centre coordinates; `dX`, `dY`, `dZ` are block dimensions in metres. `Sector` is the sector number and `SlopeAng` is the slope angle in degrees. `AngSrc` identifies how the slope angle was assigned:
+
+| AngSrc | Meaning |
+| --- | --- |
+| **1** | Optimised angle from the assigned section's saved profile. |
+| **2** | Angle of the lowest optimised bench, assigned below the toe. |
+| **0** | User-specified slope angle, assigned above the crest. |
+| **3** | No valid, up-to-date optimisation results; `SlopeAng` is blank. |
+
+A blank `SlopeAng` means missing angle data; do not interpret it as 0°.
+
+</div>
+</details>
+<details class="beg-help-topic" id="block-model-additional-files" data-help-topic="files">
+<summary>More about DXF files and the Excel report</summary>
+<div class="beg-help-body" markdown="1">
+
+Under **Output**, expand **Additional files**. This group starts collapsed and shows the number selected. The options are:
+
+- **Outer plan boundary (.dxf):** the outer XY outline, in model coordinates at Z = 0. To reimport it, choose **2D sections only** in the **Sector setup guide**, then **Import DXF**. This outline is not a closed 3D model, and its Z values do not define a ground surface.
+- **Sector dividing lines (.dxf):** internal dividing segments in model X/Y coordinates at Z = 0. Use the same outer boundary when reimporting; section assignments are not included in this file.
+- **Excel sector report (.xlsx):** sector plan, boundary information, profile angles, CSV angle bands and sector vertices for review.
+
+</div>
+</details>
+<details class="beg-help-topic" id="block-model-section-suitability" data-help-topic="suitability">
+<summary id="beo-sector-title">Does the section belong to this sector?</summary>
+<div class="beg-help-body" markdown="1">
+{% include block-model-sector-suitability.html %}
+</div>
+</details>
+<details class="beg-help-topic" id="block-model-csv-columns-2d" data-help-topic="csv-2d">
+<summary>More about 2D CSV columns</summary>
+<div class="beg-help-body" markdown="1">
+
+The 2D CSV columns are `X,Z,dX,dZ,slope_angle`. `X` and `Z` are block-centre coordinates, `dX` and `dZ` are block dimensions in metres, and `slope_angle` is the slope angle in degrees.
+
+A blank angle means missing angle data; do not interpret it as 0°. There are no sector or `AngSrc` columns in this export.
+
+</div>
+</details>
+</div>

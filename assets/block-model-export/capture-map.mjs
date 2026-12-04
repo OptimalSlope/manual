@@ -1,11 +1,28 @@
 // Generated from actual WPF Release controls. See tools/refresh_block_export_captures.mjs.
 export const captureImages = {
+  "toolbar": {
+    "base": "tour",
+    "file": "block-model-toolbar-current.png",
+    "width": 314,
+    "height": 160,
+    "caption": "Export toolbar · 3D Block model",
+    "pixelRatio": 2,
+    "controls": {
+      "ExportProjectBlockModelButton": [
+        22,
+        75.3,
+        266.8,
+        68
+      ]
+    }
+  },
   "start": {
     "base": "tour",
     "file": "export-start-current.png",
     "width": 1426,
     "height": 963,
     "caption": "Export block model before sector setup",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -129,6 +146,7 @@ export const captureImages = {
     "width": 1066,
     "height": 1063,
     "caption": "Sector setup guide · 3D layers",
+    "pixelRatio": 1,
     "controls": {
       "choices.0": [
         20,
@@ -162,6 +180,7 @@ export const captureImages = {
     "width": 1066,
     "height": 1063,
     "caption": "Sector setup guide · Block Model envelope",
+    "pixelRatio": 1,
     "controls": {
       "choices.0": [
         20,
@@ -195,6 +214,7 @@ export const captureImages = {
     "width": 1066,
     "height": 1063,
     "caption": "Sector setup guide · 2D sections only",
+    "pixelRatio": 1,
     "controls": {
       "choices.0": [
         20,
@@ -222,30 +242,46 @@ export const captureImages = {
       ]
     }
   },
+  "objectTypes": {
+    "base": "tour",
+    "file": "object-types-current.png",
+    "width": 856,
+    "height": 643,
+    "caption": "Object types · Rock/soil layer, Sector boundary, Use and Ignore",
+    "pixelRatio": 1,
+    "controls": {}
+  },
   "rocks": {
     "base": "tour",
     "file": "rock-layer-setup-current.png",
     "width": 1426,
     "height": 963,
     "caption": "Model setup · Fresh, Transitional and Kaolinised",
+    "pixelRatio": 1,
     "controls": {
-      "Cancel": [
-        1181.6,
-        908,
-        65.6,
-        33.6
-      ],
-      "domainMethod": [
-        24,
-        260.8,
-        397.6,
-        33.6
-      ],
       "sources": [
         24,
-        428,
+        394.4,
         397.6,
         186.4
+      ],
+      "bulkRole": [
+        24,
+        352.8,
+        311.2,
+        33.6
+      ],
+      "sourceActions": [
+        24,
+        352.8,
+        397.6,
+        33.6
+      ],
+      "roleHelp": [
+        328,
+        319.2,
+        93.6,
+        28
       ],
       "plan": [
         456,
@@ -258,6 +294,12 @@ export const captureImages = {
         829.6,
         873.6,
         16
+      ],
+      "back": [
+        1194.4,
+        908,
+        52.8,
+        33.6
       ],
       "next": [
         1255.2,
@@ -273,6 +315,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Four sectors and their saved section assignments",
+    "pixelRatio": 1,
     "controls": {
       "Cancel": [
         1157.6,
@@ -309,6 +352,12 @@ export const captureImages = {
         793.6,
         873.6,
         16
+      ],
+      "back": [
+        1231.2,
+        908,
+        52.8,
+        33.6
       ],
       "save": [
         1292,
@@ -360,6 +409,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Sectors, Grid and Output · combined rock/soil layers",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -705,6 +755,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Output · additional DXF files and Excel report",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -1050,6 +1101,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Plan preview · saved rock/soil-layer sectors",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -1377,30 +1429,37 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Model setup · separate envelope and sector volumes",
+    "pixelRatio": 1,
     "controls": {
-      "Cancel": [
-        1181.6,
-        908,
-        65.6,
-        33.6
-      ],
-      "domainMethod": [
-        24,
-        260.8,
-        380.8,
-        33.6
-      ],
       "ground": [
         24,
-        351.2,
-        380.8,
+        317.6,
+        397.6,
         33.6
       ],
       "sources": [
         24,
-        472.8,
-        380.8,
+        439.2,
+        397.6,
         380
+      ],
+      "bulkRole": [
+        24,
+        397.6,
+        311.2,
+        33.6
+      ],
+      "sourceActions": [
+        24,
+        397.6,
+        397.6,
+        33.6
+      ],
+      "roleHelp": [
+        328,
+        364,
+        93.6,
+        28
       ],
       "plan": [
         456,
@@ -1413,6 +1472,12 @@ export const captureImages = {
         829.6,
         873.6,
         16
+      ],
+      "back": [
+        1194.4,
+        908,
+        52.8,
+        33.6
       ],
       "next": [
         1255.2,
@@ -1428,6 +1493,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Imported sectors and their optimised sections",
+    "pixelRatio": 1,
     "controls": {
       "Cancel": [
         1157.6,
@@ -1458,6 +1524,12 @@ export const captureImages = {
         793.6,
         873.6,
         16
+      ],
+      "back": [
+        1231.2,
+        908,
+        52.8,
+        33.6
       ],
       "save": [
         1292,
@@ -1491,6 +1563,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "3D export · ten sectors within the envelope",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -1830,6 +1903,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Plan export · ten imported sectors",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -2151,6 +2225,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Additional files for the envelope export",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -2490,22 +2565,17 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Model setup · closed XY outline and 100 m drawing grid",
+    "pixelRatio": 1,
     "controls": {
       "Update plan": [
         24,
-        508,
+        474.4,
         97.6,
         34.4
       ],
-      "Cancel": [
-        1181.6,
-        908,
-        65.6,
-        33.6
-      ],
       "boundaryVertices": [
         24,
-        375.2,
+        341.6,
         397.6,
         124.8
       ],
@@ -2539,12 +2609,6 @@ export const captureImages = {
         65.6,
         33.6
       ],
-      "domainMethod": [
-        24,
-        260.8,
-        397.6,
-        33.6
-      ],
       "plan": [
         456,
         240.8,
@@ -2556,6 +2620,12 @@ export const captureImages = {
         829.6,
         873.6,
         16
+      ],
+      "back": [
+        1194.4,
+        908,
+        52.8,
+        33.6
       ],
       "next": [
         1255.2,
@@ -2571,22 +2641,17 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Point-by-point drawing · Undo, Finish and Cancel",
+    "pixelRatio": 1,
     "controls": {
       "Update plan": [
         24,
-        492,
+        458.4,
         97.6,
         34.4
       ],
-      "Cancel": [
-        1181.6,
-        908,
-        65.6,
-        33.6
-      ],
       "boundaryVertices": [
         24,
-        359.2,
+        325.6,
         397.6,
         124.8
       ],
@@ -2638,12 +2703,6 @@ export const captureImages = {
         65.6,
         33.6
       ],
-      "domainMethod": [
-        24,
-        244.8,
-        397.6,
-        33.6
-      ],
       "plan": [
         456,
         262.4,
@@ -2655,6 +2714,12 @@ export const captureImages = {
         829.6,
         873.6,
         16
+      ],
+      "back": [
+        1194.4,
+        908,
+        52.8,
+        33.6
       ],
       "next": [
         1255.2,
@@ -2670,22 +2735,17 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Rectangle drawing · two opposite corners and live dimensions",
+    "pixelRatio": 1,
     "controls": {
       "Update plan": [
         24,
-        492,
+        458.4,
         97.6,
         34.4
       ],
-      "Cancel": [
-        1181.6,
-        908,
-        65.6,
-        33.6
-      ],
       "boundaryVertices": [
         24,
-        359.2,
+        325.6,
         397.6,
         124.8
       ],
@@ -2731,12 +2791,6 @@ export const captureImages = {
         65.6,
         33.6
       ],
-      "domainMethod": [
-        24,
-        244.8,
-        397.6,
-        33.6
-      ],
       "plan": [
         456,
         262.4,
@@ -2748,6 +2802,12 @@ export const captureImages = {
         829.6,
         873.6,
         16
+      ],
+      "back": [
+        1194.4,
+        908,
+        52.8,
+        33.6
       ],
       "next": [
         1255.2,
@@ -2763,6 +2823,7 @@ export const captureImages = {
     "width": 317,
     "height": 293,
     "caption": "Drawing grid · Auto uses 100 m spacing",
+    "pixelRatio": 1,
     "controls": {
       "showBoundaryGrid": [
         13,
@@ -2796,6 +2857,7 @@ export const captureImages = {
     "width": 317,
     "height": 293,
     "caption": "Drawing grid · optional snapping and manual metre spacing",
+    "pixelRatio": 1,
     "controls": {
       "showBoundaryGrid": [
         13,
@@ -2841,6 +2903,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Plan sectors · S04 deliberately left unassigned",
+    "pixelRatio": 1,
     "controls": {
       "Cancel": [
         1157.6,
@@ -2871,6 +2934,12 @@ export const captureImages = {
         793.6,
         873.6,
         16
+      ],
+      "back": [
+        1231.2,
+        908,
+        52.8,
+        33.6
       ],
       "save": [
         1292,
@@ -2922,6 +2991,7 @@ export const captureImages = {
     "width": 1426,
     "height": 1083,
     "caption": "3D export · plan boundary with elevations −295 to 265 m",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -3291,6 +3361,7 @@ export const captureImages = {
     "width": 1426,
     "height": 1083,
     "caption": "Plan export · the same boundary, elevations and block grid",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -3642,6 +3713,7 @@ export const captureImages = {
     "width": 1426,
     "height": 1083,
     "caption": "Additional files for the plan-boundary export",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -4008,99 +4080,100 @@ export const captureImages = {
   "coordinates": {
     "base": "tour",
     "file": "origin-coordinates-current.png",
-    "width": 526,
-    "height": 703,
+    "width": 1052,
+    "height": 1406,
     "caption": "Origin and coordinates · live grid settings and first block centre",
+    "pixelRatio": 2,
     "controls": {
       "BlockCoordinateSettingsContent": [
-        20,
-        61.6,
-        485.6,
-        572.8
+        40,
+        123.2,
+        971.2,
+        1145.6
       ],
       "BlockExportCoordinateReminder": [
-        20,
-        61.6,
-        485.6,
-        32
+        40,
+        123.2,
+        971.2,
+        64
       ],
       "AutomaticBlockOriginRadio": [
-        20,
-        131.2,
-        237.6,
-        19.2
+        40,
+        262.4,
+        475.2,
+        38.4
       ],
       "CustomBlockOriginRadio": [
-        267.2,
-        131.2,
-        238.4,
-        19.2
+        534.4,
+        262.4,
+        476.8,
+        38.4
       ],
       "BlockOriginXTextBox": [
-        20,
-        184,
-        112,
-        33.6
+        40,
+        368,
+        224,
+        67.2
       ],
       "BlockOriginYTextBox": [
-        141.6,
-        184,
-        112,
-        33.6
+        283.2,
+        368,
+        224,
+        67.2
       ],
       "BlockOriginZTextBox": [
-        263.2,
-        184,
-        112,
-        33.6
+        526.4,
+        368,
+        224,
+        67.2
       ],
       "BlockOriginDefinition": [
-        20,
-        224.8,
-        485.6,
-        32
+        40,
+        449.6,
+        971.2,
+        64
       ],
       "BlockModelAxesRadio": [
-        20,
-        325.6,
-        485.6,
-        19.2
+        40,
+        651.2,
+        971.2,
+        38.4
       ],
       "GroundModelAxesRadio": [
-        20,
-        352.8,
-        485.6,
-        19.2
+        40,
+        705.6,
+        971.2,
+        38.4
       ],
       "BlockExportGridSummary": [
-        20,
-        381.6,
-        485.6,
-        16
+        40,
+        763.2,
+        971.2,
+        32
       ],
       "BlockFirstCellLabel": [
-        20,
-        424.8,
-        485.6,
-        17.6
+        40,
+        849.6,
+        971.2,
+        35.2
       ],
       "BlockFirstCellText": [
-        20,
-        446.4,
-        485.6,
-        17.6
+        40,
+        892.8,
+        971.2,
+        35.2
       ],
       "BlockFirstCellCoordinatesNote": [
-        20,
-        467.2,
-        485.6,
-        16
+        40,
+        934.4,
+        971.2,
+        32
       ],
       "Done": [
-        416,
-        648.8,
-        89.6,
-        33.6
+        832,
+        1297.6,
+        179.2,
+        67.2
       ]
     }
   },
@@ -4110,6 +4183,7 @@ export const captureImages = {
     "width": 616,
     "height": 363,
     "caption": "Export with blank slope angles?",
+    "pixelRatio": 1,
     "controls": {
       "Cancel": [
         322.4,
@@ -4131,6 +4205,7 @@ export const captureImages = {
     "width": 616,
     "height": 257,
     "caption": "More than 10 million blocks · size warning before export",
+    "pixelRatio": 1,
     "controls": {
       "Cancel": [
         372.8,
@@ -4152,6 +4227,7 @@ export const captureImages = {
     "width": 1426,
     "height": 963,
     "caption": "Export 2D block model · saved New_Slice_4_RS result",
+    "pixelRatio": 1,
     "controls": {
       "BlockExportDialogContent": [
         20,
@@ -4284,81 +4360,82 @@ export const captureImages = {
   "sectionCoordinates": {
     "base": "tour",
     "file": "section-coordinates-current.png",
-    "width": 526,
-    "height": 703,
+    "width": 1052,
+    "height": 1406,
     "caption": "2D origin and coordinates · X/Z settings",
+    "pixelRatio": 2,
     "controls": {
       "BlockCoordinateSettingsContent": [
-        20,
-        61.6,
-        485.6,
-        572.8
+        40,
+        123.2,
+        971.2,
+        1145.6
       ],
       "AutomaticBlockOriginRadio": [
-        20,
-        85.6,
-        237.6,
-        19.2
+        40,
+        171.2,
+        475.2,
+        38.4
       ],
       "CustomBlockOriginRadio": [
-        267.2,
-        85.6,
-        238.4,
-        19.2
+        534.4,
+        171.2,
+        476.8,
+        38.4
       ],
       "BlockStartXTextBox": [
-        20,
-        138.4,
-        237.6,
-        33.6
+        40,
+        276.8,
+        475.2,
+        67.2
       ],
       "BlockStartZTextBox": [
-        267.2,
-        138.4,
-        238.4,
-        33.6
+        534.4,
+        276.8,
+        476.8,
+        67.2
       ],
       "BlockOriginDefinition": [
-        20,
-        179.2,
-        485.6,
-        32
+        40,
+        358.4,
+        971.2,
+        64
       ],
       "BlockModelAxesRadio": [
-        20,
-        280,
-        485.6,
-        19.2
+        40,
+        560,
+        971.2,
+        38.4
       ],
       "GroundModelAxesRadio": [
-        20,
-        307.2,
-        485.6,
-        19.2
+        40,
+        614.4,
+        971.2,
+        38.4
       ],
       "BlockFirstCellLabel": [
-        20,
-        352.8,
-        485.6,
-        17.6
+        40,
+        705.6,
+        971.2,
+        35.2
       ],
       "BlockFirstCellText": [
-        20,
-        374.4,
-        485.6,
-        17.6
+        40,
+        748.8,
+        971.2,
+        35.2
       ],
       "BlockFirstCellCoordinatesNote": [
-        20,
-        395.2,
-        485.6,
-        16
+        40,
+        790.4,
+        971.2,
+        32
       ],
       "Done": [
-        416,
-        648.8,
-        89.6,
-        33.6
+        832,
+        1297.6,
+        179.2,
+        67.2
       ]
     }
   }

@@ -423,7 +423,7 @@ After the simulation is complete:
 - detach plots and keep multiple cross-section results open for comparison;
 - export the optimised slope profile to DXF if it is needed for external workflows;
 - create a new project cross-section from the optimised output when required;
-- use **Export 2D block model** under **Simulation > Optimisation results** for one section, or **Export > Block model** on the main toolbar for a **3D block model**. **Define sectors** opens the setup guide; **Edit sectors** opens an existing setup. Use closed rock/soil layers, a separate envelope, or a plan boundary and elevation range;
+- use **Export 2D block model** under **Simulation > Optimisation results** for one section, or **Export > 3D Block model** on the main toolbar for a **3D block model**. **Define sectors** opens the setup guide; **Edit sectors** opens an existing setup. Use closed rock/soil layers, a separate envelope, or a plan boundary and elevation range;
 - use downstream import steps for RS2 or Datamine where relevant.
 
 <div class="os-link-grid" markdown="0">

@@ -7,6 +7,28 @@ const steps = () => getSteps(state.mode, state.source);
 const activeStep = () => steps()[state.step];
 const viewerStep = () => state.zoomWarning ? warningStep : activeStep();
 const pressed = value => String(Boolean(value));
+const helpLibrary = $('#beg-help-library');
+const helpSlot = $('#beg-step-help');
+const helpTopics = new Map([...root.querySelectorAll('[data-help-topic]')].map(topic => [topic.dataset.helpTopic, topic]));
+helpLibrary.hidden = true;
+
+function renderCopy(element, value) {
+  const parts = value.split('**');
+  if (parts.length === 1 || parts.length % 2 === 0) { element.textContent = value; return; }
+  element.replaceChildren(...parts.map((part, index) => {
+    if (index % 2 === 0) return document.createTextNode(part);
+    const label = document.createElement('strong'); label.textContent = part; return label;
+  }));
+}
+
+function renderHelp(step) {
+  for (const topic of helpTopics.values()) helpLibrary.append(topic);
+  for (const key of step.helpTopics || []) {
+    const topic = helpTopics.get(key);
+    if (topic) helpSlot.append(topic);
+  }
+  helpSlot.hidden = helpSlot.children.length === 0;
+}
 
 function imageUrl(image) {
   return (image.base === 'docs' ? root.dataset.docImages : root.dataset.tourImages) + image.file;
@@ -109,6 +131,7 @@ function renderStage(stage, step, imageKey, zoom = false, warning = false) {
     });
     const marker = document.createElement('span');
     marker.className = 'beg-marker';
+    if (control.markerSide) marker.dataset.side = control.markerSide;
     marker.textContent = index + 1;
     marker.setAttribute('aria-hidden', 'true');
     button.append(marker);
@@ -121,7 +144,7 @@ function renderInstructions(container, step) {
   step.controls.forEach(entry => {
     const item = document.createElement('li');
     const title = document.createElement('strong'); title.textContent = entry.label;
-    const description = document.createElement('p'); description.textContent = entry.description;
+    const description = document.createElement('p'); renderCopy(description, entry.description);
     item.append(title, description); container.append(item);
   });
 }
@@ -153,7 +176,7 @@ function renderViewer() {
   const control = step.controls[state.control];
   const image = images[control.image];
   $('#beg-zoom-title').textContent = `${state.control + 1}. ${control.label}`;
-  $('#beg-zoom-description').textContent = control.description + (image.note ? ' ' + image.note : '');
+  renderCopy($('#beg-zoom-description'), control.description + (image.note ? ' ' + image.note : ''));
   root.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', pressed((button.dataset.view === 'focus') === state.focused)));
   renderStage($('#beg-zoom-stage'), step, control.image, true);
 }
@@ -166,7 +189,7 @@ function render() {
   if (state.mode === '3d') renderSourceChoices(sources);
   const content = $('#beg-step-content');
   content.hidden = state.mode === '3d' && !state.source;
-  if (content.hidden) return;
+  if (content.hidden) { renderHelp({}); return; }
   const list = steps();
   const step = activeStep();
   const navigation = $('.beg-steps');
@@ -183,9 +206,10 @@ function render() {
   });
   $('#beg-step-number').textContent = `Step ${state.step + 1} of ${list.length}`;
   $('#beg-step-title').textContent = step.title;
-  $('#beg-instructions').textContent = step.intro;
+  renderCopy($('#beg-instructions'), step.intro);
   renderInstructions($('#beg-controls'), step);
   renderScreenshots($('#beg-screenshots'), step);
+  renderHelp(step);
   $('#beg-check').replaceChildren();
   const checkTitle = document.createElement('strong'); checkTitle.textContent = 'Before continuing: ';
   $('#beg-check').append(checkTitle, document.createTextNode(step.check));
@@ -239,16 +263,36 @@ function followLegacyAnchor() {
     'block-model-sectors': ['3d', 1],
     'block-grid-settings': ['3d', 3],
     'review-the-preview-and-angle-coverage': ['3d', 4],
-    'choose-output-files-and-export': ['3d', 5]
+    'choose-output-files-and-export': ['3d', 5],
+    'block-model-grid-reference': ['3d', 3, 'origin-3d'],
+    'd-origin-and-ground-model-coordinates': ['3d', 3, 'origin-3d'],
+    'd-origin-and-cross-section-coordinates': ['2d', 2, 'origin-2d'],
+    'block-model-boundary-drawing': ['3d', 1, 'drawing', 'plan'],
+    'block-model-object-types': ['3d', 1, 'object-types'],
+    'block-model-section-suitability': ['3d', 2, 'suitability'],
+    'beo-sector-title': ['3d', 2, 'suitability'],
+    'block-model-sector-boundaries': ['3d', 2, 'boundaries'],
+    'block-model-csv-columns-3d': ['3d', 5, 'csv-3d'],
+    'block-model-csv-columns-2d': ['2d', 3, 'csv-2d'],
+    'block-model-additional-files': ['3d', 5, 'files']
   };
   const id = window.location.hash.slice(1);
   const destination = destinations[id];
   if (!destination) return false;
   [state.mode, state.step] = destination;
+  if (destination[3]) state.source = destination[3];
   if (state.mode === '3d' && state.step > 0) state.source ||= 'rocks';
   state.control = 0; state.zoomWarning = false; state.focused = true;
   render();
-  if (state.step > 0) $('#beg-step-title').before(root.querySelector(`#${id}`));
+  const topic = helpTopics.get(destination[2]);
+  if (topic) {
+    topic.open = true;
+    topic.scrollIntoView?.({ block: 'start' });
+    topic.querySelector('summary')?.focus({ preventScroll: true });
+  } else if (state.step > 0) {
+    const anchor = root.querySelector(`#${id}`);
+    if (anchor) $('#beg-step-title').before(anchor);
+  }
   return true;
 }
 window.addEventListener('hashchange', followLegacyAnchor);
