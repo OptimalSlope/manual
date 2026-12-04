@@ -3343,8 +3343,6 @@ Adaptive settings
 
 Adaptive settings
 
-Selecting Adaptive reveals the geometry tolerance.
-
 The screenshots show a 100 m maximum segment length.
 
 ### Properties > Fault Layer Properties
@@ -3371,17 +3369,15 @@ Choose All faults or an individual fault in the Fault selector. The footer repor
 
 Switch Preview method between Fixed spacing and Adaptive to compare them without closing the window. The plot, legend, and counts update while preserving the selected fault, zoom, and visibility settings.
 
-Use Original, Segmented, and Vertices to control the overlays and point markers. Scroll to zoom, left-drag to pan, or use −, +, and Fit.
-
 The grey legend entry is Original fault polyline. Fixed spacing segments are orange; Adaptive segments are teal.
 
 Fixed spacing preview at 100 m
 
-Test section, zoomed around fault bends: Fixed spacing produces 65 segments across five faults at a 100 m maximum length.
+Orange Fixed spacing segments visibly cut across bends in the grey original fault polylines.
 
 Adaptive preview at 100 m
 
-The same Test section and view with Adaptive selected: 164 segments at a 100 m maximum length and 0.10 m tolerance. Counts depend on the input geometry and settings.
+Teal Adaptive segments follow the grey original fault polylines more closely at bends.
 
 ### Properties > Segment count and computation time
 URL: https://optimalslope.github.io/manual/pages/properties/6-properties/#fault-segment-count

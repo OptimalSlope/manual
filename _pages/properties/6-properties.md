@@ -251,7 +251,7 @@ title_in_card: true
   box-shadow: 0 8px 22px rgba(20, 35, 50, 0.06);
 }
 
-.os-card strong {
+.os-card .os-card-title {
   display: block;
   margin-bottom: 7px;
   color: var(--blue);
@@ -1009,7 +1009,7 @@ In the Slope Optimiser, faults are defined as **open polylines** and can be adde
 
 <div class="os-card-grid" markdown="1">
 <div class="os-card" markdown="1">
-<strong>Assign faults in an imported section</strong>
+<strong class="os-card-title">Assign faults in an imported section</strong>
 
 1. Import the DXF file as a regular section.
 2. In the **Explorer** menu, locate and select the layer containing the fault geometry.
@@ -1018,7 +1018,7 @@ In the Slope Optimiser, faults are defined as **open polylines** and can be adde
 </div>
 
 <div class="os-card" markdown="1">
-<strong>Import faults as a separate DXF</strong>
+<strong class="os-card-title">Import faults as a separate DXF</strong>
 
 1. In the **Explorer** menu, select the target section.
 2. In the **Properties** panel, open **Optional Properties > Faults**.
@@ -1033,11 +1033,11 @@ These methods represent fault geometry with straight segments for analysis.
 
 <div class="os-card-grid" markdown="0">
 <div class="os-card">
-<strong>Fixed spacing</strong>
+<strong class="os-card-title">Fixed spacing</strong>
 <p>Samples the original fault at regular distances and joins the sampled points with straight segments. Segments that span bends can cut across the original geometry.</p>
 </div>
 <div class="os-card">
-<strong>Adaptive</strong>
+<strong class="os-card-title">Adaptive</strong>
 <p>Preserves original polyline corners and subdivides curved portions to meet the geometry tolerance. More curved faults may require more segments.</p>
 </div>
 </div>
@@ -1090,14 +1090,14 @@ For a single **105 m** straight edge, a **20 m** length setting gives five 20 m 
 
 <div class="os-card-grid" markdown="1">
 <div class="os-card" markdown="1">
-<strong>Fixed spacing settings</strong>
+<strong class="os-card-title">Fixed spacing settings</strong>
 
 {% include expandable-image.html src="/assets/docs_images/faults/settings-fixed-spacing.png" title="Fixed spacing settings" alt="Expanded Faults panel with Discretization set to Fixed spacing, its preview info button, and maximum fault segment length set to 100 metres" width="990" height="501" preview_width="350" caption="Fixed spacing shows the maximum-length field." %}
 </div>
 <div class="os-card" markdown="1">
-<strong>Adaptive settings</strong>
+<strong class="os-card-title">Adaptive settings</strong>
 
-{% include expandable-image.html src="/assets/docs_images/faults/settings-adaptive.png" title="Adaptive settings" alt="Expanded Faults panel with Adaptive selected, maximum fault segment length 100 metres, geometry tolerance 0.1 metres, and the note that more curved faults may require more segments" width="990" height="702" preview_width="350" caption="Selecting Adaptive reveals the geometry tolerance." %}
+{% include expandable-image.html src="/assets/docs_images/faults/settings-adaptive.png" title="Adaptive settings" alt="Expanded Faults panel with Adaptive selected, maximum fault segment length 100 metres, geometry tolerance 0.1 metres, and the note that more curved faults may require more segments" width="990" height="702" preview_width="350" %}
 </div>
 </div>
 
@@ -1136,13 +1136,12 @@ The following properties are assigned to the imported fault or joint polyline la
 3. Click **ⓘ** beside **Discretization** to open the resizable **Fault segmentation preview** window.
 4. Choose **All faults** or an individual fault in the **Fault** selector. The footer reports the segment count for that selection.
 5. Switch **Preview method** between **Fixed spacing** and **Adaptive** to compare them without closing the window. The plot, legend, and counts update while preserving the selected fault, zoom, and visibility settings.
-6. Use **Original**, **Segmented**, and **Vertices** to control the overlays and point markers. Scroll to zoom, left-drag to pan, or use **−**, **+**, and **Fit**.
 
 The grey legend entry is **Original fault polyline**. Fixed spacing segments are orange; Adaptive segments are teal.
 
-{% include expandable-image.html src="/assets/docs_images/faults/preview-fixed-spacing.png" title="Fixed spacing preview at 100 m" alt="Fault segmentation preview for the Test section with Fixed spacing selected and a 100 metre maximum length, showing orange segments cutting across some bends in the grey original fault polylines; the footer reports 5 faults and 65 segments" width="3180" height="2220" preview_width="950" caption="Test section, zoomed around fault bends: Fixed spacing produces 65 segments across five faults at a 100 m maximum length." %}
+{% include expandable-image.html src="/assets/docs_images/faults/preview-fixed-spacing.png" title="Fixed spacing preview at 100 m" alt="Fault segmentation preview for the Test section with Fixed spacing selected and a 100 metre maximum length, showing orange segments cutting across some bends in the grey original fault polylines; the footer reports 5 faults and 65 segments" width="3180" height="2220" preview_width="950" caption="Orange Fixed spacing segments visibly cut across bends in the grey original fault polylines." %}
 
-{% include expandable-image.html src="/assets/docs_images/faults/preview-adaptive.png" title="Adaptive preview at 100 m" alt="The same area of the Test section preview after switching to Adaptive, using a 100 metre maximum length and 0.1 metre tolerance; teal segments follow the original bends and the footer reports 5 faults and 164 segments" width="3180" height="2220" preview_width="950" caption="The same Test section and view with Adaptive selected: 164 segments at a 100 m maximum length and 0.10 m tolerance. Counts depend on the input geometry and settings." %}
+{% include expandable-image.html src="/assets/docs_images/faults/preview-adaptive.png" title="Adaptive preview at 100 m" alt="The same area of the Test section preview after switching to Adaptive, using a 100 metre maximum length and 0.1 metre tolerance; teal segments follow the original bends and the footer reports 5 faults and 164 segments" width="3180" height="2220" preview_width="950" caption="Teal Adaptive segments follow the grey original fault polylines more closely at bends." %}
 
 <h3 id="fault-segment-count" class="os-subtitle">Segment count and computation time</h3>
 
